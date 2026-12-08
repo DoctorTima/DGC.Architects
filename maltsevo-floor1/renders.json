@@ -1,0 +1,198 @@
+{
+ "hall": [
+  {
+   "src": "img/hall_1.jpg",
+   "thumb": "img/hall_1_s.jpg",
+   "w": 1928,
+   "h": 2400,
+   "cap": "Прихожая · вид 1"
+  },
+  {
+   "src": "img/hall_2.jpg",
+   "thumb": "img/hall_2_s.jpg",
+   "w": 2230,
+   "h": 2400,
+   "cap": "Прихожая · вид 2"
+  },
+  {
+   "src": "img/hall_3.jpg",
+   "thumb": "img/hall_3_s.jpg",
+   "w": 2239,
+   "h": 2400,
+   "cap": "Прихожая · вид 3"
+  }
+ ],
+ "living": [
+  {
+   "src": "img/living_1.jpg",
+   "thumb": "img/living_1_s.jpg",
+   "w": 2400,
+   "h": 1774,
+   "cap": "Гостиная · вид 1"
+  },
+  {
+   "src": "img/living_2.jpg",
+   "thumb": "img/living_2_s.jpg",
+   "w": 2400,
+   "h": 1933,
+   "cap": "Гостиная · вид 2"
+  },
+  {
+   "src": "img/living_3.jpg",
+   "thumb": "img/living_3_s.jpg",
+   "w": 2400,
+   "h": 1772,
+   "cap": "Гостиная · вид 3"
+  },
+  {
+   "src": "img/living_4.jpg",
+   "thumb": "img/living_4_s.jpg",
+   "w": 2400,
+   "h": 1719,
+   "cap": "Гостиная · вид 4"
+  },
+  {
+   "src": "img/living_5.jpg",
+   "thumb": "img/living_5_s.jpg",
+   "w": 2400,
+   "h": 1781,
+   "cap": "Гостиная · вид 5"
+  }
+ ],
+ "kitchen": [
+  {
+   "src": "img/kitchen_1.jpg",
+   "thumb": "img/kitchen_1_s.jpg",
+   "w": 1881,
+   "h": 2400,
+   "cap": "Кухня · вид 1"
+  },
+  {
+   "src": "img/kitchen_2.jpg",
+   "thumb": "img/kitchen_2_s.jpg",
+   "w": 2400,
+   "h": 1749,
+   "cap": "Кухня · вид 2"
+  },
+  {
+   "src": "img/kitchen_3.jpg",
+   "thumb": "img/kitchen_3_s.jpg",
+   "w": 2400,
+   "h": 1840,
+   "cap": "Кухня · вид 3"
+  }
+ ],
+ "bath": [
+  {
+   "src": "img/bath_1.jpg",
+   "thumb": "img/bath_1_s.jpg",
+   "w": 1731,
+   "h": 2400,
+   "cap": "Санузел · умывальник"
+  },
+  {
+   "src": "img/bath_2.jpg",
+   "thumb": "img/bath_2_s.jpg",
+   "w": 1687,
+   "h": 2400,
+   "cap": "Санузел · инсталляция и душ"
+  },
+  {
+   "src": "img/bath_3.jpg",
+   "thumb": "img/bath_3_s.jpg",
+   "w": 2400,
+   "h": 1783,
+   "cap": "Санузел · дверь"
+  },
+  {
+   "src": "img/bath_4.jpg",
+   "thumb": "img/bath_4_s.jpg",
+   "w": 2086,
+   "h": 2400,
+   "cap": "Санузел · общий вид"
+  }
+ ],
+ "terrace": [
+  {
+   "src": "img/terrace_1.jpg",
+   "thumb": "img/terrace_1_s.jpg",
+   "w": 2400,
+   "h": 1751,
+   "cap": "Терраса · вид 1"
+  },
+  {
+   "src": "img/terrace_2.jpg",
+   "thumb": "img/terrace_2_s.jpg",
+   "w": 2400,
+   "h": 1757,
+   "cap": "Терраса · вид 2"
+  },
+  {
+   "src": "img/terrace_3.jpg",
+   "thumb": "img/terrace_3_s.jpg",
+   "w": 2400,
+   "h": 1789,
+   "cap": "Терраса · вид 3"
+  },
+  {
+   "src": "img/terrace_4.jpg",
+   "thumb": "img/terrace_4_s.jpg",
+   "w": 2400,
+   "h": 1778,
+   "cap": "Терраса · вид 4"
+  },
+  {
+   "src": "img/terrace_5.jpg",
+   "thumb": "img/terrace_5_s.jpg",
+   "w": 2400,
+   "h": 1787,
+   "cap": "Терраса · вид 5"
+  },
+  {
+   "src": "img/terrace_6.jpg",
+   "thumb": "img/terrace_6_s.jpg",
+   "w": 2400,
+   "h": 1792,
+   "cap": "Терраса · вид 6"
+  },
+  {
+   "src": "img/terrace_7.jpg",
+   "thumb": "img/terrace_7_s.jpg",
+   "w": 2400,
+   "h": 1781,
+   "cap": "Терраса · вид 7"
+  }
+ ],
+ "pantry": [
+  {
+   "src": "img/pantry_1.jpg",
+   "thumb": "img/pantry_1_s.jpg",
+   "w": 1160,
+   "h": 2400,
+   "cap": "Кладовая · холодильник"
+  },
+  {
+   "src": "img/pantry_2.jpg",
+   "thumb": "img/pantry_2_s.jpg",
+   "w": 1165,
+   "h": 2400,
+   "cap": "Кладовая · стеллаж"
+  }
+ ],
+ "laundry": [
+  {
+   "src": "img/laundry_1.jpg",
+   "thumb": "img/laundry_1_s.jpg",
+   "w": 1372,
+   "h": 2400,
+   "cap": "Прачечная · стирка"
+  },
+  {
+   "src": "img/laundry_2.jpg",
+   "thumb": "img/laundry_2_s.jpg",
+   "w": 2023,
+   "h": 2400,
+   "cap": "Прачечная · вход"
+  }
+ ]
+}

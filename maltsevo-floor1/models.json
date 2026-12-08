@@ -1,0 +1,32 @@
+[
+ {
+  "id": "living",
+  "url": "models/living.glb",
+  "plain": null,
+  "bytes": 9182548
+ },
+ {
+  "id": "bath",
+  "url": "models/bath.glb",
+  "plain": null,
+  "bytes": 2393764
+ },
+ {
+  "id": "pantry",
+  "url": "models/pantry.glb",
+  "plain": null,
+  "bytes": 2217644
+ },
+ {
+  "id": "laundry",
+  "url": "models/laundry.glb",
+  "plain": null,
+  "bytes": 869552
+ },
+ {
+  "id": "terrace",
+  "url": "models/terrace.glb",
+  "plain": null,
+  "bytes": 10198280
+ }
+]

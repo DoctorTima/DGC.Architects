@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мальцево · первый этаж</title>
+<meta name="description" content="Страница согласования первого этажа дома в стиле ваби-саби: по помещениям идут визуализации, в конце весь этаж в 3D с потолком и без, с точками всех визуализаций — можно встать в точку, осмотреться и пройти по дому. Бумажный фон, тушь, глина.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Sans:wght@400;500&display=swap&subset=cyrillic">
+<style>
+/* VOICE: тихий проектный альбом для заказчика — бумага, тушь, глина, много воздуха.
+   IDEA: альбом согласования, где каждое помещение — разворот кадров, а в конце макет всего этажа, по которому можно пройти от кадра к кадру.
+   PICTURE: обмерный план первого этажа тушью с подписанными помещениями; макет 3D с номерами точек съёмки.
+   COLOUR and TYPE: бумага #EFEEEA, тушь #1B1B19, глина #8E5B3B, синий DGC #44596E; Dela Gothic One + IBM Plex Sans.
+   LAYOUT: шапка с помещениями, заголовок, развороты помещений, весь этаж в 3D в конце. */
+:root{color-scheme:light dark;--bg:light-dark(#EFEEEA,#171614);--card:light-dark(#F7F6F3,#201F1C);--stage:light-dark(#E4E0D8,#26241f);--ink:light-dark(#1B1B19,#ECE9E2);--ink2:light-dark(#57564f,#b9b5ab);--rule:light-dark(#CBC9C2,#3b3934);--clay:light-dark(#8E5B3B,#d39a73);--blue:light-dark(#44596E,#9db4cb);--f:"IBM Plex Sans","PT Sans",system-ui,sans-serif;--fm:"Dela Gothic One","IBM Plex Sans",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--f);overflow-x:clip}
+h1,h2{font-family:var(--fm);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0 0 12px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.sm{font-size:14px;line-height:1.5;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.mark{font-family:var(--fm);font-size:15px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.mark span{color:var(--ink2);font-family:var(--f);font-size:14px;margin-left:6px}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:9px 12px;border-radius:999px;border:1px solid transparent;min-height:40px;display:flex;align-items:center}
+.nav a:hover{border-color:var(--rule)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.top .in{flex-wrap:wrap;gap:6px}.nav{margin-left:0;width:100%}}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="mark" href="#top">DGC.Architects<span>Мальцево · ваби-саби</span></a>
+    <nav class="nav" aria-label="Помещения">
+      <a href="#hall">Прихожая</a><a href="#living">Гостиная</a><a href="#kitchen">Кухня</a><a href="#bath">Санузел</a><a href="#terrace">Терраса</a><a href="#pantry">Кладовая</a><a href="#laundry">Прачечная</a><a href="#floor">3D этажа</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero h1{font-size:clamp(34px,5.4vw,58px);max-width:15ch}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:end}
+.hero .lead p{max-width:60ch;color:var(--ink2)}
+
+@media(max-width:760px){.hero .lead{grid-template-columns:1fr}}
+</style>
+<section class="band hero" id="top">
+  <div class="in">
+    <div class="lead">
+      <h1>Первый этаж на согласование</h1>
+      <div>
+        <p>Семь помещений по порядку, в каждом — визуализации. В конце весь первый этаж в 3D: с потолком и без, с точками, откуда сделаны визуализации. В любую точку можно встать, осмотреться и пройти дальше по дому.</p>
+        <p class="sm">Помещения — в меню сверху. Кадры открываются во весь экран, кнопка «в 3D» на кадре ведёт в эту точку модели.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.room{border-top:1px solid var(--rule)}
+.room:nth-of-type(even){background:var(--card)}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,48px);align-items:end;margin-bottom:22px}
+.rhead h2{font-size:clamp(30px,4vw,46px)}
+.rhead .meta{color:var(--clay);font-size:14px;margin-top:10px}
+.rhead p{color:var(--ink2);max-width:62ch;margin:0}
+.shots{display:flex;flex-wrap:wrap;gap:10px}
+.shots figure{margin:0;flex:calc(var(--ar)*100) 1 calc(var(--ar)*250px);position:relative}
+.shots button{display:block;width:100%;padding:0;border:0;background:var(--stage);cursor:zoom-in;border-radius:3px;overflow:hidden;aspect-ratio:var(--ar)}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shots button:hover img{transform:scale(1.015)}
+.shots figcaption{font-size:13px;color:var(--ink2);padding:6px 2px 0}
+.shots figcaption b{font-weight:500;color:var(--clay);margin-right:6px}
+.to3d{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#1B1B19 72%,transparent);color:#F3F1EC;font-size:13px;text-decoration:none;backdrop-filter:blur(4px)}
+.to3d:hover{background:#8E5B3B}
+.to3d svg{width:15px;height:15px}
+.note{margin-top:14px;font-size:14px;color:var(--ink2);border-left:2px solid var(--clay);padding-left:12px;max-width:80ch}
+@media(max-width:760px){.rhead{grid-template-columns:1fr}.shots figure{flex-basis:100%}}
+</style>
+<main id="rooms"></main>
+
+<style>
+.stage{position:relative;background:var(--stage);border-radius:3px;overflow:hidden;height:clamp(440px,76vh,900px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage.live{touch-action:none}
+.stage.fs{position:fixed;inset:0;z-index:40;height:auto;border-radius:0}.stage:fullscreen{height:100vh;border-radius:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage[data-mode=inside] canvas{cursor:grab}.stage[data-mode=inside].drag canvas{cursor:grabbing}
+.wait[hidden]{display:none}
+.wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--ink2);font-size:14px;z-index:3}
+.wait .bar{width:min(260px,60%);height:3px;background:var(--rule);margin:10px auto 0;border-radius:2px;overflow:hidden}
+.wait .bar i{display:block;height:100%;width:0;background:var(--clay);transition:width .2s}
+.pins{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pin{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #F7F6F3;background:var(--clay);color:#fff;font:500 11.5px/1 var(--f);display:grid;place-items:center;cursor:pointer;pointer-events:auto;box-shadow:0 1px 6px rgba(0,0,0,.28);padding:0;will-change:transform}
+.pin[hidden]{display:none}
+.pin i{position:absolute;left:50%;top:50%;margin-left:-6px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--clay);transform-origin:6px 0;pointer-events:none}
+.pin .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s}
+.pin:hover .tip,.pin:focus-visible .tip{opacity:1}
+.pin:hover{background:var(--ink)}
+.stage[data-mode=inside] .pin{width:40px;height:40px;margin:-20px 0 0 -20px;background:color-mix(in srgb,var(--clay) 86%,transparent)}
+.tools{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:4;align-items:flex-end}
+.tools button{pointer-events:auto;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--rule);background:color-mix(in srgb,var(--card) 92%,transparent);font-size:14px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools .seg{display:flex;pointer-events:auto}
+.tools .seg button{border-radius:0}.tools .seg button:first-child{border-radius:999px 0 0 999px}.tools .seg button:last-child{border-radius:0 999px 999px 0;margin-left:-1px}
+.tools .sp{flex:1}
+.stage[data-mode=inside] .orbit-only,.stage:not([data-mode=inside]) .inside-only{display:none}
+.hint{position:absolute;top:10px;right:12px;font-size:13px;color:var(--ink2);pointer-events:none;z-index:2;text-align:right;max-width:46%;transition:opacity .6s;background:color-mix(in srgb,var(--stage) 80%,transparent);padding:2px 6px;border-radius:3px}
+.hud{position:absolute;top:10px;left:10px;z-index:4;display:flex;gap:10px;align-items:stretch;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--rule);border-radius:6px;padding:6px;max-width:calc(100% - 20px)}
+.hud[hidden]{display:none}
+.hud .hud-img{padding:0;border:0;background:var(--stage);border-radius:3px;overflow:hidden;width:120px;aspect-ratio:4/3;cursor:zoom-in;flex:none}
+.hud .hud-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hud .hud-t{display:flex;flex-direction:column;justify-content:center;font-size:13px;line-height:1.35;padding-right:4px}
+.hud .hud-t b{font-family:var(--fm);font-weight:400;font-size:17px}
+.hud .hud-n{color:var(--clay)}
+.hud .hud-nav{display:flex;gap:4px;align-items:center}
+.hud .hud-nav button{min-width:40px;min-height:40px;border-radius:999px;border:1px solid var(--rule);background:transparent;font-size:18px;cursor:pointer}
+.mini{position:absolute;right:10px;bottom:62px;width:clamp(150px,20vw,240px);aspect-ratio:2134/1309;margin:0;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--rule);border-radius:4px;z-index:3;pointer-events:none}
+.mini[hidden]{display:none}
+.mini img,.mini svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+:root[data-theme=dark] .mini img{filter:invert(1) brightness(.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mini img{filter:invert(1) brightness(.9)}}
+.mini .cone{fill:var(--clay);fill-opacity:.32;stroke:none}
+.mini .me{fill:var(--clay);stroke:var(--card);stroke-width:10}
+.mini .dot{fill:var(--ink2);fill-opacity:.55}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin}
+.strip .grp{flex:none;display:flex;flex-direction:column;gap:6px}
+.strip .grp > span{font-size:12.5px;color:var(--ink2)}
+.strip .row{display:flex;gap:6px}
+.strip button{flex:none;position:relative;width:104px;aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:var(--stage);cursor:pointer}
+.strip button img{width:100%;height:100%;object-fit:cover;display:block}
+.strip button b{position:absolute;left:4px;top:4px;font:500 11px/1 var(--f);background:var(--clay);color:#fff;border-radius:999px;padding:4px 6px}
+.strip button[aria-current=true]{border-color:var(--clay)}
+@media(max-width:760px){.hud .hud-img{width:84px}.hud .hud-t b{font-size:15px}.hint{display:none}.mini{bottom:112px;width:130px}.tools button{padding:8px 11px;font-size:13.5px}}
+</style>
+<section class="band room" id="floor">
+  <div class="in">
+    <div class="rhead">
+      <div><h2>Весь первый этаж в 3D</h2><div class="meta" id="floorMeta">Точки визуализаций · без второго этажа и гостевой спальни</div></div>
+      <p>Крутите модель мышью или пальцем, приближайте колесом или щипком. «Без потолка» снимает потолки, светильники остаются. Номер на модели — точка, откуда сделана визуализация: нажмите, чтобы встать туда. Внутри ведите, чтобы осмотреться; нажмите на пол или клавиши W A S D, чтобы пройти.</p>
+    </div>
+    <div class="stage" id="stage" data-mode="orbit">
+      <div class="pins" id="pins"></div>
+      <div class="wait" id="wait">3D первого этажа загрузится здесь<div class="bar"><i></i></div></div>
+      <div class="hud" id="hud" hidden>
+        <button class="hud-img" data-act="open" aria-label="Открыть визуализацию этой точки"><img alt=""></button>
+        <div class="hud-t"><span class="hud-n"></span><b class="hud-room"></b><span class="hud-cap"></span></div>
+        <div class="hud-nav"><button data-act="prev" aria-label="Предыдущая точка">‹</button><button data-act="next" aria-label="Следующая точка">›</button></div>
+      </div>
+      <figure class="mini" id="mini" hidden><img src="img/plan.png" alt=""><svg viewBox="0 0 2134 1309" aria-hidden="true"><g class="dots"></g><path class="cone"/><circle class="me" r="34"/></svg></figure>
+      <div class="hint" id="hint"></div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Потолок"><button data-ceil="1" aria-pressed="false">С потолком</button><button data-ceil="0" aria-pressed="true">Без потолка</button></div>
+        <div class="seg orbit-only" role="group" aria-label="Вид"><button data-m="iso" aria-pressed="true">Аксонометрия</button><button data-m="top" aria-pressed="false">Сверху</button></div>
+        <button class="orbit-only" data-act="reset">Сбросить вид</button>
+        <button class="inside-only" data-act="exit">Выйти из комнаты</button>
+        <span class="sp"></span>
+        <button data-act="touch" aria-pressed="false" hidden>Управлять 3D</button>
+        <button data-act="full">Во весь экран</button>
+      </div>
+    </div>
+    <div class="strip" id="strip" aria-label="Точки визуализаций"></div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--rule)}
+.foot ul{margin:0;padding-left:18px;max-width:86ch;color:var(--ink2);font-size:15px}
+.foot li{margin-bottom:8px}
+.foot h2{font-size:24px;margin-bottom:14px}
+</style>
+<footer class="band foot">
+  <div class="in">
+    <h2>Что важно знать</h2>
+    <ul>
+      <li>3D-модели — без изменений из файлов Влада: гостиная, кухня, прихожая и коридор — «Гостиная_мальцево_08_12», санузел — 01.12, терраса — 03.12, кладовая и прачечная — последние присланные файлы. Упрощена только тяжёлая геометрия (декор, светильники, жалюзи) — для скорости в браузере.</li>
+      <li>Второй этаж из модели гостиной убран, всё выше 3,45 м срезано. Гостевой спальни пока нет, поэтому её пол и потолок тоже не показаны.</li>
+      <li>Отдельные модели помещений не были собраны в один файл: я поставил их по общим стенам и дверям. Где файлы расходятся (например, стена между кладовой и прачечной), стыки видны, точность около 5–10 см.</li>
+      <li>Точки в 3D стоят там, где на визуализации начинается помещение: многие кадры сняты, как у Влада в SketchUp, из-за стены с разрезом. Поэтому вид из точки шире, чем на кадре.</li>
+      <li>Визуализации — последние версии: гостиная, кухня, прихожая и терраса — 08.12, санузел — 01.12, кладовая — 02.12, прачечная — 03.12. Кухня на визуализациях — по предыдущей модели с правками Влада от 08.12; в 3D — последнее положение из файла 08.12.</li>
+      <li>Цвета в 3D — как в SketchUp, без рендерного света; точный цвет и материалы — на визуализациях.</li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,13,12,.94);display:none;grid-template-rows:1fr auto;color:#eee}
+.lb.on{display:grid}
+.lb figure{margin:0;display:grid;place-items:center;padding:12px 56px 0;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain}
+.lb .cap{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 12px 16px;font-size:14px}
+.lb button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid #555;background:#1e1d1b;color:#eee;font-size:18px;cursor:pointer}
+.lb .nx,.lb .pv{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .pv{left:8px}.lb .nx{right:8px}
+.lb .x{position:absolute;top:10px;right:10px}
+@media(max-width:600px){.lb figure{padding:8px 4px 0}.lb .nx,.lb .pv{top:auto;bottom:8px;transform:none}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Визуализация во весь экран">
+  <figure><img alt=""></figure>
+  <div class="cap"><span id="lbCap"></span><span id="lbNum" class="sm" style="color:#aaa"></span></div>
+  <button class="pv" aria-label="Предыдущий кадр">‹</button><button class="nx" aria-label="Следующий кадр">›</button><button class="x" aria-label="Закрыть">✕</button>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
