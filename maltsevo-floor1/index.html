@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Мальцево · первый этаж</title>
 <meta name="description" content="Ваби-саби, Мальцево, первый этаж дома: по помещениям идут визуализации, в конце весь этаж в 3D с потолком и без, с точками всех визуализаций — можно встать в точку, осмотреться и пройти по дому. Бумажный фон, тушь, глина.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +14,7 @@
    PICTURE: обмерный план первого этажа тушью с подписанными помещениями; макет 3D с номерами точек съёмки.
    COLOUR and TYPE: бумага #EFEEEA, тушь #1B1B19, глина #8E5B3B, синий DGC #44596E; Dela Gothic One + IBM Plex Sans.
    LAYOUT: шапка с помещениями, заголовок, развороты помещений, весь этаж в 3D в конце. */
-:root{color-scheme:light dark;--bg:light-dark(#EFEEEA,#171614);--card:light-dark(#F7F6F3,#201F1C);--stage:light-dark(#E4E0D8,#26241f);--ink:light-dark(#1B1B19,#ECE9E2);--ink2:light-dark(#57564f,#b9b5ab);--rule:light-dark(#CBC9C2,#3b3934);--clay:light-dark(#8E5B3B,#d39a73);--blue:light-dark(#44596E,#9db4cb);--f:"IBM Plex Sans","PT Sans",system-ui,sans-serif;--fm:"Dela Gothic One","IBM Plex Sans",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#EFEEEA;--card:#F7F6F3;--stage:#E4E0D8;--ink:#1B1B19;--ink2:#57564f;--rule:#CBC9C2;--clay:#8E5B3B;--blue:#44596E;--f:"IBM Plex Sans","PT Sans",system-ui,sans-serif;--fm:"Dela Gothic One","IBM Plex Sans",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--f);overflow-x:clip}
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
 .top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
 .mark{font-family:var(--fm);font-size:15px;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .mark span{color:var(--ink2);font-family:var(--f);font-size:14px;margin-left:6px}
@@ -70,17 +70,17 @@ button{font:inherit;color:inherit}
 .rhead .meta{color:var(--clay);font-size:14px;margin-top:10px}
 .rhead p{color:var(--ink2);max-width:62ch;margin:0}
 .shots{display:flex;flex-wrap:wrap;gap:10px}
-.shots figure{margin:0;flex:calc(var(--ar)*100) 1 calc(var(--ar)*250px);position:relative}
+.shots figure{margin:0;position:relative}
 .shots button{display:block;width:100%;padding:0;border:0;background:var(--stage);cursor:zoom-in;border-radius:3px;overflow:hidden;aspect-ratio:var(--ar)}
 .shots img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .shots button:hover img{transform:scale(1.015)}
 .shots figcaption{font-size:13px;color:var(--ink2);padding:6px 2px 0}
 .shots figcaption b{font-weight:500;color:var(--clay);margin-right:6px}
-.to3d{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#1B1B19 72%,transparent);color:#F3F1EC;font-size:13px;text-decoration:none;backdrop-filter:blur(4px)}
+.to3d{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#1B1B19 72%,transparent);color:#F3F1EC;font-size:13px;text-decoration:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .to3d:hover{background:#8E5B3B}
 .to3d svg{width:15px;height:15px}
 .note{margin-top:14px;font-size:14px;color:var(--ink2);border-left:2px solid var(--clay);padding-left:12px;max-width:80ch}
-@media(max-width:760px){.rhead{grid-template-columns:1fr}.shots figure{flex-basis:100%}}
+@media(max-width:760px){.rhead{grid-template-columns:1fr}.shots figure{flex-basis:100%!important}}
 </style>
 <main id="rooms"></main>
 
@@ -122,8 +122,6 @@ button{font:inherit;color:inherit}
 .mini{position:absolute;right:10px;bottom:62px;width:clamp(150px,20vw,240px);aspect-ratio:2134/1309;margin:0;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--rule);border-radius:4px;z-index:3;pointer-events:none}
 .mini[hidden]{display:none}
 .mini img,.mini svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
-:root[data-theme=dark] .mini img{filter:invert(1) brightness(.9)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mini img{filter:invert(1) brightness(.9)}}
 .mini .cone{fill:var(--clay);fill-opacity:.32;stroke:none}
 .mini .me{fill:var(--clay);stroke:var(--card);stroke-width:10}
 .mini .dot{fill:var(--ink2);fill-opacity:.55}
@@ -186,7 +184,6 @@ button{font:inherit;color:inherit}
   <button class="pv" aria-label="Предыдущий кадр">‹</button><button class="nx" aria-label="Следующий кадр">›</button><button class="x" aria-label="Закрыть">✕</button>
 </div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="app.js?v=20261208c"></script>
+<script type="module" src="app.js?v=20261208d"></script>
 </body>
 </html>
