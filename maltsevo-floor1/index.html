@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мальцево · первый этаж</title>
-<meta name="description" content="Страница согласования первого этажа дома в стиле ваби-саби: по помещениям идут визуализации, в конце весь этаж в 3D с потолком и без, с точками всех визуализаций — можно встать в точку, осмотреться и пройти по дому. Бумажный фон, тушь, глина.">
+<meta name="description" content="Ваби-саби, Мальцево, первый этаж дома: по помещениям идут визуализации, в конце весь этаж в 3D с потолком и без, с точками всех визуализаций — можно встать в точку, осмотреться и пройти по дому. Бумажный фон, тушь, глина.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Sans:wght@400;500&display=swap&subset=cyrillic">
 <style>
 /* VOICE: тихий проектный альбом для заказчика — бумага, тушь, глина, много воздуха.
-   IDEA: альбом согласования, где каждое помещение — разворот кадров, а в конце макет всего этажа, по которому можно пройти от кадра к кадру.
+   IDEA: альбом, где каждое помещение — разворот кадров, а в конце макет всего этажа, по которому можно пройти от кадра к кадру.
    PICTURE: обмерный план первого этажа тушью с подписанными помещениями; макет 3D с номерами точек съёмки.
    COLOUR and TYPE: бумага #EFEEEA, тушь #1B1B19, глина #8E5B3B, синий DGC #44596E; Dela Gothic One + IBM Plex Sans.
    LAYOUT: шапка с помещениями, заголовок, развороты помещений, весь этаж в 3D в конце. */
@@ -52,21 +52,13 @@ button{font:inherit;color:inherit}
 </header>
 
 <style>
-.hero h1{font-size:clamp(34px,5.4vw,58px);max-width:15ch}
-.hero .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:end}
-.hero .lead p{max-width:60ch;color:var(--ink2)}
-
-@media(max-width:760px){.hero .lead{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(44px,8vw,104px);letter-spacing:-.01em}
+.hero .sub{margin:14px 0 0;font-size:clamp(17px,1.6vw,21px);color:var(--ink2)}
 </style>
 <section class="band hero" id="top">
   <div class="in">
-    <div class="lead">
-      <h1>Первый этаж на согласование</h1>
-      <div>
-        <p>Семь помещений по порядку, в каждом — визуализации. В конце весь первый этаж в 3D: с потолком и без, с точками, откуда сделаны визуализации. В любую точку можно встать, осмотреться и пройти дальше по дому.</p>
-        <p class="sm">Помещения — в меню сверху. Кадры открываются во весь экран, кнопка «в 3D» на кадре ведёт в эту точку модели.</p>
-      </div>
-    </div>
+    <h1>Ваби-саби</h1>
+    <p class="sub">Мальцево · первый этаж</p>
   </div>
 </section>
 
@@ -175,25 +167,6 @@ button{font:inherit;color:inherit}
   </div>
 </section>
 
-<style>
-.foot{border-top:1px solid var(--rule)}
-.foot ul{margin:0;padding-left:18px;max-width:86ch;color:var(--ink2);font-size:15px}
-.foot li{margin-bottom:8px}
-.foot h2{font-size:24px;margin-bottom:14px}
-</style>
-<footer class="band foot">
-  <div class="in">
-    <h2>Что важно знать</h2>
-    <ul>
-      <li>3D-модели — без изменений из файлов Влада: гостиная, кухня, прихожая и коридор — «Гостиная_мальцево_08_12», санузел — 01.12, терраса — 03.12, кладовая и прачечная — последние присланные файлы. Упрощена только тяжёлая геометрия (декор, светильники, жалюзи) — для скорости в браузере.</li>
-      <li>Второй этаж из модели гостиной убран, всё выше 3,45 м срезано. Гостевой спальни пока нет, поэтому её пол и потолок тоже не показаны.</li>
-      <li>Отдельные модели помещений не были собраны в один файл: я поставил их по общим стенам и дверям. Где файлы расходятся (например, стена между кладовой и прачечной), стыки видны, точность около 5–10 см.</li>
-      <li>Точки в 3D стоят там, где на визуализации начинается помещение: многие кадры сняты, как у Влада в SketchUp, из-за стены с разрезом. Поэтому вид из точки шире, чем на кадре.</li>
-      <li>Визуализации — последние версии: гостиная, кухня, прихожая и терраса — 08.12, санузел — 01.12, кладовая — 02.12, прачечная — 03.12. Кухня на визуализациях — по предыдущей модели с правками Влада от 08.12; в 3D — последнее положение из файла 08.12.</li>
-      <li>Цвета в 3D — как в SketchUp, без рендерного света; точный цвет и материалы — на визуализациях.</li>
-    </ul>
-  </div>
-</footer>
 
 <style>
 .lb{position:fixed;inset:0;z-index:50;background:rgba(14,13,12,.94);display:none;grid-template-rows:1fr auto;color:#eee}
