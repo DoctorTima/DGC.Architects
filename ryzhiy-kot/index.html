@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Психолог в Раменском — психологический центр «Рыжий кот»</title>
+<meta name="description" content="Психологический центр «Рыжий кот» в Раменском. Узнайте о специалистах, стоимости и первой встрече. Выберите удобное время и оставьте заявку на консультацию.">
+<link rel="canonical" href="https://ram.redcat.pro/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Психолог в Раменском — психологический центр «Рыжий кот»">
+<meta property="og:description" content="Место, где можно быть собой. Выберите удобное время и оставьте заявку на консультацию.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="assets/cat_clean.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;display=swap">
+<script src="./image-slot.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBF1E1;color:#1F3A2A;font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:#1F3A2A}
+a:hover{color:#1F3A2A}
+button,input,textarea{font-family:inherit}
+:focus-visible{outline:3px solid #1F3A2A;outline-offset:3px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+</style>
+</helmet>
+
+<sc-if value="{{ splash }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Рыжий кот · Раменское" tabindex="-1" ref="{{ skipRef }}" onClick="{{ closeSplash }}" style="position:fixed; inset:0; z-index:100; background:#FBF1E1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:16px; opacity:{{ splashOpacity }}; pointer-events:{{ splashPointer }}; transition:opacity 250ms ease">
+<div style="position:relative; width:min(560px, calc(100vw - 32px)); aspect-ratio:360 / 140">
+<div ref="{{ catRef }}" style="position:absolute; inset:0"></div>
+<sc-if value="{{ reduce }}" hint-placeholder-val="{{ false }}">
+<img src="assets/cat_clean.svg" alt="Рыжий кот" width="132" height="88" style="position:absolute; left:50%; top:50%; width:37%; height:auto; transform:translate(-50%,-50%)">
+</sc-if>
+</div>
+<div ref="{{ splashLabelRef }}" style="display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center">
+<p style="margin:0; font-size:24px; line-height:1.2; font-weight:500; color:#1F3A2A">Рыжий кот</p>
+<p style="margin:0; font-size:15px; color:#635A45">Психологический центр · Раменское</p>
+</div>
+
+</div>
+</sc-if>
+
+<div id="rc-site" style="min-height:100vh; display:flex; flex-direction:column">
+
+<header style="position:sticky; top:0; z-index:40; background:#FBF1E1; border-bottom:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px">
+<a href="#top" aria-label="Рыжий кот, Раменское — в начало страницы" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#1F3A2A; min-height:44px">
+<img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px; display:block">
+<span style="display:flex; flex-direction:column; line-height:1.15">
+<span style="font-size:18px; font-weight:500">Рыжий кот</span>
+<span style="font-size:13px; color:#635A45">Раменское</span>
+</span>
+</a>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Основное меню" style="display:flex; align-items:center; gap:clamp(16px,2vw,28px)">
+<a href="#zaprosy" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">С чем помогаем</a>
+<a href="#specialisty" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Специалисты и цены</a>
+<a href="#stati" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Статьи</a>
+<a href="#kak-dobratsya" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Как добраться</a>
+<a href="#zapis" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 18px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
+</nav>
+</sc-if>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; align-items:center; gap:8px">
+<sc-if value="{{ notTiny }}" hint-placeholder-val="{{ true }}">
+<a href="#zapis" style="display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap" style-hover="background:#F2742A">Записаться</a>
+</sc-if>
+<button ref="{{ burgerRef }}" type="button" aria-expanded="{{ menuExpanded }}" aria-controls="rc-menu" aria-label="{{ menuLabel }}" onClick="{{ toggleMenu }}" style="width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:14px; border:1px solid #E8D9BF; background:transparent; cursor:pointer">
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 200ms ease; transform:{{ bar1 }}"></span>
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 200ms ease; transform:{{ bar2 }}"></span>
+</button>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav id="rc-menu" aria-label="Основное меню" style="border-top:1px solid #E8D9BF; background:#FBF1E1; padding:8px clamp(16px,4vw,40px) 20px; display:flex; flex-direction:column">
+<a href="#zaprosy" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">С чем помогаем</a>
+<a href="#specialisty" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Специалисты и цены</a>
+<a href="#stati" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Статьи</a>
+<a href="#kak-dobratsya" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Как добраться</a>
+</nav>
+</sc-if>
+</header>
+
+<main id="rc-main" tabindex="-1" style="flex:1; outline:none">
+
+<section id="top" style="padding:clamp(20px,4vw,56px) 0 clamp(56px,9vw,120px)">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:clamp(28px,5vw,80px); align-items:center">
+<div style="min-width:0; display:flex; flex-direction:column; gap:12px">
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="Фото центра, листайте в сторону" style="display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 calc(-1 * clamp(16px,4vw,40px)); padding:0 clamp(16px,4vw,40px); scroll-padding:0 clamp(16px,4vw,40px); -webkit-overflow-scrolling:touch">
+<div data-hero="" style="flex:0 0 88%; aspect-ratio:1 / 1; scroll-snap-align:start; position:relative; border-radius:24px; background:#E3EDC2; overflow:hidden">
+<div data-hero-sun="" aria-hidden="true" style="position:absolute; right:-14%; top:-10%; width:66%; aspect-ratio:1; border-radius:50%; background:#FFE0C2"></div>
+<div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:16%; background:#CBE68C"></div>
+<img src="assets/cats/armchair.png" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:6%; right:6%; bottom:4%; width:88%; height:90%; object-fit:contain; object-position:50% 100%">
+</div>
+<div data-hero="" style="flex:0 0 88%; aspect-ratio:1 / 1; scroll-snap-align:start; position:relative; border-radius:24px; background:#FFE0C2; overflow:hidden">
+<image-slot id="hero-photo-1" shape="rounded" radius="24" placeholder="Фото центра · кресла и дневной свет" src="assets/photos/center-room-warm.jpg"></image-slot>
+</div>
+<div data-hero="" style="flex:0 0 88%; aspect-ratio:1 / 1; scroll-snap-align:start; position:relative; border-radius:24px; background:#CBE68C; overflow:hidden">
+<image-slot id="hero-photo-2" shape="rounded" radius="24" placeholder="Фото · деталь интерьера" src="assets/photos/center-lamp.jpg"></image-slot>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ notCompact }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:clamp(8px,1.2vw,14px); aspect-ratio:6 / 5; max-height:min(58vh, 620px)">
+<div data-hero="" style="grid-row:span 2; position:relative; border-radius:24px; background:#E3EDC2; overflow:hidden">
+<div data-hero-sun="" aria-hidden="true" style="position:absolute; right:-20%; top:-6%; width:78%; aspect-ratio:1; border-radius:50%; background:#FFE0C2"></div>
+<div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:17%; background:#CBE68C"></div>
+<img src="assets/cats/armchair.png" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:4%; right:4%; bottom:4%; width:92%; height:88%; object-fit:contain; object-position:50% 100%">
+</div>
+<div data-hero="" style="position:relative; min-height:0; border-radius:20px; background:#FFE0C2; overflow:hidden">
+<image-slot id="hero-photo-1" shape="rounded" radius="20" placeholder="Фото центра · кресла и дневной свет" src="assets/photos/center-room-warm.jpg"></image-slot>
+</div>
+<div data-hero="" style="position:relative; min-height:0; border-radius:20px; background:#CBE68C; overflow:hidden">
+<image-slot id="hero-photo-2" shape="rounded" radius="20" placeholder="Фото · деталь интерьера" src="assets/photos/center-lamp.jpg"></image-slot>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">
+<button type="button" onClick="{{ replaySplash }}" style="min-height:36px; padding:6px 14px; border-radius:999px; border:1px dashed #F2742A; background:transparent; color:#1F3A2A; font-size:14px; font-weight:500; cursor:pointer" style-hover="background:#FFE0C2">Показать заставку ещё раз</button>
+</div>
+</sc-if>
+</div>
+<div style="display:flex; flex-direction:column; gap:28px; min-width:0">
+<h1 style="margin:0; font-weight:500">
+<span data-hero="" style="display:inline-block; padding:8px 16px; border-radius:999px; background:#E3EDC2; font-size:15px; line-height:1.3; font-weight:500">Психолог в Раменском</span>
+<span style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap"> — </span>
+<span data-hero="" style="display:block; margin-top:24px; font-size:clamp(36px, 5.4vw, 72px); line-height:1.06; letter-spacing:-0.02em; text-wrap:balance">Место, где можно быть собой</span>
+</h1>
+<p data-hero="" style="margin:0; max-width:30em; font-size:clamp(18px,1.5vw,20px); line-height:1.5; color:#635A45; text-wrap:pretty">Здесь можно обсудить то, что волнует, и сделать первый шаг к пониманию себя.</p>
+<div data-hero="" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px">
+<a href="#zapis" style="display:inline-flex; align-items:center; gap:14px; min-height:56px; padding:14px 24px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Выбрать время консультации <span aria-hidden="true">↗</span></a>
+<a href="#vstrecha" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:17px; font-weight:500; color:#1F3A2A; text-underline-offset:5px">Как проходит первая встреча <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="zaprosy" aria-labelledby="h-zaprosy" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(32px,4vw,56px)">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 48px">
+<h2 data-reveal="" id="h-zaprosy" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em; max-width:14em; text-wrap:balance">С чем можно обратиться</h2>
+<p style="margin:0; max-width:28em; font-size:clamp(17px,1.4vw,19px); color:#635A45; text-wrap:pretty">Не обязательно знать точную формулировку. Достаточно того, что вас что-то беспокоит.</p>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:clamp(28px,3vw,40px) clamp(24px,3vw,48px)">
+<div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Тревога и напряжение</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Когда трудно расслабиться, а мысли раз за разом возвращаются к одному и тому же.</p>
+</div>
+<div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Сложности в отношениях</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Ссоры, отдаление, недопонимание с близкими, коллегами или друзьями.</p>
+</div>
+<div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Самооценка</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Когда сложно опираться на себя, своё мнение и свои желания.</p>
+</div>
+<div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Жизненные перемены</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Переезд, новая работа, расставание — время, когда привычное меняется.</p>
+</div>
+<div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Эмоциональная усталость</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Сил становится меньше, а радость от привычных дел уходит.</p>
+</div>
+<div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Трудно понять, что со мной</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Можно прийти и без чёткого запроса. Разобраться, что происходит, — уже часть работы.</p>
+</div>
+</div>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Предварительный список. Финальные темы подтверждает специалист</p>
+</sc-if>
+</div>
+</section>
+
+<section id="specialisty" aria-labelledby="h-spec" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px">
+<div style="display:flex; align-items:flex-end; gap:clamp(12px,2vw,24px); min-width:0">
+<img data-reveal="" src="assets/cats/diploma.png" alt="" width="480" height="640" style="flex:none; display:block; width:clamp(72px,8vw,112px); height:auto; margin-bottom:-6px">
+<div style="display:flex; flex-direction:column; gap:8px; min-width:0">
+<h2 data-reveal="" id="h-spec" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em; text-wrap:balance">Специалисты и стоимость</h2>
+<p style="margin:0; max-width:36em; font-size:clamp(16px,1.3vw,18px); color:#635A45; text-wrap:pretty">У каждого специалиста своя стоимость и длительность сессии. Встречи проходят очно или онлайн.</p>
+</div>
+</div>
+<div style="display:flex; gap:8px">
+<button type="button" aria-label="Предыдущие специалисты" onClick="{{ railPrev }}" style="width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:20px; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#E3EDC2">←</button>
+<button type="button" aria-label="Следующие специалисты" onClick="{{ railNext }}" style="width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:20px; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#E3EDC2">→</button>
+</div>
+</div>
+</div>
+<div ref="{{ railRef }}" role="region" aria-label="Специалисты, листайте вбок" tabindex="0" style="display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-top:clamp(20px,3vw,32px); padding:4px max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)) 12px; scroll-padding:0 max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)); outline:none">
+<sc-for list="{{ specialists }}" as="sp" hint-placeholder-count="4">
+<article data-reveal="" aria-labelledby="{{ sp.headId }}" style="flex:0 0 auto; width:min(82vw, 320px); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; padding:12px 12px 18px; border-radius:24px; background:#FFFDF8; border:{{ sp.cardBorder }}">
+<div style="position:relative; width:100%; height:0; padding-bottom:80%; border-radius:16px; background:{{ sp.bg }}; overflow:hidden">
+<div style="position:absolute; inset:0">
+<image-slot id="{{ sp.photoId }}" shape="rounded" radius="16" placeholder="{{ sp.photoHint }}" src="{{ sp.photoSrc }}"></image-slot>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px; padding:0 6px; flex:1">
+<div style="display:flex; flex-direction:column; gap:2px">
+<p style="margin:0; font-size:14px; color:#635A45; text-wrap:pretty">{{ sp.role }}</p>
+<h3 id="{{ sp.headId }}" style="margin:0; font-size:22px; line-height:1.2; font-weight:500; text-wrap:balance">{{ sp.name }}</h3>
+</div>
+<ul aria-label="Направления" style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px">
+<sc-for list="{{ sp.tags }}" as="tg" hint-placeholder-count="3"><li style="padding:4px 10px; border-radius:999px; background:#E3EDC2; font-size:13px; font-weight:500">{{ tg }}</li></sc-for>
+</ul>
+<dl style="margin:0; display:flex; flex-direction:column; gap:6px; font-size:15px; flex:1">
+<div style="display:flex; justify-content:space-between; gap:12px"><dt style="flex:none; white-space:nowrap; color:#635A45">С кем</dt><dd style="margin:0; min-width:0; text-align:right; text-wrap:pretty">{{ sp.who }}</dd></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><dt style="flex:none; white-space:nowrap; color:#635A45">Формат</dt><dd style="margin:0; min-width:0; text-align:right; text-wrap:pretty">{{ sp.formatText }}</dd></div>
+<div style="margin-top:auto; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-top:10px; border-top:1px solid #E8D9BF"><dt style="flex:none; white-space:nowrap; color:#635A45">{{ sp.durText }}</dt><dd style="margin:0; font-size:20px; font-weight:600; white-space:nowrap">{{ sp.priceText }}</dd></div>
+</dl>
+<div style="display:flex; gap:8px">
+<a href="#zapis" onClick="{{ sp.choose }}" style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 14px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:15px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться</a>
+<button type="button" aria-expanded="{{ sp.expanded }}" aria-controls="spec-detail" onClick="{{ sp.toggle }}" style="flex:1; min-height:48px; padding:10px 14px; border-radius:14px; border:1.5px solid #1F3A2A; background:{{ sp.moreBg }}; color:{{ sp.moreFg }}; font-size:15px; font-weight:500; cursor:pointer">{{ sp.moreLabel }}</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ hasDetail }}" hint-placeholder-val="{{ false }}">
+<div style="max-width:1280px; margin:clamp(16px,2vw,24px) auto 0; padding:0 clamp(16px,4vw,40px)">
+<div id="spec-detail" ref="{{ detailRef }}" role="region" aria-labelledby="spec-detail-h" style="background:#E3EDC2; border-radius:24px; padding:clamp(20px,3.5vw,44px); display:flex; flex-direction:column; gap:clamp(20px,3vw,32px)">
+<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
+<div style="display:flex; flex-direction:column; gap:4px; min-width:0">
+<p style="margin:0; font-size:15px; color:#635A45">{{ detail.role }}</p>
+<h3 id="spec-detail-h" tabindex="-1" style="margin:0; font-size:clamp(26px,2.8vw,36px); line-height:1.12; font-weight:500; letter-spacing:-0.015em; outline:none; text-wrap:balance">{{ detail.name }}</h3>
+<p style="margin:8px 0 0; max-width:40em; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">{{ detail.lead }}</p>
+</div>
+<button type="button" aria-label="Свернуть описание" onClick="{{ closeDetail }}" style="flex:none; width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:22px; cursor:pointer" style-hover="background:#FBF1E1">×</button>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:28px clamp(28px,4vw,56px)">
+<div style="display:flex; flex-direction:column; gap:24px; min-width:0">
+<div style="display:flex; flex-direction:column; gap:10px">
+<h4 style="margin:0; font-size:18px; font-weight:500">Образование</h4>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; font-size:16px"><sc-for list="{{ detail.education }}" as="ed" hint-placeholder-count="3"><li style="text-wrap:pretty">{{ ed }}</li></sc-for></ul>
+</div>
+<div style="display:flex; flex-direction:column; gap:10px">
+<h4 style="margin:0; font-size:18px; font-weight:500">Подход и методы</h4>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; font-size:16px"><sc-for list="{{ detail.methods }}" as="me" hint-placeholder-count="2"><li>{{ me }}</li></sc-for></ul>
+</div>
+<sc-if value="{{ detail.hasSpecializations }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:10px">
+<h4 style="margin:0; font-size:18px; font-weight:500">Специализации</h4>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; font-size:16px"><sc-for list="{{ detail.specializations }}" as="sz" hint-placeholder-count="2"><li style="text-wrap:pretty">{{ sz }}</li></sc-for></ul>
+</div>
+</sc-if>
+<sc-if value="{{ detail.hasAbout }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:10px">
+<h4 style="margin:0; font-size:18px; font-weight:500">О себе</h4>
+<sc-for list="{{ detail.about }}" as="ab" hint-placeholder-count="1"><p style="margin:0; font-size:16px; line-height:1.55; text-wrap:pretty">{{ ab }}</p></sc-for>
+</div>
+</sc-if>
+</div>
+<div style="display:flex; flex-direction:column; gap:24px; min-width:0">
+<div style="display:flex; flex-direction:column; gap:10px">
+<h4 style="margin:0; font-size:18px; font-weight:500">{{ detail.topicsTitle }}</h4>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; font-size:16px"><sc-for list="{{ detail.topics }}" as="tp" hint-placeholder-count="5"><li style="text-wrap:pretty">{{ tp }}</li></sc-for></ul>
+</div>
+<sc-if value="{{ detail.hasNotWith }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:6px; padding:14px 16px; border-radius:14px; background:#FBF1E1">
+<h4 style="margin:0; font-size:16px; font-weight:500">Не работает с</h4>
+<p style="margin:0; font-size:15px; color:#635A45; text-wrap:pretty">{{ detail.notWith }}</p>
+</div>
+</sc-if>
+<div style="display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#FFFDF8">
+<h4 style="margin:0 0 4px; font-size:18px; font-weight:500">Услуги и стоимость</h4>
+<sc-for list="{{ detail.services }}" as="sv" hint-placeholder-count="1">
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; padding:8px 0; border-bottom:1px solid #E8D9BF">
+<span style="flex:1 1 160px; display:flex; flex-direction:column"><span style="font-size:16px; font-weight:500">{{ sv.name }}</span><span style="font-size:14px; color:#635A45">{{ sv.meta }}</span></span>
+<span style="font-size:18px; font-weight:600; white-space:nowrap">{{ sv.price }}</span>
+<a href="#zapis" onClick="{{ sv.choose }}" style="display:inline-flex; align-items:center; min-height:40px; padding:6px 14px; border-radius:12px; border:1.5px solid #1F3A2A; color:#1F3A2A; font-size:14px; font-weight:500; text-decoration:none" style-hover="background:#E3EDC2">Выбрать</a>
+</div>
+</sc-for>
+<sc-if value="{{ detail.hasLocation }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0; font-size:14px; text-wrap:pretty">{{ detail.location }}</p></sc-if>
+<p style="margin:6px 0 0; font-size:14px; color:#635A45; text-wrap:pretty">{{ detail.rules }}</p>
+<sc-if value="{{ detail.hasPrepay }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:14px; font-weight:500">{{ detail.prepay }}</p></sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section id="vstrecha" aria-labelledby="h-vstrecha" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(32px,4vw,56px)">
+<h2 data-reveal="" id="h-vstrecha" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как проходит первая встреча</h2>
+<ol style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:clamp(28px,3vw,48px)">
+<li data-reveal="" style="display:flex; flex-direction:column; gap:14px">
+<span aria-hidden="true" style="font-size:clamp(44px,5vw,64px); line-height:1; font-weight:400; color:#635A45">1</span>
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Выберите время и оставьте контакт</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Отметьте удобные дату и время в форме ниже. Нужны только имя и телефон.</p>
+</li>
+<li data-reveal="" style="display:flex; flex-direction:column; gap:14px">
+<span aria-hidden="true" style="font-size:clamp(44px,5vw,64px); line-height:1; font-weight:400; color:#635A45">2</span>
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Дождитесь подтверждения</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Мы свяжемся с вами, чтобы подтвердить запись или предложить другое время.</p>
+</li>
+<li data-reveal="" style="display:flex; flex-direction:column; gap:14px">
+<span aria-hidden="true" style="font-size:clamp(44px,5vw,64px); line-height:1; font-weight:400; color:#635A45">3</span>
+<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Приходите на консультацию</h3>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">На встрече можно рассказать о том, что сейчас важно для вас, — в своём темпе.</p>
+</li>
+</ol>
+<div data-reveal="" style="background:#CBE68C; border-radius:24px; padding:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0; display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px clamp(24px,4vw,56px); overflow:hidden">
+<div style="flex:1 1 320px; min-width:0; display:flex; flex-direction:column; gap:14px; padding-bottom:clamp(24px,4vw,48px)">
+<p style="margin:0; font-size:clamp(24px,2.6vw,34px); line-height:1.15; font-weight:500; letter-spacing:-0.01em; text-wrap:balance">Можно начать с разговора</p>
+<p style="margin:0; max-width:34em; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Не нужно заранее формулировать идеальный запрос. Достаточно прийти с тем, что есть, — дальше разберёмся вместе.</p>
+</div>
+<img src="assets/cats/wave.png" alt="" width="480" height="640" style="flex:none; display:block; margin:0 auto; width:clamp(150px,17vw,210px); height:auto">
+</div>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Длительность и правила отмены добавим после подтверждения владелицей</p>
+</sc-if>
+</div>
+</section>
+
+<section id="kabinet" aria-labelledby="h-kabinet" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(32px,4vw,56px)">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:20px clamp(32px,5vw,80px); align-items:start">
+<h2 data-reveal="" id="h-kabinet" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">О центре</h2>
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Небольшой психологический центр в Раменском, где можно спокойно поговорить о важном.</p>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Центр работает под брендом «Рыжий кот». Здесь будет согласованная формулировка о связи с сетью.</p>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(16px,2vw,24px)">
+<figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
+<img src="assets/photos/about-team.jpg" alt="Команда центра «Рыжий кот» на оранжевом диване в кабинете" width="1400" height="1050" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#FFE0C2">
+<figcaption style="font-size:15px; color:#635A45">Команда центра</figcaption>
+</figure>
+<figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
+<img src="assets/photos/about-sand.jpg" alt="Песочница с фигурками на деревянном столике" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#E3EDC2">
+<figcaption style="font-size:15px; color:#635A45">Песочница в кабинете</figcaption>
+</figure>
+<figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
+<img src="assets/photos/about-pencils.jpg" alt="Подставка-зайчик с цветными карандашами" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#FFE0C2">
+<figcaption style="font-size:15px; color:#635A45">Карандаши для рисования</figcaption>
+</figure>
+<figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
+<img src="assets/photos/about-door.jpg" alt="Дверь центра с постером «Рыжий кот, психологический центр»" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#E3EDC2">
+<figcaption style="font-size:15px; color:#635A45">Вход в центр</figcaption>
+</figure>
+</div>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Нужна формулировка о принадлежности к «Рыжему коту»</p>
+</sc-if>
+</div>
+</section>
+
+<section id="zapis" aria-labelledby="h-zapis" style="padding:clamp(56px,8vw,112px) 0; background:#E3EDC2">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(28px,3.5vw,48px)">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 48px">
+<div style="display:flex; flex-direction:column; gap:12px; max-width:40em">
+<h2 data-reveal="" id="h-zapis" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Запись на консультацию</h2>
+<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Выберите удобное время. Запись подтвердим после получения заявки.</p>
+</div>
+<p style="margin:0; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демо-расписание</p>
+</div>
+
+<sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
+<div style="background:#FBF1E1; border-radius:24px; padding:clamp(24px,4vw,56px); display:flex; flex-direction:column; gap:20px; max-width:760px">
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демонстрация интерфейса: заявка никуда не отправлена — приёмщик Tilda ещё не подключён</p>
+</sc-if>
+<img src="assets/cats/cheer.png" alt="" width="480" height="640" style="display:block; width:clamp(110px,14vw,150px); height:auto">
+<div role="status" style="display:flex; flex-direction:column; gap:12px">
+<h3 id="rc-success" tabindex="-1" style="margin:0; font-size:clamp(26px,3vw,36px); line-height:1.15; font-weight:500; outline:none">Заявка получена</h3>
+<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Вы выбрали {{ successDate }} в {{ time }}, по московскому времени. Мы свяжемся с вами, чтобы подтвердить запись.</p>
+</div>
+<details style="border-top:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; min-height:52px; cursor:pointer; font-size:16px; font-weight:500">Поля, которые уйдут в форму Tilda <span aria-hidden="true">+</span></summary>
+<dl style="margin:0 0 8px; display:grid; grid-template-columns:minmax(140px, auto) 1fr; gap:6px 20px; font-size:15px">
+<sc-for list="{{ payloadRows }}" as="p" hint-placeholder-count="6">
+<dt style="color:#635A45; font-family:ui-monospace, Menlo, monospace; font-size:14px">{{ p.k }}</dt><dd style="margin:0; overflow-wrap:anywhere">{{ p.v }}</dd>
+</sc-for>
+</dl>
+</details>
+<div><button type="button" onClick="{{ resetForm }}" style="min-height:48px; padding:12px 20px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:16px; font-weight:500; cursor:pointer" style-hover="background:#E3EDC2">Оставить ещё одну заявку</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<form data-reveal="" noValidate="{{ true }}" onSubmit="{{ onSubmit }}" aria-describedby="rc-form-note" style="display:flex; flex-wrap:wrap; gap:clamp(20px,2.5vw,32px); align-items:flex-start">
+<div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:16px">
+
+<fieldset id="rc-f-spec" tabindex="-1" style="margin:0; border:0; padding:0; min-width:0; outline:none">
+<legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Специалист</legend>
+<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap:10px">
+<sc-for list="{{ specOptions }}" as="o" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:64px; padding:12px 16px; border-radius:14px; text-align:left; cursor:pointer; background:{{ o.bg }}; color:{{ o.fg }}; border:{{ o.border }}">
+<span style="font-size:16px; font-weight:500">{{ o.mark }}{{ o.name }}</span>
+<span style="font-size:14px; opacity:0.85">{{ o.meta }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ errSpec }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:15px; color:#A8321C; font-weight:500">! {{ errSpec }}</p></sc-if>
+<p style="margin:0; font-size:14px; color:#635A45">Не знаете, кого выбрать? Напишите об этом в комментарии — поможем.</p>
+</div>
+</fieldset>
+
+<sc-if value="{{ showServices }}" hint-placeholder-val="{{ false }}">
+<fieldset id="rc-f-service" tabindex="-1" style="margin:0; border:0; padding:0; min-width:0; outline:none">
+<legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Услуга</legend>
+<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:10px">
+<sc-for list="{{ serviceOptions }}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:64px; padding:12px 16px; border-radius:14px; text-align:left; cursor:pointer; background:{{ o.bg }}; color:{{ o.fg }}; border:{{ o.border }}">
+<span style="font-size:16px; font-weight:500">{{ o.mark }}{{ o.name }}</span>
+<span style="font-size:14px; opacity:0.85">{{ o.meta }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ errService }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:15px; color:#A8321C; font-weight:500">! {{ errService }}</p></sc-if>
+</div>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{ showFormats }}" hint-placeholder-val="{{ false }}">
+<fieldset id="rc-f-format" tabindex="-1" style="margin:0; border:0; padding:0; min-width:0; outline:none">
+<legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Формат</legend>
+<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; flex-wrap:wrap; gap:10px">
+<sc-for list="{{ formatOptions }}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="min-height:48px; min-width:120px; padding:10px 20px; border-radius:12px; font-size:16px; font-weight:500; cursor:pointer; background:{{ o.bg }}; color:{{ o.fg }}; border:{{ o.border }}">{{ o.mark }}{{ o.name }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ locationNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:15px; text-wrap:pretty">{{ locationNote }}</p></sc-if>
+<sc-if value="{{ errFormat }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:15px; color:#A8321C; font-weight:500">! {{ errFormat }}</p></sc-if>
+</div>
+</fieldset>
+</sc-if>
+<sc-if value="{{ onlyFormatNote }}" hint-placeholder-val="{{ false }}">
+<p style="margin:-4px 0 0; padding:12px 16px; border-radius:14px; background:#FBF1E1; font-size:15px">{{ onlyFormatNote }}</p>
+</sc-if>
+
+<fieldset id="rc-f-time" tabindex="-1" aria-describedby="rc-time-hint" style="margin:0; border:0; padding:0; min-width:0; outline:none">
+<legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Дата и время</legend>
+<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; border:{{ timeBorder }}; display:flex; flex-direction:column; gap:20px">
+<p id="rc-time-hint" style="margin:0; font-size:15px; color:#635A45">Это предпочтительное время. Время московское.{{ tzNote }}</p>
+
+<sc-if value="{{ schedOk }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+<p style="margin:0; font-size:16px; font-weight:500">{{ weekLabel }}</p>
+<div style="display:flex; gap:8px">
+<button type="button" aria-label="Предыдущая неделя" disabled="{{ prevDisabled }}" onClick="{{ prevWeek }}" style="width:44px; height:44px; border-radius:12px; border:1px solid #E8D9BF; background:transparent; color:#1F3A2A; font-size:18px; cursor:pointer; opacity:{{ prevOpacity }}">←</button>
+<button type="button" aria-label="Следующая неделя" disabled="{{ nextDisabled }}" onClick="{{ nextWeek }}" style="width:44px; height:44px; border-radius:12px; border:1px solid #E8D9BF; background:transparent; color:#1F3A2A; font-size:18px; cursor:pointer; opacity:{{ nextOpacity }}">→</button>
+</div>
+</div>
+<div role="group" aria-label="Выбор даты" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{ d.pressed }}" aria-label="{{ d.label }}" disabled="{{ d.disabled }}" onClick="{{ d.onClick }}" style="display:flex; flex-direction:column; align-items:center; gap:2px; min-height:76px; padding:8px 4px; border-radius:14px; cursor:{{ d.cursor }}; background:{{ d.bg }}; color:{{ d.fg }}; border:{{ d.border }}">
+<span style="font-size:13px">{{ d.wd }}</span>
+<span style="font-size:20px; font-weight:500; line-height:1.2">{{ d.num }}</span>
+<span style="font-size:12px">{{ d.sub }}</span>
+</button>
+</sc-for>
+</div>
+<label style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:15px; color:#635A45">Или выберите в календаре
+<input type="date" min="{{ minDate }}" max="{{ maxDate }}" value="{{ dateValue }}" onChange="{{ onNativeDate }}" style="min-height:44px; padding:8px 12px; border-radius:12px; border:1px solid #E8D9BF; background:#FBF1E1; color:#1F3A2A; font-size:16px">
+</label>
+</div>
+
+<div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid #E8D9BF; padding-top:20px">
+<p style="margin:0; font-size:16px; font-weight:500">{{ slotsTitle }}</p>
+<sc-if value="{{ hasSlots }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Выбор времени" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(88px, 1fr)); gap:8px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{ s.pressed }}" aria-label="{{ s.label }}" onClick="{{ s.onClick }}" style="min-height:48px; padding:10px 8px; border-radius:12px; font-size:17px; font-weight:500; cursor:pointer; background:{{ s.bg }}; color:{{ s.fg }}; border:{{ s.border }}">{{ s.mark }}{{ s.t }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ slotsEmptyText }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0; font-size:16px; color:#635A45">{{ slotsEmptyText }}</p>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ schedProblem }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; background:#FFE0C2">
+<p style="margin:0; font-size:17px; font-weight:500">{{ schedProblemTitle }}</p>
+<p style="margin:0; font-size:16px">{{ schedProblemText }}</p>
+<a href="#kak-dobratsya" style="align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:500; text-underline-offset:5px">Связаться с нами</a>
+</div>
+</sc-if>
+
+<p aria-live="polite" style="margin:0; font-size:15px; font-weight:500; min-height:1.5em">{{ liveText }}</p>
+<sc-if value="{{ errTime }}" hint-placeholder-val="{{ false }}"><p style="margin:-12px 0 0; font-size:15px; color:#A8321C; font-weight:500">! {{ errTime }}</p></sc-if>
+</div>
+</fieldset>
+
+<fieldset style="margin:0; border:0; padding:0; min-width:0">
+<legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Как с вами связаться</legend>
+<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:18px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:18px">
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="rc-name" style="font-size:15px; font-weight:500">Как к вам обращаться</label>
+<input id="rc-name" name="name" type="text" autoComplete="name" value="{{ name }}" onChange="{{ onName }}" aria-invalid="{{ nameInvalid }}" aria-describedby="rc-name-err" style="min-height:52px; padding:12px 14px; border-radius:12px; background:#FFFDF8; color:#1F3A2A; font-size:17px; border:{{ nameBorder }}">
+<sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><p id="rc-name-err" style="margin:0; font-size:15px; color:#A8321C; font-weight:500">! {{ errName }}</p></sc-if>
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="rc-phone" style="font-size:15px; font-weight:500">Телефон</label>
+<input id="rc-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+7" value="{{ phone }}" onChange="{{ onPhone }}" aria-invalid="{{ phoneInvalid }}" aria-describedby="rc-phone-err" style="min-height:52px; padding:12px 14px; border-radius:12px; background:#FFFDF8; color:#1F3A2A; font-size:17px; border:{{ phoneBorder }}">
+<sc-if value="{{ errPhone }}" hint-placeholder-val="{{ false }}"><p id="rc-phone-err" style="margin:0; font-size:15px; color:#A8321C; font-weight:500">! {{ errPhone }}</p></sc-if>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="rc-comment" style="font-size:15px; font-weight:500">Комментарий <span style="font-weight:400; color:#635A45">— необязательно</span></label>
+<textarea id="rc-comment" name="comment" rows="3" value="{{ comment }}" onChange="{{ onComment }}" aria-describedby="rc-comment-hint" style="padding:12px 14px; border-radius:12px; border:1.5px solid #E8D9BF; background:#FFFDF8; color:#1F3A2A; font-size:17px; line-height:1.45; resize:vertical"></textarea>
+<p id="rc-comment-hint" style="margin:0; font-size:14px; color:#635A45">Например, удобный способ связи. Подробности лучше обсудить на встрече.</p>
+</div>
+</div>
+</fieldset>
+</div>
+
+<aside aria-label="Ваша заявка" style="flex:1 1 300px; min-width:0; position:sticky; top:96px; margin-top:42px; background:#FBF1E1; border-radius:20px; padding:clamp(20px,2.5vw,28px); display:flex; flex-direction:column; gap:18px">
+<h3 style="margin:0; font-size:20px; font-weight:500">Ваша заявка</h3>
+<dl data-reveal="" style="margin:0; display:flex; flex-direction:column; border-top:1px solid #E8D9BF">
+<div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Специалист</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumSpecialist }}</dd></div>
+<div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Услуга</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumService }}</dd></div>
+<div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Формат</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumFormat }}</dd></div>
+<div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Дата</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumDate }}</dd></div>
+<div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Время</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumTime }}</dd></div>
+<div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Длительность</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumDuration }}</dd></div>
+<div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Стоимость</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumPrice }}</dd></div>
+</dl>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label style="display:flex; align-items:flex-start; gap:12px; font-size:15px; line-height:1.4; cursor:pointer">
+<input id="rc-consent" name="consent" type="checkbox" checked="{{ consent }}" onChange="{{ onConsent }}" aria-invalid="{{ consentInvalid }}" style="width:22px; height:22px; margin:0; flex:none; accent-color:#1F3A2A">
+<span>Я согласен(-на) на обработку персональных данных в соответствии с <a href="#privacy" style="color:#1F3A2A; text-underline-offset:3px">политикой обработки данных</a></span>
+</label>
+<sc-if value="{{ errConsent }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:15px; color:#A8321C; font-weight:500">! {{ errConsent }}</p></sc-if>
+</div>
+<sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding:14px 16px; border-radius:14px; background:#FFE0C2; border:1.5px solid #A8321C; display:flex; flex-direction:column; gap:4px">
+<p style="margin:0; font-size:16px; font-weight:500">! Не получилось отправить заявку</p>
+<p style="margin:0; font-size:15px">Проверьте подключение к интернету и попробуйте ещё раз. Введённые данные сохранены.</p>
+</div>
+</sc-if>
+<button type="submit" disabled="{{ sending }}" style="display:flex; align-items:center; justify-content:center; gap:12px; min-height:56px; padding:14px 22px; border-radius:16px; border:0; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#F2742A">{{ submitLabel }} <span aria-hidden="true">↗</span></button>
+<p id="rc-form-note" style="margin:0; font-size:14px; color:#635A45">Заявка — ещё не бронь. Мы свяжемся с вами, чтобы подтвердить время.</p>
+<sc-if value="{{ prepayNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:14px; font-weight:500">{{ prepayNote }}</p></sc-if>
+<sc-if value="{{ rulesNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:14px; color:#635A45; text-wrap:pretty">{{ rulesNote }}</p></sc-if>
+</aside>
+</form>
+</sc-if>
+</div>
+</section>
+
+<section id="stati" aria-labelledby="h-stati" style="padding:clamp(56px,8vw,112px) 0">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(28px,3.5vw,48px)">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 40px">
+<div style="display:flex; align-items:flex-end; gap:clamp(12px,2vw,24px)">
+<img data-reveal="" src="assets/cats/book.png" alt="" width="512" height="640" style="flex:none; display:block; width:clamp(84px,9vw,128px); height:auto; margin-bottom:-8px">
+<h2 data-reveal="" id="h-stati" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Полезные статьи</h2>
+</div>
+<a href="stati.html" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:17px; font-weight:500; text-underline-offset:5px">Все статьи · 7 <span aria-hidden="true">→</span></a>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:clamp(16px,2vw,24px)">
+<a data-reveal="" href="statya.html?a=strah-terapii" style="display:flex; flex-direction:column; border-radius:24px; border:1px solid #E8D9BF; overflow:hidden; color:#1F3A2A; text-decoration:none; transition:transform 200ms cubic-bezier(0.22,0.61,0.36,1), border-color 200ms ease" style-hover="transform:translateY(-3px); border-color:#1F3A2A">
+<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#CBE68C; overflow:hidden"><img src="assets/cats-sm/armchair.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
+<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,2vw,26px)">
+<span style="font-size:14px; color:#635A45">О терапии · 2 мин чтения</span>
+<span style="font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500; text-wrap:balance">Почему мы боимся терапии?</span>
+<span style="font-size:17px; color:#635A45; flex:1; text-wrap:pretty">Страх идти к психологу — не слабость. Что на самом деле значит безопасность рядом с терапевтом.</span>
+<span aria-hidden="true" style="display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:16px; font-weight:500">Читать →</span>
+</span>
+</a>
+<a data-reveal="" href="statya.html?a=trevoga" style="display:flex; flex-direction:column; border-radius:24px; border:1px solid #E8D9BF; overflow:hidden; color:#1F3A2A; text-decoration:none; transition:transform 200ms cubic-bezier(0.22,0.61,0.36,1), border-color 200ms ease" style-hover="transform:translateY(-3px); border-color:#1F3A2A">
+<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#FFE0C2; overflow:hidden"><img src="assets/cats-sm/armchair.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
+<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,2vw,26px)">
+<span style="font-size:14px; color:#635A45">Чувства · 2 мин чтения</span>
+<span style="font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500; text-wrap:balance">Про тревогу. Как себе помочь?</span>
+<span style="font-size:17px; color:#635A45; flex:1; text-wrap:pretty">Как заметить тревогу, что можно сделать самому и когда пора к специалисту.</span>
+<span aria-hidden="true" style="display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:16px; font-weight:500">Читать →</span>
+</span>
+</a>
+<a data-reveal="" href="statya.html?a=vnutrennie-opory" style="display:flex; flex-direction:column; border-radius:24px; border:1px solid #E8D9BF; overflow:hidden; color:#1F3A2A; text-decoration:none; transition:transform 200ms cubic-bezier(0.22,0.61,0.36,1), border-color 200ms ease" style-hover="transform:translateY(-3px); border-color:#1F3A2A">
+<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#E3EDC2; overflow:hidden"><img src="assets/cats-sm/cheer.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
+<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,2vw,26px)">
+<span style="font-size:14px; color:#635A45">О себе · 3 мин чтения</span>
+<span style="font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500; text-wrap:balance">Как взрастить новые внутренние опоры</span>
+<span style="font-size:17px; color:#635A45; flex:1; text-wrap:pretty">Что делать, когда привычные опоры перестают работать, и как постепенно вырастить новые.</span>
+<span aria-hidden="true" style="display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:16px; font-weight:500">Читать →</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="voprosy" aria-labelledby="h-voprosy" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:24px clamp(32px,5vw,80px); align-items:start">
+<div style="display:flex; flex-direction:column; gap:clamp(20px,3vw,40px); min-width:0">
+<h2 data-reveal="" id="h-voprosy" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Частые вопросы</h2>
+<div data-reveal="" aria-hidden="true" style="position:relative; width:min(100%, 420px); aspect-ratio:4 / 3; border-radius:24px; background:#FFE0C2; overflow:hidden">
+<img src="assets/cats/think.png" alt="" width="640" height="480" style="position:absolute; left:4%; right:4%; bottom:0; width:92%; height:auto">
+</div>
+</div>
+<div style="display:flex; flex-direction:column; border-top:1px solid #E8D9BF; grid-column:span 1; min-width:0">
+<details data-reveal="" style="border-bottom:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как выбрать специалиста? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Посмотрите, как специалист описывает свой подход и темы работы. Если сомневаетесь, напишите об этом в комментарии к заявке — мы поможем с выбором.</p>
+</details>
+<details data-reveal="" style="border-bottom:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Нужно ли готовиться к первой встрече? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Специальной подготовки не нужно. Можно заранее подумать, что беспокоит сильнее всего, но и это необязательно.</p>
+</details>
+<details data-reveal="" style="border-bottom:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Что делать, если нет чёткого запроса? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Приходите с тем, что есть. Сформулировать запрос можно вместе на первой встрече.</p>
+</details>
+<details data-reveal="" style="border-bottom:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как выбрать время? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">В разделе записи выберите дату и время — оно указано по Москве. Это предпочтительное время: мы подтвердим его после получения заявки.</p>
+</details>
+<details data-reveal="" style="border-bottom:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как подтвердят заявку? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Мы свяжемся с вами по телефону, который вы оставили, и подтвердим время или предложим другое.</p>
+</details>
+<details data-reveal="" style="border-bottom:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Можно ли перенести встречу? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Если планы изменились, свяжитесь с нами заранее. Правила переноса и отмены появятся здесь после согласования.</p>
+</details>
+<details data-reveal="" style="border-bottom:1px solid #E8D9BF">
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как найти центр? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Адрес, ориентиры и видео маршрута — в разделе <a href="#kak-dobratsya" style="color:#1F3A2A; text-underline-offset:3px">«Как нас найти»</a>.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="kak-dobratsya" aria-labelledby="h-route" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:clamp(32px,5vw,72px); align-items:start">
+<div style="display:flex; flex-direction:column; gap:28px; min-width:0">
+<h2 data-reveal="" id="h-route" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как нас найти</h2>
+<dl data-reveal="" style="margin:0; display:flex; flex-direction:column; border-top:1px solid #E8D9BF">
+<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Адрес</dt><dd style="margin:0; font-size:17px; font-weight:500">Раменское, адрес уточняется</dd></div>
+<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Ориентиры</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div>
+<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Вход и этаж</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div>
+<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Телефон</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div>
+</dl>
+<div style="display:flex; flex-wrap:wrap; gap:12px">
+<a href="#zapis" style="display:inline-flex; align-items:center; gap:14px; min-height:52px; padding:14px 22px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
+<button type="button" disabled="{{ true }}" aria-describedby="rc-map-note" style="display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:12px 20px; border-radius:16px; border:1.5px dashed #635A45; background:transparent; color:#635A45; font-size:17px; font-weight:500">Построить маршрут</button>
+</div>
+<p id="rc-map-note" style="margin:-12px 0 0; font-size:14px; color:#635A45">Ссылка на маршрут появится, когда будет подтверждён адрес.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px; min-width:0">
+<figure data-reveal="" style="margin:0 0 8px; display:flex; flex-direction:column; gap:10px; min-width:0">
+<img src="assets/photos/route-building.jpg" alt="Здание центра: стеклянный вход с навесом и широкая лестница" width="1400" height="933" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; border-radius:24px; background:#E3EDC2">
+<figcaption style="font-size:15px; color:#635A45">Здание, где находится центр</figcaption>
+</figure>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="Место для видео маршрута" style="min-width:0; min-height:clamp(220px, 32vw, 380px); border-radius:24px; border:1.5px dashed #635A45; background:#E3EDC2; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; padding:clamp(16px,2.5vw,28px)">
+<p style="margin:0; font-size:clamp(18px,1.6vw,22px); font-weight:500">Путь до центра</p>
+<p style="margin:0; font-size:15px; color:#635A45; max-width:32em">Ускоренное видео маршрута появится позже. Запуск по нажатию, без звука по умолчанию, вертикальная или горизонтальная съёмка.</p>
+<p style="margin:4px 0 0; font-size:13px; color:#635A45; font-family:ui-monospace, Menlo, monospace; overflow-wrap:anywhere">routeVideoSrc · routeVideoPoster · routeCaptionsSrc</p>
+</div>
+<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">В публичной версии пустой плеер скрыт — остаются адрес и текстовый маршрут</p>
+</sc-if>
+<sc-if value="{{ noDevNotes }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:24px; background:#E3EDC2; padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:18px; font-weight:500">Текстовый маршрут</p>
+<p style="margin:0; font-size:17px; color:#635A45">Описание пути от остановки и парковки до двери центра появится после подтверждения адреса.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="background:#1F3A2A; color:#FBF1E1; padding:clamp(48px,6vw,80px) 0 calc(32px + env(safe-area-inset-bottom))">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:48px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:32px">
+<div style="display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; align-items:center; gap:12px">
+<img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px">
+<span style="display:flex; flex-direction:column; line-height:1.15"><span style="font-size:18px; font-weight:500">Рыжий кот</span><span style="font-size:13px; color:#E8D9BF">Раменское</span></span>
+</div>
+<p style="margin:0; font-size:15px; color:#E8D9BF">Психологический центр в Раменском</p>
+</div>
+<nav aria-label="Разделы" style="display:flex; flex-direction:column; gap:4px">
+<p style="margin:0 0 6px; font-size:14px; color:#E8D9BF">Разделы</p>
+<a href="#zaprosy" style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline">С чем помогаем</a>
+<a href="#specialisty" style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline">Специалисты и цены</a>
+<a href="#zapis" style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline">Запись</a>
+</nav>
+<nav aria-label="Статьи" style="display:flex; flex-direction:column; gap:4px">
+<p style="margin:0 0 6px; font-size:14px; color:#E8D9BF">Статьи</p>
+<a href="stati.html" style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline">Все статьи</a>
+<a href="statya.html?a=strah-terapii" style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline">Почему мы боимся терапии</a>
+<a href="statya.html?a=trevoga" style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline">Про тревогу</a>
+</nav>
+<div style="display:flex; flex-direction:column; gap:4px">
+<p style="margin:0 0 6px; font-size:14px; color:#E8D9BF">Контакты</p>
+<p style="margin:0; font-size:16px">Раменское, адрес уточняется</p>
+<p style="margin:0; font-size:16px; color:#E8D9BF">Телефон и почта — после подтверждения</p>
+</div>
+</div>
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; padding-top:24px; border-top:1px solid #3B5844; font-size:14px; color:#E8D9BF">
+<p style="margin:0">Сведения об исполнителе услуги — после получения</p>
+<a id="privacy" href="#privacy" style="color:#FBF1E1; text-underline-offset:3px">Политика обработки персональных данных</a>
+<p style="margin:0">© 2026 Рыжий кот · Раменское</p>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;splashMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;При каждом открытии&quot;,&quot;Раз за сессию&quot;,&quot;Всегда&quot;,&quot;Выключена&quot;],&quot;default&quot;:&quot;При каждом открытии&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Заставка&quot;},&quot;devNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Предпросмотр&quot;},&quot;scheduleState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Демо-расписание&quot;,&quot;Пустое расписание&quot;,&quot;Ошибка загрузки&quot;],&quot;default&quot;:&quot;Демо-расписание&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;},&quot;submitResult&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Успех (демо)&quot;,&quot;Ошибка сети (демо)&quot;],&quot;default&quot;:&quot;Успех (демо)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;}}">
+// Данные специалистов — со слов специалистов. Отмеченное «проверить» уточнить перед публикацией.
+const BOTH = ['Очно', 'Онлайн'];
+const SPEC_PHOTOS = {
+  korchagina: 'assets/photos/spec-korchagina.jpg',
+  khokhryakova: 'assets/photos/spec-khokhryakova.jpg',
+  tuvaykina: 'assets/photos/spec-tuvaykina.jpg',
+  zyatchenkov: 'assets/photos/spec-zyatchenkov.jpg',
+  molchanova: 'assets/photos/spec-molchanova.jpg',
+  novikova: 'assets/photos/spec-novikova.jpg',
+  rogover: 'assets/photos/spec-rogover.jpg'
+};
+const SPECIALISTS = [
+  {
+    id: 'korchagina', name: 'Корчагина Мария Евгеньевна', short: 'Мария Корчагина', role: 'Гештальт-терапевт, руководитель центра',
+    who: 'Взрослые, подростки, дети', experience: null,
+    tags: ['Гештальт-терапия', 'ВДА', 'Травма'],
+    lead: 'В терапии для меня важно не «чинить», а быть рядом: поддерживать, сопереживать, откликаться чувствами.',
+    education: ['2011–2015 — Финансовый университет при Правительстве РФ', '2015–2017 — Московский психолого-педагогический университет', '2024–2025 — Московский гештальт-институт', 'С 2025 — Московская академия гештальта, обучение продолжается'],
+    methods: ['Гештальт-терапия (терапия контактом): бережная, но честная'],
+    specializations: ['Работа со взрослыми детьми алкоголиков (ВДА)', 'Травма и работа с ней'],
+    topicsTitle: 'Основные темы',
+    topics: ['Поиск и укрепление собственных опор', 'Проживание тяжёлых чувств: стыд, вина, злость, страх', 'Работа с уязвимой частью личности', 'Созависимость', 'Работа с травматичным опытом'],
+    notWith: 'Случаи с психиатрическими диагнозами и зависимостями.',
+    about: [
+      'Меня зовут Мария, мне 32 года. У меня две дочки, и, возможно, именно поэтому я особенно ценю бережность, тепло и честность в отношениях. В терапии для меня важно не «чинить», а быть рядом: поддерживать, сопереживать, откликаться чувствами. Я делюсь своим прожитым опытом ровно настолько, насколько это помогает клиенту, и не боюсь задавать неудобные вопросы, если вижу, что они нужны и будут полезными.',
+      'Для меня терапевтические отношения — это пространство, где встречаются два человека: у одного раны уже затянулись, у другого ещё болят, но они очень похожи. И именно в этом сходстве рождается понимание.',
+      'Я иду за вашим процессом, прислушиваюсь к своему профессиональному любопытству.'
+    ],
+    services: [{ id: 'session', name: 'Консультация', formats: BOTH, duration: 60, price: 4000 }],
+    rules: 'Если отмена или перенос происходят в день сессии, она оплачивается.'
+  },
+  {
+    id: 'khokhryakova', name: 'Хохрякова Юлия Александровна', short: 'Юлия Хохрякова', role: 'Психолог',
+    who: 'Взрослые и подростки', experience: 'Частная практика 2 года',
+    tags: ['Отношения', 'Личные границы', 'ДПДГ / EMDR'],
+    lead: 'В работе — внимание к переживаниям, отношениям, личным границам и устойчивым жизненным сценариям.',
+    education: ['2000–2006 — МПСИ, психолог', '2006–2010 — ГУУ, менеджер', '2021–2023 — МГУ им. М. В. Ломоносова, переподготовка по психоконсультированию и психодиагностике', '2023–2024 — МГИ, 1 ступень', 'С 2025 — МАГ, 2 ступень, обучение продолжается'],
+    methods: ['Психологическое консультирование', 'ДПДГ / EMDR — в работе с травматическим опытом'],
+    specializations: [],
+    topicsTitle: 'С чем работаю',
+    topics: [
+      'Отношения: сложности в паре, конфликты, расставания, повторяющиеся сценарии, эмоциональная зависимость, трудности с близостью',
+      'Отношения с собой: самооценка и самоценность, внутренний критик, чувство вины и стыда, поиск внутренних опор',
+      'Личные границы: трудности с отказом, чрезмерная ответственность за других, отделение собственных желаний от чужих ожиданий',
+      'Эмоциональные состояния: тревога, напряжение, одиночество, чувство отвержения, эмоциональное истощение, трудности с проживанием сильных чувств',
+      'Кризисы и изменения: жизненные переходы, расставания, изменения в семье и отношениях, потеря привычных ориентиров',
+      'Травматический опыт: тяжёлые воспоминания и переживания прошлого; работа с ними в пределах профессиональной компетенции, в том числе с применением ДПДГ / EMDR',
+      'ВДА: последствия взросления в дисфункциональной семье, гиперответственность, сложности с доверием, близостью и собственными потребностями'
+    ],
+    notWith: null,
+    about: ['Психолог с подготовкой в области педагогической психологии, психодиагностики и психологического консультирования. В работе — внимание к переживаниям, отношениям, личным границам и устойчивым жизненным сценариям.'],
+    location: 'Очно: Раменское или Москва — м. Полянка, Третьяковская, Павелецкая.',
+    services: [{ id: 'session', name: 'Консультация', formats: BOTH, duration: 50, price: 3500 }],
+    rules: 'Перенос или отмена — не менее чем за 24 часа, иначе сессия оплачивается полностью.',
+    prepay: 'Первая сессия — предоплата 1 000 ₽.'
+  },
+  {
+    id: 'tuvaykina', name: 'Тувайкина Ольга', short: 'Ольга Тувайкина', role: 'Психолог, гештальт-терапевт, травма-терапевт, расстановщик',
+    who: 'Взрослые, подростки, дети старше 7 лет', experience: 'Стаж 4 года',
+    tags: ['Гештальт-терапия', 'Травма', 'Расстановки'],
+    lead: 'Работаю с тревогой, травмой, потерями и психосоматикой — и с теми, кому хорошо, но хочется лучше.',
+    education: ['Московский гештальт-институт, 2016–2021 (проверить годы: в анкете «2021–2016»)', 'Институт повышения квалификации и профессиональной переподготовки специалистов, психолог, 2022', 'Институт психологии и гештальт-терапии, психологическое консультирование, 2023', 'Институт «Life Practic», курс «Терапия травмы», 2026'],
+    methods: ['Гештальт-терапия', 'Психоанализ', 'Арт-терапия', 'Психологические расстановки', 'Телесная терапия'],
+    specializations: [],
+    topicsTitle: 'Ко мне обращаются',
+    topics: [
+      'Если плохо — физически и/или душевно',
+      'Если хорошо, но хочется лучше, качественнее, приятнее',
+      'Если хочется повысить самооценку, избавиться от «недостаточности» и высокой самокритики',
+      'Если нужно справиться со сложными жизненными ситуациями',
+      'Если хочется найти собственный ответ на волнующие вопросы, новые смыслы',
+      'Проблемы в отношениях: с детьми, родителями, партнёром, друзьями, руководителями',
+      'Тревожное и/или депрессивное состояние, панические атаки',
+      'Страхи и фобии',
+      'Психосоматика, непонятные телесные симптомы',
+      'Желание целостного восприятия себя: когнитивно, эмоционально, телесно',
+      'Кризис или «застой»',
+      'БАР, ОКР, депрессивные и тревожные расстройства, ПРЛ, ПТСР, кПТСР, неврозы',
+      'Потери и утраты, развод и расставание',
+      'Детские и сексуализированные травмы; острые, хронические и шоковые травмы; травмы, связанные со здоровьем',
+      'Поддержка семей военных и участников СВО'
+    ],
+    notWith: 'Химические зависимости, РПП, суицидальные мысли.',
+    about: [],
+    services: [
+      { id: 'session', name: 'Консультация', formats: BOTH, duration: 60, price: 4000 },
+      { id: 'constellation', name: 'Индивидуальная расстановка', formats: BOTH, duration: 60, price: 5000 }
+    ],
+    rules: 'Перенос или отмена — не менее чем за 24 часа, иначе сессия оплачивается полностью.'
+  },
+  {
+    id: 'zyatchenkov', name: 'Зятченков Александр Владимирович', short: 'Александр Зятченков', role: 'Психолог, гештальт-терапевт, супервизор',
+    who: 'Взрослые, подростки, пары и семьи', experience: 'Стаж более 15 лет',
+    tags: ['Гештальт-подход', 'Зависимости', 'Пары и семьи'],
+    lead: 'Сочетаю медицинскую базу и гештальт-подход. Умею выдерживать острые, сложные состояния без спасательства и иллюзий.',
+    education: ['РГГУ, 2008 — психолог, преподаватель психологии', 'МГИ, 2024 — основы гештальт-терапии, гештальт-терапевт'],
+    methods: ['Гештальт-подход'],
+    specializations: ['«Практические методы работы с травматичным опытом», 2023', '«Основы практической работы с детьми и подростками в гештальт-подходе», 2024', '«Гештальт-терапия с семьями», 2025'],
+    topicsTitle: 'С какими темами работаю',
+    topics: ['Зависимости и созависимости', 'Самооценка', 'Проживание острых и кризисных ситуаций', 'Расставания', 'Родительство', 'Мужская идентификация', 'Сексология', 'Парная и семейная терапия (в ко-терапии)', 'Терапия подростков'],
+    notWith: 'Военная травма, суицидальные намерения в острой фазе, острые психиатрические состояния без сопровождения врача-психиатра, дети до 12 лет.',
+    about: ['Меня зовут Александр Зятченков, я практикующий психолог, сертифицированный гештальт-терапевт и супервизор. В практической психологии я более 15 лет. Мой профессиональный фундамент — сочетание медицинской базы и гештальт-подхода. По первому образованию я медик, долгое время работал в сфере психиатрии, наркологии и реабилитации зависимостей. Этот опыт научил меня глубокому пониманию работы нервной системы, физиологии аффектов и психосоматических связей, а также дал высокую эмоциональную устойчивость и способность выдерживать острые, сложные состояния клиентов без спасательства и иллюзий.'],
+    services: [
+      { id: 'adult', name: 'Взрослые', formats: BOTH, duration: 55, price: 4500 },
+      { id: 'teen', name: 'Подростки', formats: ['Очно'], duration: 50, price: 4000 },
+      { id: 'family', name: 'Пары и семьи', formats: ['Очно'], duration: 85, price: 9000 }
+    ],
+    rules: 'Перенос — по договорённости, не менее чем за сутки. Бесплатная отмена — не менее чем за сутки, иначе сессия оплачивается. Форс-мажор обсуждается отдельно.'
+  },
+  {
+    id: 'molchanova', name: 'Молчанова Елена Павловна', short: 'Елена Молчанова', role: 'Интегративный психолог',
+    who: 'Взрослые, дети от 12 лет, семейные пары', experience: 'Практика с 2020 года',
+    tags: ['Гештальт-подход', 'Арт-терапия', 'Песочная терапия'],
+    lead: 'Я не даю советов и рекомендаций, но точно буду рядом в самые сложные или очень хорошие периоды вашей жизни.',
+    education: ['Академия управления и производства, факультет психологии, 2023', 'МГИ, «Теория и практика гештальт-терапии», 2024', 'МГИ, спецкурс «Практические методы работы с травматичным опытом», 2023', 'МГИ, специализация «Гештальт-терапия с детьми», 2024'],
+    methods: ['Гештальт-подход', 'Арт-терапия', 'Песочная терапия', 'Семейно-системные расстановки', 'Психодрама'],
+    specializations: [],
+    topicsTitle: 'С чем работаю',
+    topics: [
+      'Сложные отношения с окружающими, неуверенность в себе, заниженная самооценка',
+      'Возрастные кризисы: подростковые, среднего возраста, кризисы в паре',
+      'Сложности на работе и в отношениях с деньгами',
+      'Выбор профессии, работы, предназначения; «не знаю, чего хочу»',
+      'Детско-родительские, партнёрские и созависимые отношения',
+      'Депрессивные, апатичные, тревожно-депрессивные состояния',
+      'Стресс и выгорание',
+      'Проживание горя и утраты',
+      'Травматический опыт: насилие, в том числе психологическое, разводы, смерть близких, потери',
+      'Психосоматические проявления и симптомы',
+      'Панические атаки, страхи, фобии, тревожные расстройства',
+      'Проблемы сексуального поведения'
+    ],
+    notWith: 'Химические и алкогольные зависимости, сложные психиатрические расстройства: шизофрения, БАР, РПП и др.',
+    about: ['Меня зовут Елена, мне 45 лет, я замужем, у меня трое детей и внук. Мне нравится работать с людьми: я открытый, внимательный и поддерживающий терапевт. Я не даю советов и рекомендаций, но точно буду рядом в самые сложные или очень хорошие периоды вашей жизни. Со мной можно быть самим собой и разделять любые чувства и переживания.'],
+    services: [
+      { id: 'adult', name: 'Взрослые', formats: BOTH, duration: 60, price: 6000 },
+      { id: 'teen', name: 'Дети от 12 лет', formats: BOTH, duration: 50, price: 5000 },
+      { id: 'couple', name: 'Пары', formats: BOTH, duration: 80, price: 9000 }
+    ],
+    rules: 'Отмена или перенос в день записи — сессия оплачивается.'
+  },
+  {
+    id: 'novikova', name: 'Новикова Мария Петровна', short: 'Мария Новикова', role: 'Психолог, гештальт-терапевт',
+    who: 'Индивидуальная работа', experience: null,
+    tags: ['Гештальт-терапия', 'Созависимость', 'Тревога'],
+    lead: 'Поддерживаю в проработке травматических переживаний и помогаю выйти из созависимых отношений.',
+    education: ['2021–2024 — Московский университет «Синергия», психолог', '2023–2025 — Московский гештальт-институт, 1 ступень, гештальт-терапевт', 'С 2026 — Московская академия гештальта, 2 ступень, обучение продолжается'],
+    methods: ['Гештальт-терапия'],
+    specializations: [],
+    topicsTitle: 'Основные направления',
+    topics: [
+      'Индивидуальное консультирование и психотерапия',
+      'Выход из созависимых отношений, выстраивание здоровых границ',
+      'Проработка травматических переживаний',
+      'Личностный рост и самопознание',
+      'Тревога, принятие решений, управление стрессом'
+    ],
+    notWith: 'Зависимости и суицидальные намерения.',
+    about: [
+      'Меня зовут Мария, мне 36 лет. Я воспитываю двух дочерей, 17 и 8 лет, и это многое даёт мне в понимании жизни и человеческих отношений.',
+      'Сейчас я работаю психологом в Ногинском пансионате «Добрый дом», где живут люди с психическими расстройствами, и вместе с ко-терапевтом запускаю терапевтическую группу. Продолжаю учиться гештальт-терапии на второй ступени в Московской академии гештальта.',
+      'Для меня важны доверительные терапевтические отношения, эмпатия, внимательность и ответственность. Я бережно отношусь к этике и беру те запросы, где могу помочь качественно и безопасно.'
+    ],
+    services: [{ id: 'session', name: 'Консультация', formats: BOTH, duration: 60, price: 4000 }],
+    rules: 'Если отмена или перенос происходят менее чем за сутки до сессии, она оплачивается.'
+  },
+  {
+    id: 'rogover', name: 'Роговер Юлия Викторовна', short: 'Юлия Роговер', role: 'Психолог-консультант в гештальт-подходе',
+    who: 'Взрослые', experience: null,
+    tags: ['Гештальт-подход', 'Выгорание', 'Самоопределение'],
+    lead: 'Консультирование — пространство, где можно постепенно перестать быть тем, кем «надо», и лучше понять, кто ты есть на самом деле.',
+    education: ['1999–2004 — Московский государственный областной университет', 'С 2023 — Московский гештальт-институт, вторая ступень, обучение завершается', 'С 2026 — Московский институт психоанализа, магистратура, обучение продолжается'],
+    methods: ['Гештальт-подход'],
+    specializations: ['Работа со взрослыми детьми алкоголиков (ВДА), 2025'],
+    topicsTitle: 'С какими запросами можно обратиться',
+    topics: [
+      'Профессиональная идентичность: неудовлетворённость работой и профессиональной реализацией, кризисы карьерного самоопределения, конфликт между своими желаниями и внешними требованиями, страх профессиональной несостоятельности',
+      'Самооценка и отношения с собой: неуверенность в себе и самокритика, обесценивание своих достижений, зависимость от чужого мнения и оценки, сложности с пониманием своих желаний и потребностей, поиск самоценности и внутренних опор',
+      'Эмоциональное состояние и выгорание: эмоциональное и профессиональное истощение, потеря интереса, энергии и мотивации, ощущение, что приходится постоянно соответствовать ожиданиям, трудности с восстановлением ресурсов',
+      'Жизненные и личностные кризисы: переоценка ценностей и приоритетов, потеря привычных смыслов и ориентиров, неопределённость и страх перемен, сложности с принятием важных решений, поиск себя и своего пути'
+    ],
+    notWith: 'Острые психиатрические состояния, кризисные ситуации с высоким риском для жизни и случаи, где нужна специализированная клиническая помощь.',
+    about: [
+      'Мне 45. Мой профессиональный путь уже много лет связан с людьми — их переживаниями, трудностями, отношениями и поиском себя. Я работаю в сфере управления персоналом, и большое место в этой работе занимают индивидуальные беседы с людьми, которые переживают сложные жизненные и профессиональные ситуации.',
+      'Я часто встречаюсь с эмоциональным истощением и выгоранием, внутренними и межличностными конфликтами, неуверенностью в себе, обесцениванием своих достижений и трудностями самоопределения. Этот опыт сформировал мой интерес к более глубокой психологической работе и стал основой для индивидуальной практики в гештальт-подходе.',
+      'Работаю под регулярной супервизией, уделяю особое внимание профессиональной рефлексии, этике и границам консультативной работы.'
+    ],
+    services: [{ id: 'session', name: 'Консультация', formats: BOTH, duration: 60, price: 3000 }],
+    rules: 'Если отмена или перенос происходят в день сессии, она оплачивается.'
+  }
+];
+const rub = p => p.toLocaleString('ru-RU') + ' ₽';
+const fmtDur = m => m >= 60 && m % 60 === 0 ? (m / 60 === 1 ? '1 час' : (m / 60) + ' ч') : m >= 60 ? Math.floor(m / 60) + ' ч ' + (m % 60) + ' мин' : m + ' мин';
+// Демо-расписание. Реальные часы, перерывы и исключения задаёт владелица.
+const SCHEDULE = {
+  timezone: 'Europe/Moscow', minLeadMinutes: 180, horizonDays: 28, slotStepMinutes: 60,
+  week: { 0: [], 1: [['10:00', '19:00']], 2: [['12:00', '20:00']], 3: [['10:00', '19:00']], 4: [['12:00', '20:00']], 5: [['10:00', '17:00']], 6: [['11:00', '15:00']] },
+  breaks: [['14:00', '15:00']],
+  closedDates: []
+};
+const UTM = ['utm_source', 'utm_medium', 'utm_campaign'];
+// Движение: появление 520 мс, сдвиг 16 px, один раз; отключается при prefers-reduced-motion.
+const EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+const FROM = { opacity: 0, transform: 'translateY(16px)' };
+const TO = { opacity: 1, transform: 'translateY(0)' };
+
+class Component extends DCLogic {
+  catRef = React.createRef();
+  skipRef = React.createRef();
+  burgerRef = React.createRef();
+  splashLabelRef = React.createRef();
+  railRef = React.createRef();
+  detailRef = React.createRef();
+  state = {
+    splash: this.shouldSplash(), fading: false, reduce: this.prefersReduce(),
+    wide: typeof window === 'undefined' ? true : window.innerWidth >= 1000,
+    compact: typeof window === 'undefined' ? false : window.innerWidth < 700,
+    tiny: typeof window === 'undefined' ? false : window.innerWidth < 380,
+    menuOpen: false, serviceId: null, specialistId: null, format: null, openSpec: null,
+    date: null, time: null, weekOffset: 0,
+    name: '', phone: '', comment: '', consent: false, tried: false, submit: 'idle'
+  };
+
+  prefersReduce() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  shouldSplash() {
+    const m = this.props.splashMode ?? 'При каждом открытии';
+    if (m === 'Выключена') return false;
+    if (m === 'Всегда') return true;
+    try {
+      // Переход внутри сайта (со статьи на главную) — без заставки
+      const internal = sessionStorage.getItem('rc-internal-nav');
+      if (internal) { sessionStorage.removeItem('rc-internal-nav'); if (Date.now() - +internal < 30000) return false; }
+      if (location.hash && location.hash.length > 1 && location.hash !== '#top') return false;
+      const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'back_forward') return false;
+      if (m === 'Раз за сессию' && sessionStorage.getItem('rc-splash-seen')) return false;
+    } catch (e) {}
+    return true;
+  }
+
+  componentDidMount() {
+    this._onResize = () => {
+      const w = window.innerWidth >= 1000, c = window.innerWidth < 700;
+      if (w !== this.state.wide) this.setState({ wide: w, menuOpen: false });
+      if (c !== this.state.compact) this.setState({ compact: c });
+      const t = window.innerWidth < 380;
+      if (t !== this.state.tiny) this.setState({ tiny: t });
+    };
+    this._onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      if (this.state.splash) this.closeSplash();
+      else if (this.state.menuOpen) this.closeMenu(true);
+    };
+    this._onToggle = (e) => {
+      const d = e.target;
+      if (!d || d.tagName !== 'DETAILS') return;
+      const icon = d.querySelector('summary [aria-hidden]');
+      if (icon) { icon.style.transition = 'transform 240ms ' + EASE; icon.style.transform = d.open ? 'rotate(45deg)' : 'none'; }
+      if (d.open && !this.state.reduce && d.animate) {
+        Array.from(d.children).filter(c => c.tagName !== 'SUMMARY').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(-6px)' }, TO], { duration: 260, easing: EASE }));
+      }
+    };
+    window.addEventListener('resize', this._onResize);
+    document.addEventListener('keydown', this._onKey);
+    document.addEventListener('toggle', this._onToggle, true);
+    this.setupMotion();
+    if (this.state.splash) this.startSplash();
+    else this.playHero(60);
+  }
+
+  // Скрываем только из JS: без скрипта всё содержимое остаётся видимым.
+  prep(el, from, duration) {
+    const f = from || FROM;
+    el.style.opacity = '0'; el.style.transform = f.transform;
+    return { el, f, duration: duration || 520 };
+  }
+  run(h, delay) {
+    const { el, f, duration } = h;
+    const clear = () => { el.style.opacity = ''; el.style.transform = ''; };
+    try {
+      const a = el.animate([f, TO], { duration, delay, easing: EASE, fill: 'backwards' });
+      clear();
+      a.finished.catch(() => {});
+    } catch (e) { clear(); }
+  }
+  prepHero() {
+    const site = document.getElementById('rc-site');
+    if (!site || this.state.reduce || !Element.prototype.animate) { this._hero = []; return; }
+    this._hero = Array.from(site.querySelectorAll('[data-hero],[data-hero-sun]')).map(el =>
+      el.hasAttribute('data-hero-sun') ? this.prep(el, { opacity: 0, transform: 'translateY(22%) scale(0.9)' }, 900) : this.prep(el)
+    );
+  }
+  playHero(base) {
+    const list = this._hero || [];
+    this._hero = [];
+    list.forEach((a, i) => this.run(a, base + i * 90));
+  }
+  setupMotion() {
+    this.prepHero();
+    const site = document.getElementById('rc-site');
+    if (!site || this.state.reduce || !Element.prototype.animate || !window.IntersectionObserver) return;
+    this._rev = new Map();
+    this._io = new IntersectionObserver((entries) => {
+      entries.filter(e => e.isIntersecting)
+        .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
+        .forEach((e, i) => {
+          const a = this._rev.get(e.target);
+          if (a) { this.run(a, Math.min(i * 80, 400)); this._rev.delete(e.target); }
+          this._io.unobserve(e.target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    site.querySelectorAll('[data-reveal]').forEach(el => { this._rev.set(el, this.prep(el)); this._io.observe(el); });
+  }
+  replaySplash = () => {
+    if (this.state.splash) return;
+    window.scrollTo(0, 0);
+    this.prepHero();
+    this.setState({ splash: true, fading: false }, () => this.startSplash());
+  };
+  componentDidUpdate(prev) {
+    if (prev.splashMode !== this.props.splashMode && this.props.splashMode === 'Всегда' && !this.state.splash) {
+      this.setState({ splash: true, fading: false }, () => this.startSplash());
+    }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    document.removeEventListener('keydown', this._onKey);
+    document.removeEventListener('toggle', this._onToggle, true);
+    if (this._io) this._io.disconnect();
+    this._closed = true;
+    [this._cap, this._doneT, this._fadeT].forEach(clearTimeout);
+    try { this._player && this._player.destroy(); } catch (e) {}
+    this.unlock();
+  }
+
+  lock() { document.documentElement.style.overflow = 'hidden'; const s = document.getElementById('rc-site'); if (s) s.setAttribute('inert', ''); }
+  unlock() { document.documentElement.style.overflow = ''; const s = document.getElementById('rc-site'); if (s) s.removeAttribute('inert'); }
+  loadPlayer() {
+    if (window.CatAnimation) return Promise.resolve(window.CatAnimation);
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'assets/player.js';
+      s.onload = () => window.CatAnimation ? res(window.CatAnimation) : rej(new Error('player'));
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+  startSplash() {
+    this._closed = false;
+    clearTimeout(this._cap);
+    this._cap = setTimeout(() => this.closeSplash(), 4000); // общий предел, ставится до запуска анимации
+    try { sessionStorage.setItem('rc-splash-seen', '1'); } catch (e) {}
+    this.lock();
+    setTimeout(() => {
+      try { this.skipRef.current && this.skipRef.current.focus({ preventScroll: true }); } catch (e) {}
+      const lab = this.splashLabelRef.current;
+      if (lab && lab.animate && !this.state.reduce) lab.animate([{ opacity: 0, transform: 'translateY(8px)' }, TO], { duration: 520, delay: 700, easing: EASE, fill: 'backwards' });
+    }, 0);
+    if (this.state.reduce) { this._doneT = setTimeout(() => this.closeSplash(), 700); return; }
+    Promise.all([
+      this.loadPlayer(),
+      fetch('assets/walk.json').then(r => { if (!r.ok) throw new Error('walk'); return r.json(); })
+    ]).then(([CA, data]) => {
+      if (this._closed || !this.catRef.current) return;
+      const box = this.catRef.current;
+      this._player = CA.mount(box, data, {
+        label: 'Рыжий кот подходит',
+        onComplete: () => { clearTimeout(this._doneT); this._doneT = setTimeout(() => this.closeSplash(), 300); }
+      });
+      // Кот входит целиком, без обрезки по краю сцены; короткое проявление вместо жёсткого появления
+      const svg = box.querySelector('svg');
+      if (svg) { svg.style.overflow = 'visible'; svg.setAttribute('shape-rendering', 'geometricPrecision'); }
+      if (box.animate) box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: EASE });
+    }).catch(() => this.closeSplash());
+  }
+  closeSplash = () => {
+    if (this._closed) return;
+    this._closed = true;
+    clearTimeout(this._cap); clearTimeout(this._doneT);
+    const hadFocus = document.activeElement === this.skipRef.current;
+    this.unlock();
+    this.setState({ fading: true });
+    this.playHero(120);
+    this._fadeT = setTimeout(() => {
+      try { this._player && this._player.destroy(); } catch (e) {}
+      this._player = null;
+      this.setState({ splash: false, fading: false });
+      if (hadFocus || document.activeElement === document.body) { const m = document.getElementById('rc-main'); try { m && m.focus({ preventScroll: true }); } catch (e) {} }
+    }, 260);
+  };
+
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  closeMenu(returnFocus) { this.setState({ menuOpen: false }, () => { if (returnFocus && this.burgerRef.current) this.burgerRef.current.focus(); }); }
+
+  // Время центра — Europe/Moscow, независимо от часового пояса устройства
+  mskNow() {
+    const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const g = t => (p.find(x => x.type === t) || {}).value;
+    return { date: `${g('year')}-${g('month')}-${g('day')}`, min: (+g('hour') % 24) * 60 + +g('minute') };
+  }
+  utc(s) { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); }
+  addDays(s, n) { const d = this.utc(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  diffDays(a, b) { return Math.round((this.utc(b) - this.utc(a)) / 864e5); }
+  toMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+  fmtMin(n) { return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); }
+  fmt(s, o) { return new Intl.DateTimeFormat('ru-RU', Object.assign({ timeZone: 'UTC' }, o)).format(this.utc(s)); }
+
+  railBy(dir) {
+    const r = this.railRef.current; if (!r) return;
+    const card = r.querySelector('article'); const step = card ? card.getBoundingClientRect().width + 16 : 320;
+    r.scrollBy({ left: dir * step, behavior: this.state.reduce ? 'auto' : 'smooth' });
+  }
+  toggleSpec(id) {
+    const open = this.state.openSpec === id ? null : id;
+    this.setState({ openSpec: open }, () => {
+      if (!open) return;
+      const el = this.detailRef.current; if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top, behavior: this.state.reduce ? 'auto' : 'smooth' });
+      const h = document.getElementById('spec-detail-h'); h && h.focus({ preventScroll: true });
+      if (el.animate && !this.state.reduce) el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+    });
+  }
+  spec() { return SPECIALISTS.find(x => x.id === this.state.specialistId) || null; }
+  services() { const sp = this.spec(); return sp ? sp.services : []; }
+  service() { const list = this.services(); return list.length === 1 ? list[0] : list.find(s => s.id === this.state.serviceId) || null; }
+  formats() { const s = this.service(); return s ? s.formats : []; }
+  format() { const f = this.formats(); return f.length === 1 ? f[0] : (f.includes(this.state.format) ? this.state.format : null); }
+  selectSpecialist(id, serviceId) {
+    const sp = SPECIALISTS.find(x => x.id === id);
+    const st = { specialistId: id, serviceId: serviceId || (sp.services.length === 1 ? sp.services[0].id : null) };
+    const svc = sp.services.find(x => x.id === st.serviceId);
+    if (this.state.date && this.state.time && svc && !this.slotsFor(this.state.date, svc.duration, this.mskNow()).includes(this.state.time)) st.time = null;
+    this.setState(st);
+  }
+  schedStatus() { const v = this.props.scheduleState; return v === 'Пустое расписание' ? 'empty' : v === 'Ошибка загрузки' ? 'error' : 'ok'; }
+  slotsFor(date, duration, now) {
+    const S = SCHEDULE;
+    if (date < now.date || S.closedDates.includes(date)) return [];
+    if (this.diffDays(now.date, date) >= S.horizonDays) return [];
+    const out = [];
+    for (const [a, b] of (S.week[this.utc(date).getUTCDay()] || [])) {
+      for (let t = this.toMin(a); t + duration <= this.toMin(b); t += S.slotStepMinutes) {
+        if (S.breaks.some(([x, y]) => t < this.toMin(y) && t + duration > this.toMin(x))) continue;
+        if (date === now.date && t < now.min + S.minLeadMinutes) continue;
+        out.push(this.fmtMin(t));
+      }
+    }
+    return out;
+  }
+  duration() { const s = this.service(); return s ? s.duration : 60; }
+
+  selectDate(date) { this.setState({ date, time: null }); }
+  selectService(id) {
+    const svc = this.services().find(s => s.id === id);
+    const st = { serviceId: id };
+    if (this.state.date && this.state.time && svc && !this.slotsFor(this.state.date, svc.duration, this.mskNow()).includes(this.state.time)) st.time = null;
+    this.setState(st);
+  }
+  validate() {
+    const e = {}, s = this.state;
+    if (!this.spec()) e.spec = 'Выберите специалиста';
+    else if (!this.service()) e.service = 'Выберите услугу';
+    else if (!this.format()) e.format = 'Выберите формат: очно или онлайн';
+    if (this.schedStatus() === 'ok' && (!s.date || !s.time)) e.time = s.date ? 'Выберите время' : 'Выберите дату и время';
+    if (s.name.trim().length < 2) e.name = 'Укажите, как к вам обращаться';
+    const digits = s.phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) e.phone = digits.length ? 'Проверьте номер: нужно не меньше 10 цифр' : 'Укажите телефон для связи';
+    if (!s.consent) e.consent = 'Без согласия мы не сможем принять заявку';
+    return e;
+  }
+  onSubmit = (ev) => {
+    ev.preventDefault();
+    if (this.state.submit === 'sending') return;
+    const errs = this.validate();
+    const order = ['spec', 'service', 'format', 'time', 'name', 'phone', 'consent'];
+    const first = order.find(k => errs[k]);
+    if (first) {
+      const id = { spec: 'rc-f-spec', service: 'rc-f-service', format: 'rc-f-format', time: 'rc-f-time', name: 'rc-name', phone: 'rc-phone', consent: 'rc-consent' }[first];
+      this.setState({ tried: true }, () => { const el = document.getElementById(id); el && el.focus(); });
+      return;
+    }
+    // Демо: приёмщик не подключён, данные не уходят. В Tilda здесь штатная отправка нативной формы.
+    this.setState({ submit: 'sending' }, () => {
+      const r = this.props.submitResult === 'Ошибка сети (демо)' ? 'error' : 'demo-success';
+      this.setState({ submit: r }, () => { if (r === 'demo-success') { const h = document.getElementById('rc-success'); h && h.focus(); } });
+    });
+  };
+  resetForm = () => this.setState({ submit: 'idle', name: '', phone: '', comment: '', consent: false, tried: false, date: null, time: null });
+
+  payload() {
+    const s = this.state, svc = this.service(), sp = this.spec(), fm = this.format();
+    const rows = [
+      ['name', s.name], ['phone', s.phone], ['service_id', svc ? svc.id : ''], ['service_name', svc ? svc.name : ''],
+      ['specialist_id', sp ? sp.id : ''], ['specialist_name', sp ? sp.name : ''],
+      ['format', fm || ''], ['price_rub', svc ? String(svc.price) : ''],
+      ['requested_date', s.date || ''], ['requested_time', s.time || ''], ['timezone', 'Europe/Moscow'],
+      ['duration_minutes', svc ? String(svc.duration) : ''], ['comment', s.comment], ['consent', s.consent ? 'yes' : 'no'],
+      ['page_url', location.origin + location.pathname]
+    ];
+    try { const q = new URLSearchParams(location.search); UTM.forEach(k => { if (q.get(k)) rows.push([k, q.get(k)]); }); } catch (e) {}
+    return rows.map(([k, v]) => ({ k, v: v || '—' }));
+  }
+
+  renderVals() {
+    const s = this.state, devNotes = this.props.devNotes ?? true;
+    const now = this.mskNow(), dur = this.duration(), svcList = this.services(), svc = this.service(), sp = this.spec(), fm = this.format(), fmList = this.formats();
+    const status = this.schedStatus();
+    const maxWeek = Math.floor((SCHEDULE.horizonDays - 1) / 7);
+    const wo = Math.min(s.weekOffset, maxWeek);
+    const start = this.addDays(now.date, wo * 7);
+    const maxDate = this.addDays(now.date, SCHEDULE.horizonDays - 1);
+    const errs = s.tried ? this.validate() : {};
+    const price = p => p ? p.toLocaleString('ru-RU') + ' ₽' : 'Уточняется';
+    const SEL = { bg: '#1F3A2A', fg: '#FBF1E1', border: '2px solid #1F3A2A' };
+    const AV = { bg: '#FFFDF8', fg: '#1F3A2A', border: '1.5px solid #E8D9BF' };
+    const OFF = { bg: 'transparent', fg: '#635A45', border: '1.5px dashed #E8D9BF' };
+
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const ds = this.addDays(start, i);
+      const n = this.slotsFor(ds, dur, now).length;
+      const sel = ds === s.date, off = n === 0;
+      const st = sel ? SEL : off ? OFF : AV;
+      days.push(Object.assign({}, st, {
+        wd: this.fmt(ds, { weekday: 'short' }), num: this.fmt(ds, { day: 'numeric' }),
+        sub: sel ? '✓ выбрано' : off ? 'нет приёма' : this.fmt(ds, { month: 'short' }).replace('.', ''),
+        pressed: sel ? 'true' : 'false', disabled: off, cursor: off ? 'not-allowed' : 'pointer',
+        label: this.fmt(ds, { weekday: 'long', day: 'numeric', month: 'long' }) + (off ? ', нет приёма' : sel ? ', выбрано' : ''),
+        onClick: () => this.selectDate(ds)
+      }));
+    }
+    const slotList = s.date ? this.slotsFor(s.date, dur, now) : [];
+    const slots = slotList.map(t => {
+      const sel = t === s.time;
+      return Object.assign({}, sel ? SEL : AV, { t, mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', label: t + (sel ? ', выбрано' : ''), onClick: () => this.setState({ time: t }) });
+    });
+    const devOffset = -new Date().getTimezoneOffset();
+    const tzNote = devOffset !== 180 ? ' На вашем устройстве другой часовой пояс — мы показываем время по Москве.' : '';
+    const longDate = s.date ? this.fmt(s.date, { weekday: 'long', day: 'numeric', month: 'long' }) : null;
+
+    const __vals = {
+      splash: s.splash, reduce: s.reduce, catRef: this.catRef, skipRef: this.skipRef, closeSplash: this.closeSplash,
+      splashLabelRef: this.splashLabelRef, replaySplash: this.replaySplash,
+      splashOpacity: s.fading ? 0 : 1, splashPointer: s.fading ? 'none' : 'auto',
+      wide: s.wide, narrow: !s.wide, compact: s.compact, notCompact: !s.compact, notTiny: !s.tiny, menuOpen: s.menuOpen && !s.wide, menuExpanded: s.menuOpen ? 'true' : 'false',
+      menuLabel: s.menuOpen ? 'Закрыть меню' : 'Открыть меню', burgerRef: this.burgerRef, toggleMenu: this.toggleMenu,
+      bar1: s.menuOpen ? 'translateY(4px) rotate(45deg)' : 'none', bar2: s.menuOpen ? 'translateY(-4px) rotate(-45deg)' : 'none',
+      closeMenuLink: () => this.setState({ menuOpen: false }),
+      devNotes, noDevNotes: !devNotes,
+      specialists: SPECIALISTS.map((x, i) => {
+        const min = Math.min.apply(null, x.services.map(v => v.price));
+        const durs = Array.from(new Set(x.services.map(v => v.duration)));
+        const anyOnline = x.services.some(v => v.formats.includes('Онлайн'));
+        return {
+          name: x.name, role: x.role, lead: x.lead, who: x.who, photoId: 'spec-photo-' + x.id, photoSrc: SPEC_PHOTOS[x.id] || '', photoHint: 'Портрет · ' + x.short,
+          experience: x.experience || '', hasExperience: !!x.experience,
+          formatText: anyOnline ? 'Очно и онлайн' : 'Очно',
+          priceText: (x.services.length > 1 ? 'от ' : '') + rub(min),
+          durText: durs.length > 1 ? Math.min.apply(null, durs) + '–' + Math.max.apply(null, durs) + ' мин' : fmtDur(durs[0]),
+          tags: x.tags, education: x.education, methods: x.methods,
+          specializations: x.specializations, hasSpecializations: x.specializations.length > 0,
+          topicsTitle: x.topicsTitle, topics: x.topics,
+          notWith: x.notWith || '', hasNotWith: !!x.notWith,
+          about: x.about, hasAbout: x.about.length > 0,
+          location: x.location || '', hasLocation: !!x.location,
+          prepay: x.prepay || '', hasPrepay: !!x.prepay,
+          rules: x.rules,
+          services: x.services.map(v => ({ name: v.name, meta: v.formats.join(' и ').toLowerCase().replace(/^./, c => c.toUpperCase()) + ' · ' + fmtDur(v.duration), price: rub(v.price), choose: () => this.selectSpecialist(x.id, v.id) })),
+          bookLabel: 'Записаться к ' + (x.short.split(' ')[0] === 'Александр' ? 'Александру' : x.short.split(' ')[0].replace(/я$/, 'и').replace(/а$/, 'е')),
+          choose: () => this.selectSpecialist(x.id),
+          bg: i % 2 ? '#E3EDC2' : '#FFE0C2', id: x.id, headId: 'spec-h-' + x.id,
+          expanded: s.openSpec === x.id ? 'true' : 'false', moreLabel: s.openSpec === x.id ? 'Скрыть' : 'Подробнее',
+          moreBg: s.openSpec === x.id ? '#1F3A2A' : 'transparent', moreFg: s.openSpec === x.id ? '#FBF1E1' : '#1F3A2A',
+          cardBorder: s.openSpec === x.id ? '2px solid #1F3A2A' : '1px solid #E8D9BF',
+          toggle: () => this.toggleSpec(x.id)
+        };
+      }),
+      railRef: this.railRef, detailRef: this.detailRef, railPrev: () => this.railBy(-1), railNext: () => this.railBy(1),
+      closeDetail: () => this.toggleSpec(s.openSpec),
+      priceGroups: SPECIALISTS.map(x => ({
+        name: x.short, role: x.role, rules: x.rules, prepay: x.prepay || '', hasPrepay: !!x.prepay,
+        rows: x.services.map(v => ({ name: v.name, meta: v.formats.join(' и ').toLowerCase().replace(/^./, c => c.toUpperCase()) + ' · ' + fmtDur(v.duration), price: rub(v.price), label: 'Выбрать время: ' + x.short + ', ' + v.name, choose: () => this.selectSpecialist(x.id, v.id) }))
+      })),
+      specOptions: SPECIALISTS.map(x => { const sel = sp && sp.id === x.id; const min = Math.min.apply(null, x.services.map(v => v.price)); return Object.assign({}, sel ? SEL : AV, { name: x.short, meta: (x.services.length > 1 ? 'от ' : '') + rub(min), mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', onClick: () => this.selectSpecialist(x.id) }); }),
+      errSpec: errs.spec || '', errFormat: errs.format || '',
+      showServices: !!sp && svcList.length > 1,
+      showFormats: !!svc && fmList.length > 1,
+      formatOptions: fmList.map(f => { const sel = fm === f; return Object.assign({}, sel ? SEL : AV, { name: f, mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', onClick: () => this.setState({ format: f }) }); }),
+      onlyFormatNote: svc && fmList.length === 1 ? 'Эта услуга проводится только ' + fmList[0].toLowerCase() + '.' : '',
+      locationNote: sp && sp.location && fm !== 'Онлайн' ? sp.location : '',
+      rulesNote: sp ? sp.rules : '', prepayNote: sp && sp.prepay ? sp.prepay : '',
+      multiService: svcList.length > 1,
+      serviceOptions: svcList.map(x => { const sel = svc && svc.id === x.id; return Object.assign({}, sel ? SEL : AV, { name: x.name, meta: fmtDur(x.duration) + ' · ' + rub(x.price), mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', onClick: () => this.selectService(x.id) }); }),
+      schedOk: status === 'ok', schedProblem: status !== 'ok',
+      schedProblemTitle: status === 'empty' ? 'Расписание пока не опубликовано' : 'Не удалось загрузить расписание',
+      schedProblemText: status === 'empty' ? 'Свяжитесь с нами, и мы подберём удобное время.' : 'Попробуйте обновить страницу или свяжитесь с нами напрямую.',
+      weekLabel: this.fmt(start, { day: 'numeric', month: 'long' }) + ' — ' + this.fmt(this.addDays(start, 6), { day: 'numeric', month: 'long' }),
+      prevDisabled: wo <= 0, nextDisabled: wo >= maxWeek, prevOpacity: wo <= 0 ? 0.4 : 1, nextOpacity: wo >= maxWeek ? 0.4 : 1,
+      prevWeek: () => this.setState({ weekOffset: Math.max(0, wo - 1) }),
+      nextWeek: () => this.setState({ weekOffset: Math.min(maxWeek, wo + 1) }),
+      days, minDate: now.date, maxDate, dateValue: s.date || '',
+      onNativeDate: (e) => { const v = e.target.value; if (!v || v < now.date || v > maxDate) return; this.setState({ date: v, time: null, weekOffset: Math.floor(this.diffDays(now.date, v) / 7) }); },
+      slotsTitle: s.date ? 'Время · ' + longDate : 'Время',
+      slots, hasSlots: slots.length > 0,
+      slotsEmptyText: !s.date ? 'Сначала выберите дату' : slots.length === 0 ? 'В этот день свободного времени нет. Выберите другую дату.' : '',
+      tzNote,
+      liveText: s.date && s.time ? 'Выбрано: ' + longDate + ', ' + s.time + ' по московскому времени' : '',
+      timeBorder: errs.time ? '1.5px solid #A8321C' : '1.5px solid transparent',
+      name: s.name, phone: s.phone, comment: s.comment, consent: s.consent,
+      onName: e => this.setState({ name: e.target.value }), onPhone: e => this.setState({ phone: e.target.value }),
+      onComment: e => this.setState({ comment: e.target.value }), onConsent: e => this.setState({ consent: e.target.checked }),
+      errService: errs.service || '', errTime: errs.time || '', errName: errs.name || '', errPhone: errs.phone || '', errConsent: errs.consent || '',
+      nameInvalid: errs.name ? 'true' : 'false', phoneInvalid: errs.phone ? 'true' : 'false', consentInvalid: errs.consent ? 'true' : 'false',
+      nameBorder: errs.name ? '2px solid #A8321C' : '1.5px solid #E8D9BF', phoneBorder: errs.phone ? '2px solid #A8321C' : '1.5px solid #E8D9BF',
+      sumService: svc ? svc.name : '—', sumSpecialist: sp ? sp.short : 'Не выбран', sumFormat: fm || '—',
+      sumDate: longDate || '—', sumTime: s.time ? s.time + ' (МСК)' : '—', sumDuration: svc ? fmtDur(svc.duration) : '—', sumPrice: svc ? rub(svc.price) : '—',
+      onSubmit: this.onSubmit, sending: s.submit === 'sending', submitLabel: s.submit === 'sending' ? 'Отправляем…' : 'Отправить заявку',
+      showForm: s.submit !== 'demo-success', showSuccess: s.submit === 'demo-success', showError: s.submit === 'error',
+      successDate: s.date ? this.fmt(s.date, { day: 'numeric', month: 'long' }) : '', time: s.time,
+      payloadRows: this.payload(), resetForm: this.resetForm
+    };
+    const d = __vals.specialists.find(x => x.id === s.openSpec);
+    __vals.hasDetail = !!d;
+    __vals.detail = d || { education: [], methods: [], specializations: [], about: [], topics: [], services: [] };
+    return __vals;
+  }
+}
+</script>
+</body>
+</html>

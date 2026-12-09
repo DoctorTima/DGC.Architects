@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Статья — психологический центр «Рыжий кот», Раменское</title>
+<meta name="description" content="Статьи психологического центра «Рыжий кот» в Раменском: о чувствах, отношениях и терапии простыми словами.">
+<link rel="icon" href="assets/cat_clean.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBF1E1;color:#1F3A2A;font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:#1F3A2A}
+a:hover{color:#1F3A2A}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #1F3A2A;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+</style>
+</helmet>
+
+<div aria-hidden="true" style="position:fixed; top:0; left:0; right:0; height:4px; z-index:60; pointer-events:none">
+<div ref="{{ barRef }}" style="height:100%; background:#FF8A3D; transform-origin:0 50%; transform:scaleX(0)"></div>
+</div>
+
+<div style="min-height:100vh; display:flex; flex-direction:column">
+<header style="position:sticky; top:0; z-index:40; background:#FBF1E1; border-bottom:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px">
+<a href="index.html" aria-label="Рыжий кот, Раменское — на главную" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#1F3A2A; min-height:44px">
+<img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px; display:block">
+<span style="display:flex; flex-direction:column; line-height:1.15"><span style="font-size:18px; font-weight:500">Рыжий кот</span><span style="font-size:13px; color:#635A45">Раменское</span></span>
+</a>
+<nav aria-label="Основное меню" style="display:flex; align-items:center; gap:clamp(12px,2vw,24px)">
+<a href="stati.html" style="font-size:16px; font-weight:500; text-decoration:none; min-height:44px; display:flex; align-items:center; text-underline-offset:6px" style-hover="text-decoration:underline">Все статьи</a>
+<a href="index.html#zapis" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 18px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться</a>
+</nav>
+</div>
+</header>
+
+<main id="rc-main" style="flex:1">
+<sc-if value="{{ found }}" hint-placeholder-val="{{ true }}">
+<article>
+<section style="background:{{ a.bg }}; padding:clamp(24px,4vw,48px) 0 0; overflow:hidden">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(16px,4vw,56px); align-items:end">
+<div style="display:flex; flex-direction:column; gap:20px; padding-bottom:clamp(28px,4vw,56px); min-width:0">
+<nav aria-label="Хлебные крошки">
+<ol style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; font-size:15px; color:#635A45">
+<li><a href="index.html" style="color:#635A45; text-underline-offset:3px">Главная</a></li>
+<li aria-hidden="true">/</li>
+<li><a href="stati.html" style="color:#635A45; text-underline-offset:3px">Статьи</a></li>
+</ol>
+</nav>
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:15px">
+<a href="stati.html?t={{ a.topic }}" style="display:inline-flex; align-items:center; min-height:32px; padding:4px 12px; border-radius:999px; background:#FBF1E1; color:#1F3A2A; font-weight:500; text-decoration:none">{{ a.topicName }}</a>
+<span style="color:#635A45">{{ a.minutesText }}</span>
+</div>
+<h1 style="margin:0; font-size:clamp(32px,4.6vw,58px); line-height:1.08; font-weight:500; letter-spacing:-0.02em; text-wrap:balance">{{ a.title }}</h1>
+<sc-if value="{{ a.hasSub }}" hint-placeholder-val="{{ false }}">
+<p style="margin:-6px 0 0; font-size:clamp(19px,1.8vw,24px); line-height:1.35; color:#1F3A2A; text-wrap:balance">{{ a.sub }}</p>
+</sc-if>
+<p style="margin:0; font-size:15px; color:#635A45">Психологический центр «Рыжий кот»</p>
+</div>
+<div aria-hidden="true" style="display:flex; justify-content:center; align-items:flex-end; min-height:clamp(200px,26vw,340px)">
+<img src="assets/cats-sm/{{ a.cat }}.webp" alt="" width="{{ a.catW }}" height="{{ a.catH }}" loading="lazy" decoding="async" style="display:block; width:auto; height:clamp(200px,26vw,340px); max-width:100%; object-fit:contain; margin-bottom:-6px">
+</div>
+</div>
+</section>
+
+<div style="max-width:1280px; margin:0 auto; padding:clamp(32px,5vw,64px) clamp(16px,4vw,40px) 0">
+<div style="max-width:60rem; margin:0 auto; display:flex; flex-direction:column; gap:22px; font-size:clamp(17px,1.25vw,19px); line-height:1.6">
+<p style="width:100%; max-width:42rem; margin-left:auto; margin-right:auto; margin-top:0; margin-bottom:6px; font-size:clamp(20px,1.8vw,24px); line-height:1.45; font-weight:500; text-wrap:pretty">{{ a.lead }}</p>
+
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="6">
+<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}">
+<p style="width:100%; max-width:42rem; margin-left:auto; margin-right:auto; margin-top:0; margin-bottom:0; text-wrap:pretty">{{ b.x }}</p>
+</sc-if>
+<sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}">
+<h2 data-reveal="" style="width:100%; max-width:42rem; margin-left:auto; margin-right:auto; margin-top:22px; margin-bottom:0; font-size:clamp(24px,2.4vw,32px); line-height:1.2; font-weight:500; letter-spacing:-0.01em; text-wrap:balance">{{ b.x }}</h2>
+</sc-if>
+<sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+<ul style="width:100%; max-width:42rem; margin-left:auto; margin-right:auto; margin-top:0; margin-bottom:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px">
+<sc-for list="{{ b.items }}" as="it" hint-placeholder-count="4">
+<li style="display:flex; gap:14px; align-items:baseline"><span aria-hidden="true" style="flex:none; width:8px; height:8px; border-radius:50%; background:#FF8A3D; transform:translateY(-3px)"></span><span>{{ it }}</span></li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{ b.isOl }}" hint-placeholder-val="{{ false }}">
+<ol style="width:100%; max-width:42rem; margin-left:auto; margin-right:auto; margin-top:0; margin-bottom:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px">
+<sc-for list="{{ b.items }}" as="it" hint-placeholder-count="2">
+<li style="display:flex; gap:14px; align-items:flex-start; padding:16px 18px; border-radius:18px; background:#FFE0C2"><span aria-hidden="true" style="flex:none; width:32px; height:32px; border-radius:50%; background:#1F3A2A; color:#FBF1E1; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:600">{{ it.n }}</span><span>{{ it.x }}</span></li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{ b.isSteps }}" hint-placeholder-val="{{ false }}">
+<ol style="width:calc(100% - 15px); max-width:calc(42rem - 15px); margin:0 auto 0 max(15px, calc((100% - 42rem) / 2 + 15px)); padding:0; list-style:none; display:flex; flex-direction:column; gap:0; border-left:2px solid #E8D9BF">
+<sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3">
+<li data-reveal="" style="position:relative; padding:0 0 22px 30px"><span aria-hidden="true" style="position:absolute; left:-17px; top:0; width:32px; height:32px; border-radius:50%; background:#CBE68C; border:2px solid #FBF1E1; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:600">{{ it.n }}</span><p style="margin:0; text-wrap:pretty"><strong style="font-weight:600">{{ it.b }}</strong> {{ it.x }}</p></li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}">
+<blockquote data-reveal="" style="width:100%; max-width:48rem; margin:16px auto; padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px); border-radius:28px; background:#1F3A2A; color:#FBF1E1; position:relative">
+<span aria-hidden="true" style="position:absolute; top:-18px; left:24px; font-size:72px; line-height:1; color:#FF8A3D; font-weight:600">“</span>
+<p style="margin:0; font-size:clamp(21px,2vw,27px); line-height:1.35; font-weight:500; text-wrap:pretty">{{ b.x }}</p>
+</blockquote>
+</sc-if>
+
+<sc-if value="{{ b.isOpory }}" hint-placeholder-val="{{ false }}">
+<section data-reveal="" aria-labelledby="w-opory" style="margin:14px 0; border-radius:28px; background:#E3EDC2; padding:clamp(20px,3vw,36px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:24px; align-items:center; font-size:16px; line-height:1.45">
+<div style="display:flex; flex-direction:column; gap:14px; min-width:0">
+<p style="margin:0; align-self:flex-start; padding:4px 12px; border-radius:999px; background:#FBF1E1; font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase">Попробуйте</p>
+<h3 id="w-opory" style="margin:0; font-size:clamp(22px,2vw,28px); line-height:1.2; font-weight:500">Мои опоры</h3>
+<p style="margin:0; color:#635A45">Отметьте то, на что вы уже можете опереться. Это не тест — просто способ заметить свои опоры.</p>
+<div role="group" aria-label="Внутренние опоры" style="display:flex; flex-direction:column; gap:8px">
+<sc-for list="{{ b.w.items }}" as="it" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{ it.pressed }}" onClick="{{ it.toggle }}" style="display:flex; align-items:center; gap:12px; width:100%; text-align:left; min-height:48px; padding:10px 14px; border-radius:14px; border:1px solid {{ it.border }}; background:{{ it.bg }}; color:#1F3A2A; font-size:16px; line-height:1.3; cursor:pointer; transition:background-color 200ms ease, border-color 200ms ease">
+<span aria-hidden="true" style="flex:none; width:24px; height:24px; border-radius:8px; border:1.5px solid #1F3A2A; background:{{ it.boxBg }}; color:#FBF1E1; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600">{{ it.mark }}</span>
+<span>{{ it.label }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center">
+<svg viewBox="0 0 220 260" width="220" height="260" role="img" aria-label="{{ b.w.plantLabel }}" style="display:block; width:min(100%, 240px); height:auto; overflow:visible">
+<ellipse cx="110" cy="252" rx="62" ry="6" fill="#1F3A2A" opacity="0.12"></ellipse>
+<path d="M110 196 C 106 160, 116 120, 110 44" fill="none" stroke="#3F6B2A" strokeWidth="5" strokeLinecap="round" pathLength="100" style="stroke-dasharray:100; stroke-dashoffset:{{ b.w.stemOffset }}; transition:stroke-dashoffset 700ms cubic-bezier(0.22,0.61,0.36,1)"></path>
+<path d="M110 176 C 92 160, 70 164, 60 174 C 74 186, 96 186, 110 176 Z" fill="#5E8C3A" style="transform-origin:110px 176px; transform:scale({{ b.w.l0 }}); transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)"></path>
+<path d="M110 156 C 128 140, 150 144, 160 154 C 146 166, 124 166, 110 156 Z" fill="#7FA94B" style="transform-origin:110px 156px; transform:scale({{ b.w.l1 }}); transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)"></path>
+<path d="M110 136 C 92 120, 70 124, 60 134 C 74 146, 96 146, 110 136 Z" fill="#5E8C3A" style="transform-origin:110px 136px; transform:scale({{ b.w.l2 }}); transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)"></path>
+<path d="M112 116 C 130 100, 152 104, 162 114 C 148 126, 126 126, 112 116 Z" fill="#7FA94B" style="transform-origin:112px 116px; transform:scale({{ b.w.l3 }}); transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)"></path>
+<path d="M112 96 C 94 80, 72 84, 62 94 C 76 106, 98 106, 112 96 Z" fill="#5E8C3A" style="transform-origin:112px 96px; transform:scale({{ b.w.l4 }}); transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)"></path>
+<path d="M111 76 C 127 62, 147 65, 156 74 C 143 85, 124 85, 111 76 Z" fill="#7FA94B" style="transform-origin:111px 76px; transform:scale({{ b.w.l5 }}); transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)"></path>
+<path d="M110 58 C 96 46, 78 49, 70 57 C 82 67, 99 67, 110 58 Z" fill="#5E8C3A" style="transform-origin:110px 58px; transform:scale({{ b.w.l6 }}); transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)"></path>
+<g style="transform-origin:110px 40px; transform:scale({{ b.w.bloom }}); transition:transform 600ms cubic-bezier(0.34,1.56,0.64,1)">
+<circle cx="110" cy="30" r="9" fill="#FF8A3D"></circle><circle cx="120" cy="40" r="9" fill="#FF8A3D"></circle><circle cx="110" cy="50" r="9" fill="#FF8A3D"></circle><circle cx="100" cy="40" r="9" fill="#FF8A3D"></circle><circle cx="110" cy="40" r="7" fill="#FFE0C2"></circle>
+</g>
+<path d="M66 198 H154 L144 252 H76 Z" fill="#F2742A"></path>
+<rect x="58" y="186" width="104" height="18" rx="7" fill="#FF8A3D"></rect>
+</svg>
+<p aria-live="polite" style="margin:0; font-size:18px; font-weight:600">{{ b.w.countText }}</p>
+<p style="margin:0; color:#635A45; max-width:22em">{{ b.w.message }}</p>
+<sc-if value="{{ b.w.any }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ b.w.reset }}" style="min-height:44px; padding:8px 16px; border-radius:12px; border:1px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:15px; cursor:pointer">Начать заново</button>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ b.isBlizost }}" hint-placeholder-val="{{ false }}">
+<section data-reveal="" aria-label="Чувства, которые поднимаются рядом с близостью" style="width:100%; max-width:48rem; margin:6px auto; display:flex; flex-direction:column; gap:12px; font-size:17px">
+<p style="margin:0; font-size:15px; color:#635A45">Нажмите на карточку, чтобы раскрыть</p>
+<div style="display:flex; flex-direction:column; gap:12px">
+<sc-for list="{{ b.w.cards }}" as="c" hint-placeholder-count="3">
+<div style="border-radius:22px; background:{{ c.bg }}; border:2px solid {{ c.border }}; transition:border-color 200ms ease, background-color 200ms ease">
+<button type="button" aria-expanded="{{ c.expanded }}" onClick="{{ c.toggle }}" style="display:flex; align-items:center; gap:16px; width:100%; min-height:64px; padding:16px 20px; border:0; background:transparent; color:#1F3A2A; text-align:left; cursor:pointer">
+<span aria-hidden="true" style="flex:none; font-size:15px; font-weight:600; color:#635A45">{{ c.num }}</span>
+<span style="flex:1; font-size:clamp(19px,1.6vw,22px); font-weight:500; line-height:1.25">{{ c.t }}</span>
+<span aria-hidden="true" style="flex:none; width:36px; height:36px; border-radius:50%; background:#1F3A2A; color:#FBF1E1; display:flex; align-items:center; justify-content:center; font-size:20px; transition:transform 250ms ease; transform:rotate({{ c.rot }}deg)">+</span>
+</button>
+<sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0; padding:0 20px 20px 52px; line-height:1.55; text-wrap:pretty">{{ c.x }}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ b.isMozhno }}" hint-placeholder-val="{{ false }}">
+<section data-reveal="" aria-labelledby="w-mozhno" style="margin:14px 0; border-radius:28px; background:#FFE0C2; padding:clamp(20px,3vw,36px); display:flex; flex-direction:column; gap:16px; font-size:16px">
+<p style="margin:0; align-self:flex-start; padding:4px 12px; border-radius:999px; background:#FBF1E1; font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase">Попробуйте</p>
+<h3 id="w-mozhno" style="margin:0; font-size:clamp(22px,2vw,28px); line-height:1.2; font-weight:500">Что можно в кабинете терапевта</h3>
+<p style="margin:0; color:#635A45">Нажмите на то, что вам было бы трудно себе разрешить.</p>
+<div role="group" aria-label="Что можно в терапии" style="display:flex; flex-wrap:wrap; gap:10px">
+<sc-for list="{{ b.w.items }}" as="it" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{ it.pressed }}" onClick="{{ it.toggle }}" style="display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:10px 16px; border-radius:999px; border:1.5px {{ it.borderStyle }} #1F3A2A; background:{{ it.bg }}; color:#1F3A2A; font-size:16px; font-weight:500; cursor:pointer; transition:background-color 200ms ease, transform 200ms cubic-bezier(0.34,1.56,0.64,1); transform:scale({{ it.scale }})">
+<span>{{ it.label }}</span>
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 8px; border-radius:999px; background:#1F3A2A; color:#FBF1E1; font-size:13px">можно ✓</span></sc-if>
+</button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin:0; font-size:15px; color:#635A45">{{ b.w.countText }}</p>
+<sc-if value="{{ b.w.done }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; align-items:center; gap:16px; padding:16px 18px; border-radius:20px; background:#FBF1E1">
+<img src="assets/cats-sm/cheer.webp" alt="" width="330" height="440" style="flex:none; width:64px; height:auto">
+<p style="margin:0; font-size:clamp(20px,2vw,26px); font-weight:500; line-height:1.25">Здесь можно. Здесь выдержат.</p>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ b.isOtv }}" hint-placeholder-val="{{ false }}">
+<section data-reveal="" aria-labelledby="w-otv" style="margin:14px 0; border-radius:28px; background:#E3EDC2; padding:clamp(20px,3vw,36px); display:flex; flex-direction:column; gap:18px; font-size:16px">
+<p style="margin:0; align-self:flex-start; padding:4px 12px; border-radius:999px; background:#FBF1E1; font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase">Листайте</p>
+<h3 id="w-otv" style="margin:0; font-size:clamp(22px,2vw,28px); line-height:1.2; font-weight:500">У кого ответственность за вашу жизнь?</h3>
+<div role="group" aria-label="Шаги истории" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px">
+<sc-for list="{{ b.w.tabs }}" as="t" hint-placeholder-count="4">
+<button type="button" aria-current="{{ t.current }}" aria-label="{{ t.aria }}" onClick="{{ t.go }}" style="display:flex; flex-direction:column; gap:8px; padding:0; border:0; background:transparent; color:#1F3A2A; text-align:left; cursor:pointer; min-height:44px">
+<span aria-hidden="true" style="display:block; height:6px; border-radius:6px; background:{{ t.bar }}; transition:background-color 250ms ease"></span>
+<span style="font-size:14px; font-weight:{{ t.weight }}; line-height:1.25">{{ t.who }}</span>
+</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="border-radius:22px; background:{{ b.w.cardBg }}; padding:clamp(18px,2.5vw,28px); display:flex; flex-direction:column; gap:10px; transition:background-color 300ms ease">
+<p style="margin:0; font-size:14px; color:#635A45">{{ b.w.era }}</p>
+<p style="margin:0; font-size:clamp(26px,3vw,36px); line-height:1.1; font-weight:500">{{ b.w.who }}</p>
+<p style="margin:0; font-size:18px">Ответственность — <strong style="font-weight:600; background:{{ b.w.mark }}; padding:0 6px; border-radius:6px">{{ b.w.resp }}</strong></p>
+<p style="margin:0; color:#1F3A2A; text-wrap:pretty">{{ b.w.x }}</p>
+</div>
+<div style="display:flex; justify-content:space-between; gap:12px">
+<button type="button" onClick="{{ b.w.prev }}" disabled="{{ b.w.atStart }}" style="min-height:48px; padding:10px 18px; border-radius:14px; border:1px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:16px; cursor:pointer; opacity:{{ b.w.prevOp }}">← Назад</button>
+<button type="button" onClick="{{ b.w.next }}" disabled="{{ b.w.atEnd }}" style="min-height:48px; padding:10px 18px; border-radius:14px; border:0; background:#1F3A2A; color:#FBF1E1; font-size:16px; font-weight:500; cursor:pointer; opacity:{{ b.w.nextOp }}">Дальше →</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ b.isVina }}" hint-placeholder-val="{{ false }}">
+<section data-reveal="" aria-labelledby="w-vina" style="margin:14px 0; border-radius:28px; background:#FFE0C2; padding:clamp(20px,3vw,36px); display:flex; flex-direction:column; gap:18px; font-size:16px">
+<p style="margin:0; align-self:flex-start; padding:4px 12px; border-radius:999px; background:#FBF1E1; font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase">Сравните</p>
+<h3 id="w-vina" style="margin:0; font-size:clamp(22px,2vw,28px); line-height:1.2; font-weight:500">Вы разбили вазу. Что звучит внутри?</h3>
+<div role="group" aria-label="Вина или стыд" style="display:inline-grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:16px; background:#FBF1E1; align-self:flex-start">
+<sc-for list="{{ b.w.opts }}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="min-height:44px; min-width:110px; padding:8px 18px; border-radius:12px; border:0; background:{{ o.bg }}; color:{{ o.fg }}; font-size:17px; font-weight:500; cursor:pointer; transition:background-color 200ms ease, color 200ms ease">{{ o.name }}</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:12px">
+<div style="border-radius:20px; background:#FBF1E1; padding:18px 20px; display:flex; flex-direction:column; gap:6px"><p style="margin:0; font-size:14px; color:#635A45">Внутренний голос</p><p style="margin:0; font-size:20px; font-weight:500; line-height:1.3">{{ b.w.voice }}</p></div>
+<div style="border-radius:20px; background:#FBF1E1; padding:18px 20px; display:flex; flex-direction:column; gap:6px"><p style="margin:0; font-size:14px; color:#635A45">Что он говорит</p><p style="margin:0; font-size:18px; line-height:1.4">{{ b.w.means }}</p></div>
+<div style="border-radius:20px; background:#FBF1E1; padding:18px 20px; display:flex; flex-direction:column; gap:6px"><p style="margin:0; font-size:14px; color:#635A45">Что дальше</p><p style="margin:0; font-size:18px; line-height:1.4">{{ b.w.then }}</p></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ b.isTrevoga }}" hint-placeholder-val="{{ false }}">
+<section data-reveal="" aria-labelledby="w-trev" style="margin:14px 0; border-radius:28px; background:#E3EDC2; padding:clamp(20px,3vw,36px); display:flex; flex-direction:column; gap:18px; font-size:16px">
+<p style="margin:0; align-self:flex-start; padding:4px 12px; border-radius:999px; background:#FBF1E1; font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase">Выберите</p>
+<h3 id="w-trev" style="margin:0; font-size:clamp(22px,2vw,28px); line-height:1.2; font-weight:500">Как часто это с вами?</h3>
+<div role="group" aria-label="Как часто бывает тревога" style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{ b.w.opts }}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="min-height:48px; padding:10px 18px; border-radius:14px; border:1.5px solid #1F3A2A; background:{{ o.bg }}; color:{{ o.fg }}; font-size:16px; font-weight:500; cursor:pointer; transition:background-color 200ms ease, color 200ms ease">{{ o.name }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ b.w.none }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0; color:#635A45">От ответа зависит, что поможет: забота о себе или помощь специалиста.</p>
+</sc-if>
+<sc-if value="{{ b.w.isSome }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="display:flex; flex-direction:column; gap:14px">
+<p style="margin:0; font-size:18px; text-wrap:pretty">Если эти состояния кратковременные, то вы можете помочь себе самостоятельно.</p>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:12px">
+<div style="border-radius:20px; background:#FBF1E1; padding:18px 20px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:17px; font-weight:600">Физиологически</p>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; line-height:1.4"><li>соблюдать режимы дня и питания</li><li>высыпаться</li><li>заниматься спортом</li><li>чаще быть на свежем воздухе</li><li>отдыхать</li><li>не употреблять алкоголь</li><li>не зависать в телефоне</li></ul>
+</div>
+<div style="border-radius:20px; background:#FBF1E1; padding:18px 20px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:17px; font-weight:600">Психологически</p>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; line-height:1.4"><li>обращать внимание на своё тело и свои потребности, не игнорировать их</li><li>замечать свои чувства и эмоции, разрешать себе их проживать</li><li>заботиться о себе</li></ul>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ b.w.isDaily }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="display:flex; flex-direction:column; gap:16px; align-items:flex-start">
+<p style="margin:0; font-size:18px; text-wrap:pretty">Если же вы замечаете, что находитесь в ежедневной тревоге и это значительно ухудшило вашу жизнь, доставляет вам дискомфорт, то здесь уже необходима помощь специалистов — психолога, а в некоторых случаях невролога или психиатра.</p>
+<a href="index.html#zapis" style="display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:12px 20px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none" style-hover="background:#F2742A">Выбрать время для консультации <span aria-hidden="true">↗</span></a>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ b.isPrim }}" hint-placeholder-val="{{ false }}">
+<section data-reveal="" aria-labelledby="w-prim" style="margin:14px 0; border-radius:28px; background:#CBE68C; padding:clamp(20px,3vw,36px); display:flex; flex-direction:column; gap:18px; font-size:16px">
+<p style="margin:0; align-self:flex-start; padding:4px 12px; border-radius:999px; background:#FBF1E1; font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase">Примерьте</p>
+<h3 id="w-prim" style="margin:0; font-size:clamp(22px,2vw,28px); line-height:1.2; font-weight:500">Примерочная установок</h3>
+<sc-if value="{{ b.w.notDone }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="margin:0; color:#1F3A2A">Примерьте каждую установку и решите: оставить себе или снять. Правильных ответов нет.</p>
+<div aria-live="polite" style="position:relative; border-radius:24px; background:#FBF1E1; padding:clamp(28px,4vw,44px) clamp(20px,3vw,32px) clamp(22px,3vw,32px); display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center">
+<svg aria-hidden="true" viewBox="0 0 120 40" width="120" height="40" style="position:absolute; top:-22px; left:50%; transform:translateX(-50%)"><path d="M60 4 a8 8 0 1 1 8 8 v6 L112 34 H8 L52 18" fill="none" stroke="#1F3A2A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+<p style="margin:0; font-size:14px; color:#635A45">{{ b.w.pos }}</p>
+<p style="margin:0; font-size:clamp(22px,2.4vw,30px); line-height:1.25; font-weight:500; text-wrap:balance">«{{ b.w.item }}»</p>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap:10px">
+<button type="button" onClick="{{ b.w.keep }}" style="min-height:52px; padding:12px 18px; border-radius:16px; border:0; background:#1F3A2A; color:#FBF1E1; font-size:17px; font-weight:500; cursor:pointer">Оставлю себе</button>
+<button type="button" onClick="{{ b.w.drop }}" style="min-height:52px; padding:12px 18px; border-radius:16px; border:1.5px solid #1F3A2A; background:#FBF1E1; color:#1F3A2A; font-size:17px; font-weight:500; cursor:pointer">Не моё — жмёт</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ b.w.done }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="display:flex; flex-direction:column; gap:16px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:12px">
+<div style="border-radius:20px; background:#FBF1E1; padding:18px 20px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:17px; font-weight:600">Оставили себе · {{ b.w.keptN }}</p>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; line-height:1.4"><sc-for list="{{ b.w.kept }}" as="k" hint-placeholder-count="2"><li>{{ k }}</li></sc-for></ul>
+</div>
+<div style="border-radius:20px; background:#FBF1E1; padding:18px 20px; display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:17px; font-weight:600">Сняли · {{ b.w.droppedN }}</p>
+<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; line-height:1.4"><sc-for list="{{ b.w.dropped }}" as="k" hint-placeholder-count="2"><li>{{ k }}</li></sc-for></ul>
+</div>
+</div>
+<p style="margin:0; font-size:clamp(20px,2vw,24px); font-weight:500">Главное — что теперь это ваш выбор.</p>
+<button type="button" onClick="{{ b.w.restart }}" style="align-self:flex-start; min-height:44px; padding:8px 16px; border-radius:12px; border:1px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:15px; cursor:pointer">Примерить заново</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+</sc-for>
+
+<div style="width:100%; max-width:42rem; margin-left:auto; margin-right:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; padding-top:20px; border-top:1px solid #E8D9BF; font-size:16px">
+<a href="stati.html" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:500; text-underline-offset:5px">← Все статьи</a>
+<button type="button" onClick="{{ copyLink }}" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; border-radius:12px; border:1px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:15px; cursor:pointer"><span aria-live="polite">{{ copyLabel }}</span></button>
+</div>
+</div>
+</div>
+
+<div style="max-width:1280px; margin:0 auto; padding:clamp(40px,6vw,80px) clamp(16px,4vw,40px) 0; display:flex; flex-direction:column; gap:clamp(40px,6vw,72px)">
+<aside data-reveal="" style="position:relative; overflow:hidden; background:#CBE68C; border-radius:28px; padding:clamp(24px,4vw,48px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 40px">
+<div style="display:flex; flex-direction:column; gap:8px; max-width:34em">
+<p style="margin:0; font-size:clamp(24px,2.6vw,34px); line-height:1.15; font-weight:500">Можно начать с разговора</p>
+<p style="margin:0; font-size:17px">Выберите специалиста и удобное время — мы свяжемся, чтобы подтвердить запись.</p>
+</div>
+<a href="index.html#zapis" style="display:inline-flex; align-items:center; gap:14px; min-height:52px; padding:14px 22px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
+</aside>
+<nav aria-labelledby="h-related" style="display:flex; flex-direction:column; gap:20px">
+<h2 id="h-related" style="margin:0; font-size:clamp(26px,2.8vw,36px); font-weight:500; letter-spacing:-0.01em">Ещё по теме</h2>
+<ul style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:16px">
+<sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+<li data-reveal="" style="display:flex">
+<a href="{{ r.href }}" style="flex:1; display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:22px; background:{{ r.bg }}; color:#1F3A2A; text-decoration:none; transition:transform 220ms cubic-bezier(0.22,0.61,0.36,1)" style-hover="transform:translateY(-4px)">
+<span style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+<span style="font-size:14px; color:#635A45">{{ r.meta }}</span>
+<img src="assets/cats-sm/{{ r.cat }}.webp" alt="" width="{{ r.catW }}" height="{{ r.catH }}" loading="lazy" style="flex:none; width:auto; height:72px">
+</span>
+<span style="font-size:clamp(19px,1.6vw,22px); line-height:1.25; font-weight:500; text-wrap:balance">{{ r.title }}</span>
+<span aria-hidden="true" style="margin-top:auto; font-size:15px; font-weight:500">Читать →</span>
+</a>
+</li>
+</sc-for>
+</ul>
+</nav>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+<div style="max-width:1280px; margin:0 auto; padding:clamp(32px,6vw,80px) clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:20px; align-items:flex-start">
+<h1 style="margin:0; font-size:clamp(32px,4.6vw,56px); line-height:1.1; font-weight:500">Такой статьи нет</h1>
+<p style="margin:0; font-size:18px; color:#635A45">Возможно, адрес изменился. Посмотрите список всех статей.</p>
+<a href="stati.html" style="display:inline-flex; align-items:center; min-height:52px; padding:14px 22px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none">Все статьи</a>
+</div>
+</sc-if>
+</main>
+
+<footer style="margin-top:clamp(48px,7vw,96px); background:#1F3A2A; color:#FBF1E1; padding:clamp(36px,5vw,56px) 0 calc(28px + env(safe-area-inset-bottom))">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px 32px; font-size:15px; color:#E8D9BF">
+<div style="display:flex; align-items:center; gap:12px">
+<img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px">
+<span style="display:flex; flex-direction:column; line-height:1.15"><span style="font-size:17px; font-weight:500; color:#FBF1E1">Рыжий кот</span><span style="font-size:13px">Психологический центр · Раменское</span></span>
+</div>
+<nav aria-label="Ссылки в подвале" style="display:flex; flex-wrap:wrap; gap:8px 24px">
+<a href="index.html" style="color:#FBF1E1; min-height:36px; display:flex; align-items:center; text-underline-offset:3px">Главная</a>
+<a href="stati.html" style="color:#FBF1E1; min-height:36px; display:flex; align-items:center; text-underline-offset:3px">Все статьи</a>
+<a href="index.html#specialisty" style="color:#FBF1E1; min-height:36px; display:flex; align-items:center; text-underline-offset:3px">Специалисты и цены</a>
+</nav>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ARTICLES = [{"slug": "vnutrennie-opory", "title": "Как взрастить новые внутренние опоры", "sub": "", "short": "Новые внутренние опоры", "topic": "o-sebe", "cat": "cheer", "bg": "#E3EDC2", "card": "Что делать, когда привычные опоры перестают работать, и как постепенно вырастить новые.", "lead": "В жизни каждого человека бывают периоды, когда привычные опоры перестают работать. Отношения заканчиваются, дети вырастают, работа теряет смысл, меняются обстоятельства, а то, что раньше давало ощущение уверенности и стабильности, больше не поддерживает.", "blocks": [{"t": "p", "x": "В такие моменты мы можем чувствовать растерянность, тревогу, бессилие, словно почва уходит из-под ног. Возникают вопросы: «На что мне теперь опираться?», «Как справляться с неопределённостью?», «Как снова почувствовать уверенность в себе?»."}, {"t": "h", "x": "Что такое внутренние опоры?"}, {"t": "p", "x": "Это то, что помогает нам сохранять контакт с собой даже тогда, когда внешний мир становится нестабильным:"}, {"t": "widget", "w": "opory"}, {"t": "p", "x": "Внутренняя устойчивость — это не про то, чтобы всегда быть сильным и справляться со всем самостоятельно. Это про возможность оставаться на своей стороне в самых разных жизненных обстоятельствах."}, {"t": "h", "x": "Как формируются новые внутренние опоры?"}, {"t": "steps", "items": [{"b": "Через знакомство с собой.", "x": "Замечать, что я чувствую, чего хочу, что для меня действительно важно, а что является ожиданием других людей."}, {"b": "Через принятие своей уязвимости.", "x": "Разрешать себе ошибаться, уставать, сомневаться, не знать ответов на все вопросы и при этом не обесценивать себя."}, {"b": "Через маленькие самостоятельные решения.", "x": "Каждый раз, когда мы делаем осознанный выбор, учитывая собственные потребности, мы постепенно укрепляем доверие к себе."}, {"b": "Через присвоение своего опыта.", "x": "Замечать не только ошибки и неудачи, но и то, с чем уже удалось справиться, какие качества и способности помогли пройти через трудности."}, {"b": "Через новый опыт отношений.", "x": "Быть услышанным, принятым, иметь возможность открыто говорить о своих переживаниях и оставаться собой рядом с другим человеком."}]}, {"t": "h", "x": "Как в этом помогает гештальт-терапия?"}, {"t": "p", "x": "В пространстве терапевтических отношений человек постепенно учится лучше слышать себя, распознавать свои чувства и потребности, замечать привычные способы реагирования, которые когда-то помогали, но сегодня могут мешать жить."}, {"t": "p", "x": "Вместе с терапевтом можно исследовать свои страхи, проживать сложные чувства, обнаруживать собственные ресурсы, пробовать новые способы взаимодействия с миром."}, {"t": "p", "x": "Терапевт не даёт готовых ответов на вопрос, как правильно жить. Он помогает человеку обнаружить собственные ответы, почувствовать право выбирать, выражать себя и влиять на свою жизнь."}, {"t": "p", "x": "Опыт принятия и поддержки в терапевтических отношениях постепенно может становиться частью внутреннего опыта человека, помогая ему выстраивать более бережные и доверительные отношения с самим собой."}, {"t": "p", "x": "Взращивание внутренних опор — процесс постепенный. Он требует времени, терпения и бережности к себе."}, {"t": "p", "x": "И, возможно, настоящая устойчивость заключается не в том, чтобы никогда не терять равновесие, а в том, чтобы даже в самые трудные моменты не терять себя."}, {"t": "quote", "x": "Опираться на себя — не значит больше ни в ком не нуждаться. Это значит не оставлять себя, когда становится трудно."}], "minutes": 3}, {"slug": "blizost", "title": "Что такое близость и почему она может пугать?", "sub": "", "short": "Близость и почему она пугает", "topic": "otnosheniya", "cat": "wave", "bg": "#FFE0C2", "card": "Почему, как только отношения становятся теплее и глубже, внутри срабатывает стоп-кран.", "lead": "Близость — это глубокая эмоциональная, психологическая или физическая связь между людьми, основанная на доверии, искренности и взаимном принятии. В отличие от влюблённости или симпатии, она строится не на идеальном образе, а на возможности быть собой без страха и осуждения.", "blocks": [{"t": "p", "x": "Но почему же так часто люди боятся сближаться с другими? Страх быть настоящим, не играть роли, не надевать маски пугает и заставляет отдаляться ото всех, кто хочет приблизиться."}, {"t": "p", "x": "Звучит нелогично, но в жизни это происходит постоянно. Как только отношения становятся теплее, глубже и безопаснее, внутри вдруг поднимается тревога. Внезапно находятся срочные дела, хочется закрыться, отшутиться или сделать шаг назад."}, {"t": "h", "x": "Почему же срабатывает этот внутренний стоп-кран?"}, {"t": "p", "x": "Потому что быть близким — значит быть уязвимым. А психика воспринимает уязвимость как прямую угрозу."}, {"t": "h", "x": "Какие чувства мы переживаем, когда чувствуем себя уязвимыми?"}, {"t": "widget", "w": "blizost"}, {"t": "quote", "x": "Избегать близости — это не проявление чёрствости или эгоизма. Это просто устаревшая система безопасности, которая когда-то помогла вам выжить, а теперь мешает согреться."}, {"t": "p", "x": "Но боязнь близости — не приговор. Учиться доверять миру и другим людям вполне реально. Доверие не появляется по щелчку, когда весь страх вдруг исчезает. Оно растёт из маленьких шагов, когда рискнул чуть-чуть приоткрыться — и мир не рухнул и не оттолкнул."}], "minutes": 2}, {"slug": "strah-terapii", "title": "Почему мы боимся терапии?", "sub": "Или что такое безопасность в отношениях «клиент — терапевт»", "short": "Почему мы боимся терапии", "topic": "terapiya", "cat": "armchair", "bg": "#CBE68C", "card": "Страх идти к психологу — не слабость. Что на самом деле значит безопасность рядом с терапевтом.", "lead": "«Хочу к психологу» — и тут же тысяча причин не идти. Дорого. Некогда. «Да не так уж всё плохо». А под этим тихое: а вдруг там будет больно? А вдруг осудят?", "blocks": [{"t": "p", "x": "Страх идти в терапию — не слабость. Это здоровая реакция психики. Мы идём туда, где нас будут видеть. А быть увиденным — всегда риск. Особенно если раньше, когда нас видели, делали больно."}, {"t": "h", "x": "Что такое безопасность с терапевтом?"}, {"t": "p", "x": "Это не мягкое кресло и не успокаивающий голос. Это когда можно прийти неидеальным. Злиться. Молчать. Плакать. Говорить «не знаю, чего хочу». Признаваться в стыдном — и не бояться, что отвергнут или используют против тебя."}, {"t": "widget", "w": "mozhno"}, {"t": "p", "x": "Безопасность — это контакт, а не оценка. Когда терапевт не «чинит» тебя, как сломанный механизм, а идёт рядом, пока ты сам разбираешься, что с тобой происходит."}, {"t": "p", "x": "И парадокс: настоящая работа начинается именно здесь. В моменте, когда ты впервые рискуешь быть собой — и с тобой остаются."}, {"t": "quote", "x": "Терапия — не про то, чтобы перестать бояться. А про то, чтобы бояться и всё равно приходить. И постепенно обнаруживать: здесь можно. Здесь выдержат."}, {"t": "p", "x": "А если страшно — это нормально. Возможно, именно с этого всё и начнётся."}], "minutes": 2}, {"slug": "otkladyvaem-psihologa", "title": "Почему люди годами откладывают поход к психологу?", "sub": "", "short": "Почему откладываем поход к психологу", "topic": "terapiya", "cat": "diploma", "bg": "#FFE0C2", "card": "Гараж, винишко, гадалка — и почему терапевт не даёт готовых ответов.", "lead": "Разговариваешь иногда со знакомыми, и классика: «Да нафиг мне этот психолог? Я лучше с пацанами в гараже посижу, накачу, выговорюсь — и отпустит». Или девчонки: собрались, винишка выпили, поплакали, на танцы сходили. Наутро вроде отпустило. Только вот проблема никуда не делась. Это просто выброс пара, а котёл как кипел, так и кипит.", "blocks": [{"t": "h", "x": "Почему у нас вообще так тяжело с этим?"}, {"t": "p", "x": "Если глянуть назад, у нас в культуре отродясь не было привычки ходить и разбираться со своей головой. Сначала веками была церковь. Пришёл, покаялся, вот тебе список грехов, вот правила: делай так — попадёшь в рай, делай эдак — будешь гореть в аду. Всё понятно, думать не надо, ответственность на батюшке и на Боге."}, {"t": "p", "x": "Потом революция, Бога отменили, но привычка осталась. Появился парторг, партком. Опять есть кому прийти и пожаловаться, и снова тебе сверху спустят готовую инструкцию, как жить правильно ради светлого будущего. Если не церковь и не партия — значит, бабки-гадалки. «Скажи мне, бабка, выйду я замуж или нет?» И сидишь, ждёшь, чё нагадали. Ответственность опять где-то там, только не у меня."}, {"t": "widget", "w": "otvetstvennost"}, {"t": "p", "x": "А когда человек наконец доходит до кабинета психолога, его ждёт жёсткий облом."}, {"t": "p", "x": "Потому что нормальный терапевт не даёт советов. Он не бабка и не парторг. Он не скажет: «Бросай мужа» или «Терпи ради детей». Психолог возвращает человеку его собственную ответственность и включает функцию выбора. А выбирать самому, без подсказок сверху, — это, блин, адски тяжело и страшно."}, {"t": "p", "x": "В терапии вообще мало приятного на первых порах. Это долго, это стоит денег, и там нет никаких гарантий по щелчку пальцев. Приходится лезть в такие дебри внутри себя, на которые годами глаза закрывал. Смотреть на свои косяки, на детские обиды, на то, как ты сам свою жизнь под откос пускаешь. Это больно и неприятно, поэтому психика до последнего брыкается и ищет поводы не идти."}, {"t": "p", "x": "Плюс у нас в стране нормальная психотерапия только-только начинает приживаться. В Москве ещё туда-сюда, а чуть дальше — дремучий лес, где до сих пор считают, что если пошёл к психологу, значит, ты псих и тебя надо запереть."}, {"t": "p", "x": "Вот и получается: проще по старинке нажраться, перетерпеть, сделать вид, что само рассосётся."}, {"t": "quote", "x": "Не рассосётся. Счастье, нормальный контакт с собой и нормальные отношения — это работа. Тяжёлая, взрослая работа, которой нас никто в детстве не учил."}, {"t": "p", "x": "И поход к терапевту — это не про то, что ты сломался или слабак. Это про то, что у тебя наконец хватило духу перестать врать себе, перестать бегать по кругу и начать наводить порядок в своей жизни."}], "minutes": 3}, {"slug": "styd", "title": "Как же вам не стыдно? А что скажут люди?", "sub": "Или немного про стыд", "short": "Немного про стыд", "topic": "chuvstva", "cat": "think", "bg": "#E3EDC2", "card": "Чем стыд отличается от вины и что делать, когда кажется, что все вокруг оценивают.", "lead": "Стыд — очень интересное чувство. С одной стороны, оно призвано регулировать бесстыдство. А с другой стороны, может полностью остановить, «парализовать» жизнь человека. Давайте разбираться.", "blocks": [{"t": "p", "x": "Для начала отделим чувство вины и чувство стыда. Иногда их путают. Чувство вины нам как бы говорит, что мы что-то сделали другому человеку, принесли ущерб. Например, разбили вазу или наступили на ногу. Здоровое чувство вины исчезает после извинения или компенсации. Токсичное — нет. Но это совсем другая история."}, {"t": "p", "x": "Чувство стыда нам как бы говорит, что с нами что-то не так. Например, мы разбили вазу, потому что неуклюжи или криворуки. А на ногу наступили, так как неловкие, несуразные. Чувство стыда заставляет «закрыться» и «отодвинуться» от другого человека. Ну а как иначе? Если я «какой-то не такой»? Как находиться рядом с другими людьми? С ними-то всё в порядке."}, {"t": "widget", "w": "vina"}, {"t": "p", "x": "Чувство стыда обжигает изнутри, доставляет массу неудобства. Иногда оно такое большое, что человек «ставит на паузу» жизнь, отказывается от мечты и целей. Появляется ощущение недостаточности и постоянное сравнение себя с кем-то, повышенная критика. Кажется, что все люди вокруг оценивают и думают что-то плохое."}, {"t": "h", "x": "Что же делать?"}, {"t": "p", "x": "Для начала понять, что каждый зациклен на своей собственной персоне и до других им дела почти нет. Эгоцентризм свойственен каждому. И не важно, как это устроено у вас: думаете ли вы о себе очень хорошо или очень плохо. Вы в этот момент заняты собой и тоже не замечаете других вокруг. Старайтесь уходить от сравнения себя с кем-либо. Попытайтесь принять свою разность и разность мира вокруг."}, {"t": "quote", "x": "Не нужно быть каким-то. Нужно просто быть. Позвольте себе это."}, {"t": "p", "x": "Работа со стыдом — сложная и многогранная. Но всё возможно изменить, если хочется сделать свою жизнь лучше, легче, комфортнее. Просто поверьте в себя. Я вот верю."}], "minutes": 2}, {"slug": "trevoga", "title": "Про тревогу. Как себе помочь?", "sub": "", "short": "Про тревогу", "topic": "chuvstva", "cat": "armchair", "bg": "#FFE0C2", "card": "Как заметить тревогу, что можно сделать самому и когда пора к специалисту.", "lead": "Ни для кого не секрет, что мы живём уже много лет в фоновой тревоге, и, конечно, это не может не сказаться на нашем психологическом состоянии.", "blocks": [{"t": "p", "x": "В основе тревоги, как правило, лежат не поддающиеся объяснению и непонятные для самого человека переживания. То есть страх мы можем назвать, а вот про что наша тревога, чаще всего непонятно, пока она не станет слишком явной и не начнёт причинять дискомфорт."}, {"t": "p", "x": "Чтобы начать помогать себе справляться с тревожными состояниями, для начала надо вывести это в зону опознавания и замечать: а как часто я тревожусь и как я это делаю? Для этого можно вести дневник эмоций, можно обращать внимание на своё тело, а можно в течение дня замедляться и спрашивать себя: что со мной сейчас? Что я чувствую?"}, {"t": "h", "x": "Как понять, что это именно тревога"}, {"t": "p", "x": "Чтобы понять, что вы находитесь именно в тревожном состоянии, проверьте у себя наличие следующих симптомов:"}, {"t": "list", "items": ["неопределённый и необъяснимый страх;", "частая и резкая смена настроения;", "раздражительность;", "плаксивость;", "нарушения сна;", "общая слабость, утомляемость, разбитость;", "снижение интересов;", "снижение концентрации внимания и памяти;", "головная боль, головокружения;", "чувство кома в горле;", "вегетативная симптоматика: ощущение сердцебиения, перебои в работе сердца, колебания давления, чувство нехватки воздуха, зябкость конечностей или, наоборот, когда бросает в жар, потливость."]}, {"t": "widget", "w": "trevoga"}, {"t": "h", "x": "Два триггера тревоги"}, {"t": "p", "x": "И ещё: в основе любой тревоги лежат два триггера."}, {"t": "ol", "items": ["То, что я сам не могу себе разрешить (например, мне нельзя быть плохой мамой, женой, или мне нельзя ошибаться, или мне нельзя болеть и т. д.).", "Угроза извне (неадекватный начальник, муж-абьюзер, вас могут уволить, вы находитесь в небезопасной обстановке и др.)."]}, {"t": "p", "x": "Если вы сможете выявить эти «свои» триггеры и хотя бы назвать их, вам уже станет легче."}, {"t": "quote", "x": "Берегите себя."}], "minutes": 2}, {"slug": "introekty", "title": "Проглотил и не жужжу: что такое интроекты и почему они портят нам жизнь", "sub": "", "short": "Что такое интроекты", "topic": "o-sebe", "cat": "book", "bg": "#CBE68C", "card": "«Мужчины не плачут», «стерпится — слюбится»: как чужие установки становятся нашими и как вернуть себе выбор.", "lead": "Минутка умничанья, как просили. Само понятие «интроект» в психоанализ притащил Шандор Ференци ещё в 1909 году. Если говорить по-простому, интроект — это когда человек бессознательно, не включая голову, проглатывает чужие установки, правила и запреты. Как что-то чужеродное, что когда-то приняли за своё.", "blocks": [{"t": "p", "x": "Интроекты, к слову, бывают разные."}, {"t": "p", "x": "Есть полезные, адаптивные. Это то, что помогает нам выживать в обществе. Не ходить по улице голышом, не есть себе подобных и спрашивать у партнёра согласие. Такие правила нам жизненно необходимы, с ними спорить странно."}, {"t": "p", "x": "А есть дезадаптивные. Мужчины не плачут. Девочки должны быть удобными и хорошими. Стерпится — слюбится. Бьёт — значит любит. И всё в таком духе."}, {"t": "p", "x": "Часто к нам в кабинет приходят люди, которым эти чужие установки уже конкретно жмут и отравляют жизнь."}, {"t": "p", "x": "Был у меня на днях клиент. Разбираем его сложность, и он вспоминает бабушкины слова из детства: «Мужчина должен сначала отвоевать своё место под солнцем, наладить внешние связи». И вот он, выходя из тяжёлых зависимо-созависимых отношений, сейчас судорожно пытается заново выстроить карьеру, зацепиться за новую реальность, удержаться на ногах. Полезный это интроект? Ну, в его ситуации он хотя бы не разрушает, даёт опору. Но так бывает далеко не всегда."}, {"t": "p", "x": "Куда чаще мы имеем дело с установками, которые человека буквально душат."}, {"t": "p", "x": "Взять классику: жениться один раз и на всю жизнь. И вот человек в молодости совершил ошибку, связал судьбу не с тем человеком. Прошли годы, они чужие друг другу, жить вместе невыносимо. Но уйти он не может. Внутри сидит старый, вбитый с детства голос: «Бог терпел и нам велел». И человек живёт, мучается, сжимает зубы и продолжает терпеть то, от чего уже давно пора бежать."}, {"t": "h", "x": "Самое интересное: с чем приходит такой клиент?"}, {"t": "p", "x": "С запросом: «Я не знаю как, но сделайте так, чтобы я починил себя, научился ещё сильнее сжимать булки и сохранил семью»."}, {"t": "p", "x": "И вот тут начинается главная работа в терапии. Показать человеку, что эта установка — вообще не его. Её в него загрузили родители, бабушки, школа, телевизор. Иногда корни уходят так глубоко в родовые послания, что приходится откапывать целые пласты чужого опыта, возвращая всё это в осознавание. Работа в таких случаях идёт дольше и больнее, но результат того стоит."}, {"t": "p", "x": "Смысл работы с интроектами простой. Перетащить этот слепой автопилот в зону осознавания."}, {"t": "p", "x": "Это как с детскими вещами за старшей сестрой. Можно молча натягивать то, что жмёт и выглядит нелепо, потому что мама сказала носить. А можно примерить, посмотреть в зеркало и сказать: «Нет, ребята, вот это дерьмо мне не подходит, я в этом выгляжу как клоун»."}, {"t": "p", "x": "А какие-то кроссовки унисекс, может, и оставить себе, если в них реально удобно."}, {"t": "widget", "w": "primerochnaya"}, {"t": "quote", "x": "Главное — вернуть человеку функцию выбора. Чтобы он действовал не потому, что «так надо и все так живут», а потому что он сам, включив голову, решил, как ему жить свою жизнь."}], "minutes": 3}];
+const TOPIC_NAMES = {"terapiya": "О терапии", "chuvstva": "Чувства", "otnosheniya": "Отношения", "o-sebe": "О себе"};
+const CAT_SIZE = { armchair: [330, 440], book: [352, 440], cheer: [330, 440], diploma: [330, 440], think: [440, 330], wave: [330, 440] };
+const ARTICLE_URL = 'statya.html';
+const W = {
+  opory: ['Способность замечать свои чувства и понимать потребности', 'Доверие к себе и своим решениям', 'Осознание собственных ценностей', 'Умение обозначать личные границы', 'Способность поддерживать себя в моменты неудач', 'Признание своих возможностей и ограничений', 'Умение обращаться за помощью, когда она необходима'],
+  blizost: [
+    { t: 'Страх отвержения', x: 'Самое сильное чувство — это страх отвержения. Кажется, если кто-то увидит меня настоящим, таким, какой я есть, — со всеми сомнениями, слабостями и неидеальностью, — он просто уйдёт.' },
+    { t: 'Страх потерять себя и контроль', x: 'Когда пускаешь кого-то в свой мир, появляется тревога: «Что со мной будет в этих отношениях, смогу ли я остаться собой? Не придётся ли жертвовать своей свободой?»' },
+    { t: 'Старые шрамы', x: 'Если в прошлом за искренность вы получали обесценивание или холод, тело запоминает эту связку. Даже если рядом сейчас совершенно другой, бережный человек, внутренний радар всё равно кричит: «Осторожно, сейчас снова будет больно».' }
+  ],
+  mozhno: ['Прийти неидеальным', 'Злиться', 'Молчать', 'Плакать', 'Говорить «не знаю, чего хочу»', 'Признаваться в стыдном'],
+  otv: [
+    { era: 'Веками', who: 'Церковь', resp: 'на батюшке и на Боге', x: 'Пришёл, покаялся, получил список правил: делай так — попадёшь в рай, делай эдак — будешь гореть в аду. Думать не надо.' },
+    { era: 'После революции', who: 'Партком', resp: 'на парторге', x: 'Опять есть кому пожаловаться — и сверху спустят готовую инструкцию, как жить правильно ради светлого будущего.' },
+    { era: 'Всегда рядом', who: 'Бабка-гадалка', resp: 'на гадалке', x: '«Скажи мне, бабка, выйду я замуж или нет?» И сидишь, ждёшь, чё нагадали.' },
+    { era: 'В кабинете психолога', who: 'Терапия', resp: 'у вас', x: 'Терапевт не даёт советов. Он возвращает человеку его собственную ответственность и включает функцию выбора.' }
+  ],
+  vina: [
+    { id: 'vina', name: 'Вина', voice: '«Я разбил вазу»', means: 'Я что-то сделал другому человеку, принёс ущерб.', then: 'Здоровое чувство вины проходит после извинения или компенсации.' },
+    { id: 'styd', name: 'Стыд', voice: '«Я разбил вазу, потому что криворукий»', means: 'Со мной что-то не так.', then: 'Хочется «закрыться» и «отодвинуться» от других людей.' }
+  ],
+  trevoga: [{ id: 'some', name: 'Иногда, ненадолго' }, { id: 'daily', name: 'Каждый день, и это мешает жить' }],
+  prim: ['Не ходить по улице голышом', 'Спрашивать у партнёра согласие', 'Мужчины не плачут', 'Девочки должны быть удобными и хорошими', 'Стерпится — слюбится', 'Жениться один раз и на всю жизнь', 'Бог терпел и нам велел']
+};
+const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return one; if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few; return many; };
+
+class Component extends DCLogic {
+  barRef = React.createRef();
+  state = { opory: [], open: { 0: true }, mozhno: [], otv: 0, vina: 'vina', trev: null, prim: [], copied: false };
+  slug() { try { return new URLSearchParams(location.search).get('a') || ARTICLES[0].slug; } catch (e) { return ARTICLES[0].slug; } }
+  art() { const s = this.slug(); return ARTICLES.find(x => x.slug === s) || null; }
+  componentDidMount() {
+    const a = this.art();
+    document.title = a ? a.title + ' — психологический центр «Рыжий кот», Раменское' : 'Статья не найдена — «Рыжий кот», Раменское';
+    if (a) { let m = document.querySelector('meta[name="description"]'); if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); } m.content = a.card; }
+    this._raf = 0;
+    this._onScroll = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => {
+        this._raf = 0;
+        const el = this.barRef.current; if (!el) return;
+        const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+        el.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0) + ')';
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll);
+    this._onScroll();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && window.IntersectionObserver && Element.prototype.animate) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          this._io.unobserve(en.target);
+          en.target.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 520, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      setTimeout(() => { document.querySelectorAll('[data-reveal]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top > window.innerHeight) this._io.observe(el); }); }, 60);
+    }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._io) this._io.disconnect();
+  }
+  toggleIn(key, v) { const cur = this.state[key]; this.setState({ [key]: cur.includes(v) ? cur.filter(x => x !== v) : cur.concat([v]) }); }
+  copyLink = () => {
+    const done = () => { this.setState({ copied: true }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: false }), 2400); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(location.href).then(done, done); return; } } catch (e) {}
+    done();
+  };
+  widget(id) {
+    const s = this.state;
+    if (id === 'opory') {
+      const n = s.opory.length, sc = (i) => (s.opory.length > i ? 1 : 0);
+      return {
+        items: W.opory.map((label, i) => { const on = s.opory.includes(i); return { label, pressed: on ? 'true' : 'false', mark: on ? '✓' : '', boxBg: on ? '#1F3A2A' : 'transparent', bg: on ? '#FBF1E1' : 'rgba(251,241,225,0.45)', border: on ? '#1F3A2A' : '#C9D8A6', toggle: () => this.toggleIn('opory', i) }; }),
+        l0: sc(0), l1: sc(1), l2: sc(2), l3: sc(3), l4: sc(4), l5: sc(5), l6: sc(6), bloom: n === 7 ? 1 : 0,
+        stemOffset: Math.round(100 - (22 + 78 * n / 7)),
+        countText: n + ' из 7', any: n > 0,
+        message: n === 0 ? 'Отметьте хотя бы одну — даже маленькую.' : n === 7 ? 'Все семь опор с вами. Берегите их.' : 'Опоры уже есть. Остальные можно взращивать постепенно.',
+        plantLabel: 'Росток: отмечено ' + n + ' ' + plural(n, 'опора', 'опоры', 'опор') + ' из 7',
+        reset: () => this.setState({ opory: [] })
+      };
+    }
+    if (id === 'blizost') {
+      return { cards: W.blizost.map((c, i) => { const op = !!s.open[i]; return { t: c.t, x: c.x, num: '0' + (i + 1), open: op, expanded: op ? 'true' : 'false', rot: op ? 45 : 0, bg: op ? '#FFE0C2' : '#FBF1E1', border: op ? '#1F3A2A' : '#E8D9BF', toggle: () => this.setState({ open: Object.assign({}, s.open, { [i]: !op }) }) }; }) };
+    }
+    if (id === 'mozhno') {
+      const n = s.mozhno.length, total = W.mozhno.length;
+      return {
+        items: W.mozhno.map((label, i) => { const on = s.mozhno.includes(i); return { label, on, pressed: on ? 'true' : 'false', bg: on ? '#CBE68C' : 'transparent', borderStyle: on ? 'solid' : 'dashed', scale: on ? 1.03 : 1, toggle: () => this.toggleIn('mozhno', i) }; }),
+        countText: n === 0 ? 'Пока ничего не отмечено' : 'Отмечено ' + n + ' из ' + total, done: n === total
+      };
+    }
+    if (id === 'otvetstvennost') {
+      const i = s.otv, st = W.otv[i], last = W.otv.length - 1;
+      return {
+        tabs: W.otv.map((t, k) => ({ who: t.who, aria: 'Шаг ' + (k + 1) + ': ' + t.who, current: k === i ? 'step' : 'false', bar: k <= i ? (k === last && i === last ? '#FF8A3D' : '#1F3A2A') : '#C9D8A6', weight: k === i ? 600 : 400, go: () => this.setState({ otv: k }) })),
+        era: st.era, who: st.who, resp: st.resp, x: st.x,
+        cardBg: i === last ? '#FFE0C2' : '#FBF1E1', mark: i === last ? '#FF8A3D' : '#E3EDC2',
+        atStart: i === 0, atEnd: i === last, prevOp: i === 0 ? 0.4 : 1, nextOp: i === last ? 0.4 : 1,
+        prev: () => this.setState({ otv: Math.max(0, i - 1) }), next: () => this.setState({ otv: Math.min(last, i + 1) })
+      };
+    }
+    if (id === 'vina') {
+      const cur = W.vina.find(o => o.id === s.vina) || W.vina[0];
+      return { opts: W.vina.map(o => ({ name: o.name, pressed: o.id === cur.id ? 'true' : 'false', bg: o.id === cur.id ? '#1F3A2A' : 'transparent', fg: o.id === cur.id ? '#FBF1E1' : '#1F3A2A', pick: () => this.setState({ vina: o.id }) })), voice: cur.voice, means: cur.means, then: cur.then };
+    }
+    if (id === 'trevoga') {
+      return { opts: W.trevoga.map(o => ({ name: o.name, pressed: s.trev === o.id ? 'true' : 'false', bg: s.trev === o.id ? '#1F3A2A' : 'transparent', fg: s.trev === o.id ? '#FBF1E1' : '#1F3A2A', pick: () => this.setState({ trev: o.id }) })), none: !s.trev, isSome: s.trev === 'some', isDaily: s.trev === 'daily' };
+    }
+    if (id === 'primerochnaya') {
+      const k = s.prim.length, total = W.prim.length, done = k >= total;
+      const kept = W.prim.filter((_, i) => s.prim[i] === 'keep'), dropped = W.prim.filter((_, i) => s.prim[i] === 'drop');
+      return {
+        notDone: !done, done, item: done ? '' : W.prim[k], pos: 'Установка ' + Math.min(k + 1, total) + ' из ' + total,
+        keep: () => this.setState({ prim: s.prim.concat(['keep']) }), drop: () => this.setState({ prim: s.prim.concat(['drop']) }),
+        kept: kept.length ? kept : ['ничего'], dropped: dropped.length ? dropped : ['ничего'], keptN: kept.length, droppedN: dropped.length,
+        restart: () => this.setState({ prim: [] })
+      };
+    }
+    return {};
+  }
+  renderVals() {
+    const a = this.art(), s = this.state;
+    const base = { barRef: this.barRef, copyLink: this.copyLink, copyLabel: s.copied ? 'Ссылка скопирована ✓' : 'Скопировать ссылку' };
+    if (!a) return Object.assign(base, { found: false, notFound: true, a: { title: '', blocks: [] }, blocks: [], related: [] });
+    const cs = CAT_SIZE[a.cat] || [330, 440];
+    let n = 0;
+    const blocks = a.blocks.map((b) => {
+      const v = { x: b.x || '', items: [], w: {}, isP: b.t === 'p', isH: b.t === 'h', isList: b.t === 'list', isOl: b.t === 'ol', isSteps: b.t === 'steps', isQuote: b.t === 'quote', isOpory: false, isBlizost: false, isMozhno: false, isOtv: false, isVina: false, isTrevoga: false, isPrim: false };
+      if (b.t === 'list') v.items = b.items;
+      if (b.t === 'ol') v.items = b.items.map((x, i) => ({ n: i + 1, x }));
+      if (b.t === 'steps') v.items = b.items.map((x, i) => ({ n: i + 1, b: x.b, x: x.x }));
+      if (b.t === 'widget') {
+        v.w = this.widget(b.w);
+        v.isOpory = b.w === 'opory'; v.isBlizost = b.w === 'blizost'; v.isMozhno = b.w === 'mozhno'; v.isOtv = b.w === 'otvetstvennost'; v.isVina = b.w === 'vina'; v.isTrevoga = b.w === 'trevoga'; v.isPrim = b.w === 'primerochnaya';
+      }
+      n += 1;
+      return v;
+    });
+    const others = ARTICLES.filter(x => x.slug !== a.slug);
+    const related = others.filter(x => x.topic === a.topic).concat(others.filter(x => x.topic !== a.topic)).slice(0, 3).map((r) => {
+      const rs = CAT_SIZE[r.cat] || [330, 440];
+      return { title: r.title, href: ARTICLE_URL + '?a=' + r.slug, bg: r.bg, cat: r.cat, catW: rs[0], catH: rs[1], meta: (TOPIC_NAMES[r.topic] || '') + ' · ' + r.minutes + ' мин' };
+    });
+    return Object.assign(base, {
+      found: true, notFound: false,
+      a: Object.assign({}, a, { hasSub: !!a.sub, topicName: TOPIC_NAMES[a.topic] || '', minutesText: a.minutes + ' мин чтения', catW: cs[0], catH: cs[1] }),
+      blocks, related
+    });
+  }
+}
+</script>
+</body>
+</html>
