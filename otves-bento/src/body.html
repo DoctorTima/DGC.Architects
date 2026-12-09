@@ -1,0 +1,29 @@
+<div class="app bento-app" id="app">
+  <aside class="nrail" id="nav" aria-label="Разделы">
+    <button class="rl-brand" id="tbBrand" data-r="brand" title="Бренд и настройки"></button>
+    <nav class="rl-items" id="roles"></nav>
+    <div class="rl-foot"><span class="plat" id="tbPlat" title="Работает на Отвесе"></span></div>
+  </aside>
+  <div class="app-main">
+    <header class="tb" id="appBar">
+      <button class="tb-lg" id="abLg" data-r="home" aria-label="Главная"></button>
+      <nav class="crumbs" id="crumbs" aria-label="Где вы"></nav>
+      <button class="tb-cmd" id="tbCmd" aria-label="Быстрые действия и поиск"><span>Найти или сделать</span><kbd>⌘K</kbd></button>
+      <button class="tb-ic" id="tbGuide" title="Демо-сценарий" aria-label="Демо-сценарий"></button>
+      <button class="tb-ic" id="tbReset" title="Сбросить демо" aria-label="Сбросить демо"></button>
+    </header>
+    <main id="main"><div class="empty" style="margin-top:40px">Загружаю движок: генератор дома, план, правила, эскизный проект, схема привязки…</div></main>
+  </div>
+  <nav class="dock" id="dock" aria-label="Быстрый переход"></nav>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="engine/gen.js"></script>
+<script src="engine/plan2d.js"></script>
+<script src="engine/rules.js"></script>
+<script src="engine/roomedit.js"></script>
+<script src="engine/brief.js"></script>
+<script src="engine/finish.js"></script>
+<script src="engine/house3d.js"></script>
+<script src="engine/sketch.js"></script>
+<script src="engine/siteplan-core.js"></script>
+<script src="engine/dxf.js"></script>

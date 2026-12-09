@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Отвес · бенто — прототип</title>
+<meta name="claude:search" content="Бенто-версия интерактивного прототипа платформы «Отвес» для строительных бригад: главная из плиток, быстрые действия, всё в три нажатия; белая метка с брендом бригады, сайт с подбором дома и примеркой на участок, воронка и карточка проекта, экраны менеджера, архитектора, конструктора, снабженца, прораба, руководителя и клиента. Похож на CRM для строительной компании с конструктором дома и эскизным проектом. Все данные вымышленные.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&family=Lora:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Дизайн-система «Отвес», ред. 2
+   Режимы: кабинет бригады = рабочий инструмент (Operate), сайт бригады = продажа (Persuade), страница клиента = простой отчёт.
+   Шрифт: Onest. Номера документов: JetBrains Mono.
+   Цвет: нейтральная база, один акцент = цвет бригады (только действия и выбранное). Статусы: зелёный, янтарный, красный, синий, всегда с текстом и иконкой.
+   Формы: кнопки и поля 10px, карточки 14px, чипы и статусы-пилюли 999px. Касание: 44px минимум, на телефоне прораба 56px.
+   Навигация: группы по этапам работы (Продажи, Проект, Стройка, Клиент, Компания); главное действие экрана справа в шапке. */
+:root{color-scheme:light;
+--bg:#F3F4F6;--surface:#FFFFFF;--surface-2:#F8F9FA;--ink:#15171C;--ink-2:#4A505C;--ink-3:#6F7682;--line:#E3E5E9;--line-2:#CFD3D9;
+--mute:#4A505C;--mist:#F1F2F4;--paper:#fff;
+--ok:#17754A;--ok-bg:#E5F3EB;--warn:#9A5500;--warn-bg:#FCF0DE;--err:#B42318;--err-bg:#FDECEA;--info:#2A55B8;--info-bg:#E9EFFB;
+--plat:#2346D3;--brass:#C8A13A;
+--b:#1E6B52;--b-ink:#fff;--b-soft:#E8F1ED;--b-deep:#164F3D;--hf:'Onest';
+--r:14px;--rc:10px;--sh1:0 1px 2px rgba(21,23,28,.06);--sh2:0 10px 30px rgba(21,23,28,.10);
+--side:252px;--tap:44px}
+@media (pointer:fine){:root{--tap:40px}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;font-weight:650}
+p{margin:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:.92em}
+.nowrap{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.ic{flex:none;display:block}
+</style>
+</head>
+<body>
