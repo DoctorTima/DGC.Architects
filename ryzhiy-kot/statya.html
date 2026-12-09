@@ -410,7 +410,9 @@ class Component extends DCLogic {
   art() { const s = this.slug(); return ARTICLES.find(x => x.slug === s) || null; }
   componentDidMount() {
     const a = this.art();
-    document.title = a ? a.title + ' — психологический центр «Рыжий кот», Раменское' : 'Статья не найдена — «Рыжий кот», Раменское';
+    const T = a ? a.title + ' — психологический центр «Рыжий кот», Раменское' : 'Статья не найдена — «Рыжий кот», Раменское';
+    const setT = () => { if (document.title !== T) document.title = T; };
+    setT(); setTimeout(setT, 0); setTimeout(setT, 400); setTimeout(setT, 1500);
     if (a) { let m = document.querySelector('meta[name="description"]'); if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); } m.content = a.card; }
     this._raf = 0;
     this._onScroll = () => {
