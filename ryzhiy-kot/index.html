@@ -21,7 +21,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;display=swap">
-<script src="./image-slot.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -56,10 +55,10 @@ summary::-webkit-details-marker{display:none}
 <div id="rc-site" style="min-height:100vh; display:flex; flex-direction:column">
 
 <header style="position:sticky; top:0; z-index:40; background:#FBF1E1; border-bottom:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
 <a href="#top" aria-label="Рыжий кот, Раменское — в начало страницы" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#1F3A2A; min-height:44px">
 <img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px; display:block">
-<span style="display:flex; flex-direction:column; line-height:1.15">
+<span style="display:flex; flex-direction:column; line-height:1.15; white-space:nowrap">
 <span style="font-size:18px; font-weight:500">Рыжий кот</span>
 <span style="font-size:13px; color:#635A45">Раменское</span>
 </span>
@@ -101,17 +100,17 @@ summary::-webkit-details-marker{display:none}
 <div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:clamp(28px,5vw,80px); align-items:center">
 <div style="min-width:0; display:flex; flex-direction:column; gap:12px">
 <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-label="Фото центра, листайте в сторону" style="display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 calc(-1 * clamp(16px,4vw,40px)); padding:0 clamp(16px,4vw,40px); scroll-padding:0 clamp(16px,4vw,40px); -webkit-overflow-scrolling:touch">
-<div data-hero="" style="flex:0 0 88%; aspect-ratio:1 / 1; scroll-snap-align:start; position:relative; border-radius:24px; background:#E3EDC2; overflow:hidden">
+<div data-hero="" role="region" aria-label="Фото центра, листайте в сторону" style="display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 calc(-1 * clamp(16px,4vw,40px)); padding:0 clamp(16px,4vw,40px); scroll-padding:0 clamp(16px,4vw,40px); -webkit-overflow-scrolling:touch">
+<div style="flex:0 0 88%; aspect-ratio:4 / 3; scroll-snap-align:start; position:relative; border-radius:24px; background:#E3EDC2; overflow:hidden">
 <div data-hero-sun="" aria-hidden="true" style="position:absolute; right:-14%; top:-10%; width:66%; aspect-ratio:1; border-radius:50%; background:#FFE0C2"></div>
 <div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:16%; background:#CBE68C"></div>
 <img src="assets/cats/armchair.png" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:6%; right:6%; bottom:4%; width:88%; height:90%; object-fit:contain; object-position:50% 100%">
 </div>
-<div data-hero="" style="flex:0 0 88%; aspect-ratio:1 / 1; scroll-snap-align:start; position:relative; border-radius:24px; background:#FFE0C2; overflow:hidden">
-<image-slot id="hero-photo-1" shape="rounded" radius="24" placeholder="Фото центра · кресла и дневной свет" src="assets/photos/center-room-warm.jpg"></image-slot>
+<div style="flex:0 0 88%; aspect-ratio:4 / 3; scroll-snap-align:start; position:relative; border-radius:24px; background:#FFE0C2; overflow:hidden">
+<img src="assets/photos/center-room-warm.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:24px">
 </div>
-<div data-hero="" style="flex:0 0 88%; aspect-ratio:1 / 1; scroll-snap-align:start; position:relative; border-radius:24px; background:#CBE68C; overflow:hidden">
-<image-slot id="hero-photo-2" shape="rounded" radius="24" placeholder="Фото · деталь интерьера" src="assets/photos/center-lamp.jpg"></image-slot>
+<div style="flex:0 0 88%; aspect-ratio:4 / 3; scroll-snap-align:start; position:relative; border-radius:24px; background:#CBE68C; overflow:hidden">
+<img src="assets/photos/center-lamp.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:24px">
 </div>
 </div>
 </sc-if>
@@ -123,10 +122,10 @@ summary::-webkit-details-marker{display:none}
 <img src="assets/cats/armchair.png" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:4%; right:4%; bottom:4%; width:92%; height:88%; object-fit:contain; object-position:50% 100%">
 </div>
 <div data-hero="" style="position:relative; min-height:0; border-radius:20px; background:#FFE0C2; overflow:hidden">
-<image-slot id="hero-photo-1" shape="rounded" radius="20" placeholder="Фото центра · кресла и дневной свет" src="assets/photos/center-room-warm.jpg"></image-slot>
+<img src="assets/photos/center-room-warm.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:20px">
 </div>
 <div data-hero="" style="position:relative; min-height:0; border-radius:20px; background:#CBE68C; overflow:hidden">
-<image-slot id="hero-photo-2" shape="rounded" radius="20" placeholder="Фото · деталь интерьера" src="assets/photos/center-lamp.jpg"></image-slot>
+<img src="assets/photos/center-lamp.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:20px">
 </div>
 </div>
 </sc-if>
@@ -199,18 +198,20 @@ summary::-webkit-details-marker{display:none}
 <p style="margin:0; max-width:36em; font-size:clamp(16px,1.3vw,18px); color:#635A45; text-wrap:pretty">У каждого специалиста своя стоимость и длительность сессии. Встречи проходят очно или онлайн.</p>
 </div>
 </div>
+<sc-if value="{{ notCompact }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex; gap:8px">
-<button type="button" aria-label="Предыдущие специалисты" onClick="{{ railPrev }}" style="width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:20px; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#E3EDC2">←</button>
-<button type="button" aria-label="Следующие специалисты" onClick="{{ railNext }}" style="width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:20px; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#E3EDC2">→</button>
+<button type="button" aria-label="Предыдущие специалисты" onClick="{{ railPrev }}" style="display:flex; align-items:center; justify-content:center; padding:0; width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#E3EDC2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path></svg></button>
+<button type="button" aria-label="Следующие специалисты" onClick="{{ railNext }}" style="display:flex; align-items:center; justify-content:center; padding:0; width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#E3EDC2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path></svg></button>
+</div>
+</sc-if>
 </div>
 </div>
-</div>
-<div ref="{{ railRef }}" role="region" aria-label="Специалисты, листайте вбок" tabindex="0" style="display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-top:clamp(20px,3vw,32px); padding:4px max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)) 12px; scroll-padding:0 max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)); outline:none">
+<div data-reveal="" ref="{{ railRef }}" role="region" aria-label="Специалисты, листайте вбок" tabindex="0" style="display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-top:clamp(20px,3vw,32px); padding:4px max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)) 12px; scroll-padding:0 max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)); outline:none">
 <sc-for list="{{ specialists }}" as="sp" hint-placeholder-count="4">
-<article data-reveal="" aria-labelledby="{{ sp.headId }}" style="flex:0 0 auto; width:min(82vw, 320px); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; padding:12px 12px 18px; border-radius:24px; background:#FFFDF8; border:{{ sp.cardBorder }}">
+<article aria-labelledby="{{ sp.headId }}" style="flex:0 0 auto; width:min(82vw, 320px); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; padding:12px 12px 18px; border-radius:24px; background:#FFFDF8; border:{{ sp.cardBorder }}">
 <div style="position:relative; width:100%; height:0; padding-bottom:80%; border-radius:16px; background:{{ sp.bg }}; overflow:hidden">
 <div style="position:absolute; inset:0">
-<image-slot id="{{ sp.photoId }}" shape="rounded" radius="16" placeholder="{{ sp.photoHint }}" src="{{ sp.photoSrc }}"></image-slot>
+<img src="{{ sp.photoSrc }}" alt="" decoding="async" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:16px">
 </div>
 </div>
 <div style="display:flex; flex-direction:column; gap:12px; padding:0 6px; flex:1">
@@ -234,6 +235,11 @@ summary::-webkit-details-marker{display:none}
 </article>
 </sc-for>
 </div>
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="display:flex; justify-content:center; gap:6px; margin-top:6px">
+<sc-for list="{{ railDots }}" as="dot" hint-placeholder-count="7"><span style="display:block; height:6px; width:{{ dot.w }}; border-radius:3px; background:{{ dot.bg }}; transition:width 240ms cubic-bezier(0.22, 0.61, 0.36, 1), background-color 240ms ease"></span></sc-for>
+</div>
+</sc-if>
 <sc-if value="{{ hasDetail }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:1280px; margin:clamp(16px,2vw,24px) auto 0; padding:0 clamp(16px,4vw,40px)">
 <div id="spec-detail" ref="{{ detailRef }}" role="region" aria-labelledby="spec-detail-h" style="background:#E3EDC2; border-radius:24px; padding:clamp(20px,3.5vw,44px); display:flex; flex-direction:column; gap:clamp(20px,3vw,32px)">
@@ -338,7 +344,7 @@ summary::-webkit-details-marker{display:none}
 <h2 data-reveal="" id="h-kabinet" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">О центре</h2>
 <div style="display:flex; flex-direction:column; gap:16px">
 <p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Небольшой психологический центр в Раменском, где можно спокойно поговорить о важном.</p>
-<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Центр работает под брендом «Рыжий кот». Здесь будет согласованная формулировка о связи с сетью.</p>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Центр работает под брендом «Рыжий кот». Здесь будет согласованная формулировка о связи с сетью.</p></sc-if>
 </div>
 </div>
 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(16px,2vw,24px)">
@@ -377,9 +383,7 @@ summary::-webkit-details-marker{display:none}
 
 <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
 <div style="background:#FBF1E1; border-radius:24px; padding:clamp(24px,4vw,56px); display:flex; flex-direction:column; gap:20px; max-width:760px">
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
 <p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демонстрация интерфейса: заявка никуда не отправлена — приёмщик Tilda ещё не подключён</p>
-</sc-if>
 <img src="assets/cats/cheer.png" alt="" width="480" height="640" style="display:block; width:clamp(110px,14vw,150px); height:auto">
 <div role="status" style="display:flex; flex-direction:column; gap:12px">
 <h3 id="rc-success" tabindex="-1" style="margin:0; font-size:clamp(26px,3vw,36px); line-height:1.15; font-weight:500; outline:none">Заявка получена</h3>
@@ -459,11 +463,11 @@ summary::-webkit-details-marker{display:none}
 
 <sc-if value="{{ schedOk }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex; flex-direction:column; gap:12px">
-<div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
-<p style="margin:0; font-size:16px; font-weight:500">{{ weekLabel }}</p>
-<div style="display:flex; gap:8px">
-<button type="button" aria-label="Предыдущая неделя" disabled="{{ prevDisabled }}" onClick="{{ prevWeek }}" style="width:44px; height:44px; border-radius:12px; border:1px solid #E8D9BF; background:transparent; color:#1F3A2A; font-size:18px; cursor:pointer; opacity:{{ prevOpacity }}">←</button>
-<button type="button" aria-label="Следующая неделя" disabled="{{ nextDisabled }}" onClick="{{ nextWeek }}" style="width:44px; height:44px; border-radius:12px; border:1px solid #E8D9BF; background:transparent; color:#1F3A2A; font-size:18px; cursor:pointer; opacity:{{ nextOpacity }}">→</button>
+<div style="display:flex; align-items:center; gap:12px">
+<p aria-live="polite" style="flex:1; min-width:0; margin:0; font-size:16px; font-weight:500">{{ weekLabel }}</p>
+<div style="flex:none; display:flex; gap:8px">
+<button type="button" aria-label="Предыдущая неделя" disabled="{{ prevDisabled }}" onClick="{{ prevWeek }}" style="display:flex; align-items:center; justify-content:center; padding:0; width:44px; height:44px; border-radius:12px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; transition:background-color 180ms ease, opacity 180ms ease; cursor:{{ prevCursor }}; opacity:{{ prevOpacity }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path></svg></button>
+<button type="button" aria-label="Следующая неделя" disabled="{{ nextDisabled }}" onClick="{{ nextWeek }}" style="display:flex; align-items:center; justify-content:center; padding:0; width:44px; height:44px; border-radius:12px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; transition:background-color 180ms ease, opacity 180ms ease; cursor:{{ nextCursor }}; opacity:{{ nextOpacity }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path></svg></button>
 </div>
 </div>
 <div role="group" aria-label="Выбор даты" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px">
@@ -611,10 +615,15 @@ summary::-webkit-details-marker{display:none}
 <section id="voprosy" aria-labelledby="h-voprosy" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
 <div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:24px clamp(32px,5vw,80px); align-items:start">
 <div style="display:flex; flex-direction:column; gap:clamp(20px,3vw,40px); min-width:0">
+<div style="display:flex; align-items:flex-end; gap:clamp(12px,2vw,24px); min-width:0">
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"><img src="assets/cats/think.png" alt="" width="640" height="480" style="flex:none; display:block; width:104px; height:auto; margin-bottom:-4px"></sc-if>
 <h2 data-reveal="" id="h-voprosy" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Частые вопросы</h2>
+</div>
+<sc-if value="{{ notCompact }}" hint-placeholder-val="{{ true }}">
 <div data-reveal="" aria-hidden="true" style="position:relative; width:min(100%, 420px); aspect-ratio:4 / 3; border-radius:24px; background:#FFE0C2; overflow:hidden">
 <img src="assets/cats/think.png" alt="" width="640" height="480" style="position:absolute; left:4%; right:4%; bottom:0; width:92%; height:auto">
 </div>
+</sc-if>
 </div>
 <div style="display:flex; flex-direction:column; border-top:1px solid #E8D9BF; grid-column:span 1; min-width:0">
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
@@ -655,15 +664,15 @@ summary::-webkit-details-marker{display:none}
 <h2 data-reveal="" id="h-route" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как нас найти</h2>
 <dl data-reveal="" style="margin:0; display:flex; flex-direction:column; border-top:1px solid #E8D9BF">
 <div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Адрес</dt><dd style="margin:0; font-size:17px; font-weight:500">Раменское, адрес уточняется</dd></div>
-<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Ориентиры</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div>
-<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Вход и этаж</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div>
-<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Телефон</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Ориентиры</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div></sc-if>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Вход и этаж</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div></sc-if>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Телефон</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div></sc-if>
 </dl>
 <div style="display:flex; flex-wrap:wrap; gap:12px">
 <a href="#zapis" style="display:inline-flex; align-items:center; gap:14px; min-height:52px; padding:14px 22px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
-<button type="button" disabled="{{ true }}" aria-describedby="rc-map-note" style="display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:12px 20px; border-radius:16px; border:1.5px dashed #635A45; background:transparent; color:#635A45; font-size:17px; font-weight:500">Построить маршрут</button>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><button type="button" disabled="{{ true }}" aria-describedby="rc-map-note" style="display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:12px 20px; border-radius:16px; border:1.5px dashed #635A45; background:transparent; color:#635A45; font-size:17px; font-weight:500">Построить маршрут</button></sc-if>
 </div>
-<p id="rc-map-note" style="margin:-12px 0 0; font-size:14px; color:#635A45">Ссылка на маршрут появится, когда будет подтверждён адрес.</p>
+<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><p id="rc-map-note" style="margin:-12px 0 0; font-size:14px; color:#635A45">Ссылка на маршрут появится, когда будет подтверждён адрес.</p></sc-if>
 </div>
 <div style="display:flex; flex-direction:column; gap:12px; min-width:0">
 <figure data-reveal="" style="margin:0 0 8px; display:flex; flex-direction:column; gap:10px; min-width:0">
@@ -726,7 +735,7 @@ summary::-webkit-details-marker{display:none}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;splashMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;При каждом открытии&quot;,&quot;Раз за сессию&quot;,&quot;Всегда&quot;,&quot;Выключена&quot;],&quot;default&quot;:&quot;При каждом открытии&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Заставка&quot;},&quot;devNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Предпросмотр&quot;},&quot;scheduleState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Демо-расписание&quot;,&quot;Пустое расписание&quot;,&quot;Ошибка загрузки&quot;],&quot;default&quot;:&quot;Демо-расписание&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;},&quot;submitResult&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Успех (демо)&quot;,&quot;Ошибка сети (демо)&quot;],&quot;default&quot;:&quot;Успех (демо)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;splashMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;При каждом открытии&quot;,&quot;Раз за сессию&quot;,&quot;Всегда&quot;,&quot;Выключена&quot;],&quot;default&quot;:&quot;При каждом открытии&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Заставка&quot;},&quot;devNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Предпросмотр&quot;},&quot;scheduleState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Демо-расписание&quot;,&quot;Пустое расписание&quot;,&quot;Ошибка загрузки&quot;],&quot;default&quot;:&quot;Демо-расписание&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;},&quot;submitResult&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Успех (демо)&quot;,&quot;Ошибка сети (демо)&quot;],&quot;default&quot;:&quot;Успех (демо)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;}}">
 // Данные специалистов — со слов специалистов. Отмеченное «проверить» уточнить перед публикацией.
 const BOTH = ['Очно', 'Онлайн'];
 const SPEC_PHOTOS = {
@@ -932,6 +941,61 @@ const UTM = ['utm_source', 'utm_medium', 'utm_campaign'];
 const EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 const FROM = { opacity: 0, transform: 'translateY(16px)' };
 const TO = { opacity: 1, transform: 'translateY(0)' };
+const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+// Плавное появление блоков при прокрутке.
+// Прячем только то, что ниже первого экрана, — без мигания уже видимого.
+// Перепрыгнутое по ссылке-якорю показываем сразу. Если наблюдатель не сработал, через 2,5 с показываем всё.
+function rkReveal(root) {
+  const none = function () {};
+  if (!root || rkReduce() || !window.IntersectionObserver || !Element.prototype.animate) return none;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const pending = new Set();
+  root.querySelectorAll('[data-reveal]').forEach(function (el) {
+    if (el.getBoundingClientRect().top < vh) return;
+    el.style.opacity = '0'; el.style.transform = 'translate3d(0,16px,0)';
+    pending.add(el);
+  });
+  if (!pending.size) return none;
+  const show = function (el) { pending.delete(el); el.style.opacity = ''; el.style.transform = ''; };
+  let queue = [], qT = 0, sT = 0, alive = false;
+  const flush = function () {
+    qT = 0;
+    const list = queue.map(function (el) { const r = el.getBoundingClientRect(); return { el: el, t: r.top, l: r.left }; })
+      .sort(function (a, b) { return (a.t - b.t) || (a.l - b.l); });
+    queue = [];
+    list.forEach(function (x, i) {
+      if (!pending.has(x.el)) return;
+      pending.delete(x.el);
+      try {
+        x.el.animate([{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: 480, delay: Math.min(i * 70, 280), easing: RK_EASE, fill: 'backwards' });
+      } catch (e) {}
+      x.el.style.opacity = ''; x.el.style.transform = '';
+    });
+  };
+  const io = new IntersectionObserver(function (entries) {
+    alive = true;
+    entries.forEach(function (en) { if (en.isIntersecting && pending.has(en.target)) { io.unobserve(en.target); queue.push(en.target); } });
+    if (queue.length && !qT) qT = requestAnimationFrame(flush);
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+  pending.forEach(function (el) { io.observe(el); });
+  const onScroll = function () {
+    if (sT) return;
+    sT = requestAnimationFrame(function () {
+      sT = 0;
+      pending.forEach(function (el) { if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); show(el); } });
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const safety = setTimeout(function () { if (!alive) { io.disconnect(); Array.from(pending).forEach(show); } }, 2500);
+  return function () {
+    io.disconnect(); clearTimeout(safety);
+    window.removeEventListener('scroll', onScroll);
+    if (qT) cancelAnimationFrame(qT); if (sT) cancelAnimationFrame(sT);
+    Array.from(pending).forEach(show);
+  };
+}
 
 class Component extends DCLogic {
   catRef = React.createRef();
@@ -944,9 +1008,9 @@ class Component extends DCLogic {
     splash: this.shouldSplash(), fading: false, reduce: this.prefersReduce(),
     wide: typeof window === 'undefined' ? true : window.innerWidth >= 1000,
     compact: typeof window === 'undefined' ? false : window.innerWidth < 700,
-    tiny: typeof window === 'undefined' ? false : window.innerWidth < 380,
+    tiny: typeof window === 'undefined' ? false : window.innerWidth < 360,
     menuOpen: false, serviceId: null, specialistId: null, format: null, openSpec: null,
-    date: null, time: null, weekOffset: 0,
+    date: null, time: null, weekOffset: 0, railIdx: 0,
     name: '', phone: '', comment: '', consent: false, tried: false, submit: 'idle'
   };
 
@@ -972,7 +1036,7 @@ class Component extends DCLogic {
       const w = window.innerWidth >= 1000, c = window.innerWidth < 700;
       if (w !== this.state.wide) this.setState({ wide: w, menuOpen: false });
       if (c !== this.state.compact) this.setState({ compact: c });
-      const t = window.innerWidth < 380;
+      const t = window.innerWidth < 360;
       if (t !== this.state.tiny) this.setState({ tiny: t });
     };
     this._onKey = (e) => {
@@ -1026,19 +1090,23 @@ class Component extends DCLogic {
   }
   setupMotion() {
     this.prepHero();
-    const site = document.getElementById('rc-site');
-    if (!site || this.state.reduce || !Element.prototype.animate || !window.IntersectionObserver) return;
-    this._rev = new Map();
-    this._io = new IntersectionObserver((entries) => {
-      entries.filter(e => e.isIntersecting)
-        .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
-        .forEach((e, i) => {
-          const a = this._rev.get(e.target);
-          if (a) { this.run(a, Math.min(i * 80, 400)); this._rev.delete(e.target); }
-          this._io.unobserve(e.target);
+    if (this._unreveal) this._unreveal();
+    this._unreveal = rkReveal(document.getElementById('rc-site'));
+    const rail = this.railRef.current;
+    if (rail) {
+      this._onRail = () => {
+        if (this._railRaf) return;
+        this._railRaf = requestAnimationFrame(() => {
+          this._railRaf = 0;
+          const card = rail.querySelector('article'); if (!card) return;
+          const step = card.getBoundingClientRect().width + 16;
+          const atEnd = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4;
+          const idx = atEnd ? SPECIALISTS.length - 1 : Math.max(0, Math.min(SPECIALISTS.length - 1, Math.round(rail.scrollLeft / step)));
+          if (idx !== this.state.railIdx) this.setState({ railIdx: idx });
         });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    site.querySelectorAll('[data-reveal]').forEach(el => { this._rev.set(el, this.prep(el)); this._io.observe(el); });
+      };
+      rail.addEventListener('scroll', this._onRail, { passive: true });
+    }
   }
   replaySplash = () => {
     if (this.state.splash) return;
@@ -1055,7 +1123,9 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this._onResize);
     document.removeEventListener('keydown', this._onKey);
     document.removeEventListener('toggle', this._onToggle, true);
-    if (this._io) this._io.disconnect();
+    if (this._unreveal) this._unreveal();
+    if (this._onRail && this.railRef.current) this.railRef.current.removeEventListener('scroll', this._onRail);
+    if (this._railRaf) cancelAnimationFrame(this._railRaf);
     this._closed = true;
     [this._cap, this._doneT, this._fadeT].forEach(clearTimeout);
     try { this._player && this._player.destroy(); } catch (e) {}
@@ -1132,6 +1202,11 @@ class Component extends DCLogic {
   diffDays(a, b) { return Math.round((this.utc(b) - this.utc(a)) / 864e5); }
   toMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
   fmtMin(n) { return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); }
+  weekLabel(start) {
+    const end = this.addDays(start, 6);
+    if (this.fmt(start, { month: 'numeric' }) === this.fmt(end, { month: 'numeric' })) return this.fmt(start, { day: 'numeric' }) + '–' + this.fmt(end, { day: 'numeric', month: 'long' });
+    return this.fmt(start, { day: 'numeric', month: 'short' }).replace('.', '') + ' — ' + this.fmt(end, { day: 'numeric', month: 'short' }).replace('.', '');
+  }
   fmt(s, o) { return new Intl.DateTimeFormat('ru-RU', Object.assign({ timeZone: 'UTC' }, o)).format(this.utc(s)); }
 
   railBy(dir) {
@@ -1232,7 +1307,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const s = this.state, devNotes = this.props.devNotes ?? true;
+    const s = this.state, devNotes = this.props.devNotes ?? false;
     const now = this.mskNow(), dur = this.duration(), svcList = this.services(), svc = this.service(), sp = this.spec(), fm = this.format(), fmList = this.formats();
     const status = this.schedStatus();
     const maxWeek = Math.floor((SCHEDULE.horizonDays - 1) / 7);
@@ -1277,6 +1352,7 @@ class Component extends DCLogic {
       bar1: s.menuOpen ? 'translateY(4px) rotate(45deg)' : 'none', bar2: s.menuOpen ? 'translateY(-4px) rotate(-45deg)' : 'none',
       closeMenuLink: () => this.setState({ menuOpen: false }),
       devNotes, noDevNotes: !devNotes,
+      railDots: SPECIALISTS.map((x, i) => ({ w: i === s.railIdx ? '18px' : '6px', bg: i === s.railIdx ? '#FF8A3D' : '#DCCBA9' })),
       specialists: SPECIALISTS.map((x, i) => {
         const min = Math.min.apply(null, x.services.map(v => v.price));
         const durs = Array.from(new Set(x.services.map(v => v.duration)));
@@ -1324,8 +1400,8 @@ class Component extends DCLogic {
       schedOk: status === 'ok', schedProblem: status !== 'ok',
       schedProblemTitle: status === 'empty' ? 'Расписание пока не опубликовано' : 'Не удалось загрузить расписание',
       schedProblemText: status === 'empty' ? 'Свяжитесь с нами, и мы подберём удобное время.' : 'Попробуйте обновить страницу или свяжитесь с нами напрямую.',
-      weekLabel: this.fmt(start, { day: 'numeric', month: 'long' }) + ' — ' + this.fmt(this.addDays(start, 6), { day: 'numeric', month: 'long' }),
-      prevDisabled: wo <= 0, nextDisabled: wo >= maxWeek, prevOpacity: wo <= 0 ? 0.4 : 1, nextOpacity: wo >= maxWeek ? 0.4 : 1,
+      weekLabel: this.weekLabel(start),
+      prevDisabled: wo <= 0, nextDisabled: wo >= maxWeek, prevOpacity: wo <= 0 ? 0.35 : 1, nextOpacity: wo >= maxWeek ? 0.35 : 1, prevCursor: wo <= 0 ? 'default' : 'pointer', nextCursor: wo >= maxWeek ? 'default' : 'pointer',
       prevWeek: () => this.setState({ weekOffset: Math.max(0, wo - 1) }),
       nextWeek: () => this.setState({ weekOffset: Math.min(maxWeek, wo + 1) }),
       days, minDate: now.date, maxDate, dateValue: s.date || '',

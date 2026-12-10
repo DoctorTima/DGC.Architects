@@ -26,6 +26,10 @@ button{font-family:inherit}
 :focus-visible{outline:3px solid #1F3A2A;outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+.rk-wide{display:none}.rk-narrow{display:flex}.rk-cta-sm{display:inline-flex}.rk-only-sm{display:none}.rk-only-lg{display:block}
+@media (min-width:1000px){.rk-wide{display:flex}.rk-narrow{display:none}}
+@media (max-width:359px){.rk-cta-sm{display:none}}
+@media (max-width:699px){.rk-only-sm{display:block}.rk-only-lg{display:none}}
 </style>
 </helmet>
 
@@ -35,16 +39,34 @@ button{font-family:inherit}
 
 <div style="min-height:100vh; display:flex; flex-direction:column">
 <header style="position:sticky; top:0; z-index:40; background:#FBF1E1; border-bottom:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px">
-<a href="index.html" aria-label="Рыжий кот, Раменское — на главную" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#1F3A2A; min-height:44px">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
+<a href="index.html" aria-label="Рыжий кот, Раменское — на главную" style="display:flex; align-items:center; gap:12px; flex:none; text-decoration:none; color:#1F3A2A; min-height:44px">
 <img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px; display:block">
-<span style="display:flex; flex-direction:column; line-height:1.15"><span style="font-size:18px; font-weight:500">Рыжий кот</span><span style="font-size:13px; color:#635A45">Раменское</span></span>
+<span style="display:flex; flex-direction:column; line-height:1.15; white-space:nowrap"><span style="font-size:18px; font-weight:500">Рыжий кот</span><span style="font-size:13px; color:#635A45">Раменское</span></span>
 </a>
-<nav aria-label="Основное меню" style="display:flex; align-items:center; gap:clamp(12px,2vw,24px)">
-<a href="stati.html" style="font-size:16px; font-weight:500; text-decoration:none; min-height:44px; display:flex; align-items:center; text-underline-offset:6px" style-hover="text-decoration:underline">Все статьи</a>
-<a href="index.html#zapis" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 18px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться</a>
+<nav class="rk-wide" aria-label="Основное меню" style="align-items:center; gap:clamp(16px,2vw,28px)">
+<a href="index.html#zaprosy" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">С чем помогаем</a>
+<a href="index.html#specialisty" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Специалисты и цены</a>
+<a href="stati.html" style="font-size:16px; font-weight:500; color:#1F3A2A; padding:10px 0; text-underline-offset:6px; text-decoration:none" style-hover="text-decoration:underline">Статьи</a>
+<a href="index.html#kak-dobratsya" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Как добраться</a>
+<a href="index.html#zapis" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 18px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
 </nav>
+<div class="rk-narrow" style="align-items:center; gap:8px">
+<a class="rk-cta-sm" href="index.html#zapis" style="align-items:center; min-height:44px; padding:10px 16px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap" style-hover="background:#F2742A">Записаться</a>
+<button ref="{{ burgerRef }}" type="button" aria-expanded="{{ menuExpanded }}" aria-controls="rk-menu" aria-label="{{ menuLabel }}" onClick="{{ toggleMenu }}" style="width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:14px; border:1px solid #E8D9BF; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent">
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1); transform:{{ bar1 }}"></span>
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1); transform:{{ bar2 }}"></span>
+</button>
 </div>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav id="rk-menu" ref="{{ menuRef }}" aria-label="Основное меню" style="border-top:1px solid #E8D9BF; background:#FBF1E1; padding:8px clamp(16px,4vw,40px) 20px; display:flex; flex-direction:column">
+<a href="index.html#zaprosy" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">С чем помогаем</a>
+<a href="index.html#specialisty" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Специалисты и цены</a>
+<a href="stati.html" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Статьи</a>
+<a href="index.html#kak-dobratsya" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Как добраться</a>
+</nav>
+</sc-if>
 </header>
 
 <main id="rc-main" style="flex:1">
@@ -68,10 +90,15 @@ button{font-family:inherit}
 <sc-if value="{{ a.hasSub }}" hint-placeholder-val="{{ false }}">
 <p style="margin:-6px 0 0; font-size:clamp(19px,1.8vw,24px); line-height:1.35; color:#1F3A2A; text-wrap:balance">{{ a.sub }}</p>
 </sc-if>
-<p style="margin:0; font-size:15px; color:#635A45">Психологический центр «Рыжий кот»</p>
+<div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; min-width:0">
+<p style="margin:0; font-size:15px; color:#635A45; min-width:0">Психологический центр «Рыжий&nbsp;кот»</p>
+<img class="rk-only-sm" aria-hidden="true" src="assets/cats-sm/{{ a.cat }}.webp" alt="" width="{{ a.catW }}" height="{{ a.catH }}" decoding="async" style="flex:none; width:auto; height:92px; margin:-16px 0 calc(-1 * clamp(28px,4vw,56px) - 6px)">
 </div>
-<div aria-hidden="true" style="display:flex; justify-content:center; align-items:flex-end; min-height:clamp(200px,26vw,340px)">
-<img src="assets/cats-sm/{{ a.cat }}.webp" alt="" width="{{ a.catW }}" height="{{ a.catH }}" loading="lazy" decoding="async" style="display:block; width:auto; height:clamp(200px,26vw,340px); max-width:100%; object-fit:contain; margin-bottom:-6px">
+</div>
+<div class="rk-only-lg" aria-hidden="true">
+<div style="display:flex; justify-content:center; align-items:flex-end; min-height:clamp(200px,26vw,340px)">
+<img src="assets/cats-sm/{{ a.cat }}.webp" alt="" width="{{ a.catW }}" height="{{ a.catH }}" decoding="async" style="display:block; width:auto; height:clamp(200px,26vw,340px); max-width:100%; object-fit:contain; margin-bottom:-6px">
+</div>
 </div>
 </div>
 </section>
@@ -403,9 +430,94 @@ const W = {
 };
 const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return one; if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few; return many; };
 
+const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+// Плавное появление блоков при прокрутке.
+// Прячем только то, что ниже первого экрана, — без мигания уже видимого.
+// Перепрыгнутое по ссылке-якорю показываем сразу. Если наблюдатель не сработал, через 2,5 с показываем всё.
+function rkReveal(root) {
+  const none = function () {};
+  if (!root || rkReduce() || !window.IntersectionObserver || !Element.prototype.animate) return none;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const pending = new Set();
+  root.querySelectorAll('[data-reveal]').forEach(function (el) {
+    if (el.getBoundingClientRect().top < vh) return;
+    el.style.opacity = '0'; el.style.transform = 'translate3d(0,16px,0)';
+    pending.add(el);
+  });
+  if (!pending.size) return none;
+  const show = function (el) { pending.delete(el); el.style.opacity = ''; el.style.transform = ''; };
+  let queue = [], qT = 0, sT = 0, alive = false;
+  const flush = function () {
+    qT = 0;
+    const list = queue.map(function (el) { const r = el.getBoundingClientRect(); return { el: el, t: r.top, l: r.left }; })
+      .sort(function (a, b) { return (a.t - b.t) || (a.l - b.l); });
+    queue = [];
+    list.forEach(function (x, i) {
+      if (!pending.has(x.el)) return;
+      pending.delete(x.el);
+      try {
+        x.el.animate([{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: 480, delay: Math.min(i * 70, 280), easing: RK_EASE, fill: 'backwards' });
+      } catch (e) {}
+      x.el.style.opacity = ''; x.el.style.transform = '';
+    });
+  };
+  const io = new IntersectionObserver(function (entries) {
+    alive = true;
+    entries.forEach(function (en) { if (en.isIntersecting && pending.has(en.target)) { io.unobserve(en.target); queue.push(en.target); } });
+    if (queue.length && !qT) qT = requestAnimationFrame(flush);
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+  pending.forEach(function (el) { io.observe(el); });
+  const onScroll = function () {
+    if (sT) return;
+    sT = requestAnimationFrame(function () {
+      sT = 0;
+      pending.forEach(function (el) { if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); show(el); } });
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const safety = setTimeout(function () { if (!alive) { io.disconnect(); Array.from(pending).forEach(show); } }, 2500);
+  return function () {
+    io.disconnect(); clearTimeout(safety);
+    window.removeEventListener('scroll', onScroll);
+    if (qT) cancelAnimationFrame(qT); if (sT) cancelAnimationFrame(sT);
+    Array.from(pending).forEach(show);
+  };
+}
 class Component extends DCLogic {
+  burgerRef = React.createRef();
+  menuRef = React.createRef();
+  toggleMenu = () => {
+    const open = !this.state.menuOpen;
+    this.setState({ menuOpen: open }, () => {
+      const el = this.menuRef.current;
+      if (open && el && el.animate && !rkReduce()) {
+        el.animate([{ opacity: 0, transform: 'translate3d(0,-8px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], { duration: 240, easing: RK_EASE });
+      }
+    });
+  };
+  closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
+  navMount() {
+    this._navKey = (e) => { if (e.key === 'Escape' && this.state.menuOpen) { this.closeMenu(); if (this.burgerRef.current) this.burgerRef.current.focus(); } };
+    this._navResize = () => { if (window.innerWidth >= 1000 && this.state.menuOpen) this.closeMenu(); };
+    document.addEventListener('keydown', this._navKey);
+    window.addEventListener('resize', this._navResize);
+  }
+  navUnmount() {
+    document.removeEventListener('keydown', this._navKey);
+    window.removeEventListener('resize', this._navResize);
+  }
+  navVals() {
+    const o = !!this.state.menuOpen;
+    return {
+      menuOpen: o, menuExpanded: o ? 'true' : 'false', menuLabel: o ? 'Закрыть меню' : 'Открыть меню',
+      bar1: o ? 'translateY(4px) rotate(45deg)' : 'none', bar2: o ? 'translateY(-4px) rotate(-45deg)' : 'none',
+      toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, burgerRef: this.burgerRef, menuRef: this.menuRef
+    };
+  }
   barRef = React.createRef();
-  state = { opory: [], open: { 0: true }, mozhno: [], otv: 0, vina: 'vina', trev: null, prim: [], copied: false };
+  state = { menuOpen: false, opory: [], open: { 0: true }, mozhno: [], otv: 0, vina: 'vina', trev: null, prim: [], copied: false };
   slug() { try { return new URLSearchParams(location.search).get('a') || ARTICLES[0].slug; } catch (e) { return ARTICLES[0].slug; } }
   art() { const s = this.slug(); return ARTICLES.find(x => x.slug === s) || null; }
   componentDidMount() {
@@ -427,22 +539,13 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this._onScroll, { passive: true });
     window.addEventListener('resize', this._onScroll);
     this._onScroll();
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && window.IntersectionObserver && Element.prototype.animate) {
-      this._io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          this._io.unobserve(en.target);
-          en.target.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 520, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
-        });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      setTimeout(() => { document.querySelectorAll('[data-reveal]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top > window.innerHeight) this._io.observe(el); }); }, 60);
-    }
+    this.navMount();
+    requestAnimationFrame(() => { if (!this._dead) this._unreveal = rkReveal(document.getElementById('rc-main')); });
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll);
     if (this._raf) cancelAnimationFrame(this._raf);
-    if (this._io) this._io.disconnect();
+    this._dead = true; this.navUnmount(); if (this._unreveal) this._unreveal();
   }
   toggleIn(key, v) { const cur = this.state[key]; this.setState({ [key]: cur.includes(v) ? cur.filter(x => x !== v) : cur.concat([v]) }); }
   copyLink = () => {
@@ -505,7 +608,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const a = this.art(), s = this.state;
-    const base = { barRef: this.barRef, copyLink: this.copyLink, copyLabel: s.copied ? 'Ссылка скопирована ✓' : 'Скопировать ссылку' };
+    const base = { ...this.navVals(), barRef: this.barRef, copyLink: this.copyLink, copyLabel: s.copied ? 'Ссылка скопирована ✓' : 'Скопировать ссылку' };
     if (!a) return Object.assign(base, { found: false, notFound: true, a: { title: '', blocks: [] }, blocks: [], related: [] });
     const cs = CAT_SIZE[a.cat] || [330, 440];
     let n = 0;
