@@ -217,35 +217,32 @@ def facts_table(cells, left, top, width):
 
 
 def slide_plan(s, post, src):
-    from PIL import ImageFilter
-    plan = Image.open(PLAN_PNG).crop(PLAN['bbox'])
-    alpha = plan.split()[3].filter(ImageFilter.MaxFilter(3))
-    bg = Image.new('RGBA', plan.size, (27, 27, 25, 0)); bg.putalpha(alpha)
-    buf = io.BytesIO(); bg.save(buf, 'PNG')
+    """План этажа из tools/instagram/plans/<plan>.png (стены залиты, комната подсвечена) + подписи из <plan>.json."""
+    pdir = Path(__file__).resolve().parent / 'plans'
+    meta = json.load(open(pdir / (s['plan'] + '.json'), encoding='utf-8'))
+    im = Image.open(pdir / (s['plan'] + '.png')).convert('RGBA')
+    boxw, boxh = 968, 600
+    sc = min(boxw / im.width, boxh / im.height)
+    pw, ph = int(im.width * sc), int(im.height * sc)
+    buf = io.BytesIO(); im.save(buf, 'PNG')
     plan_uri = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
-    pw = 968; scale = pw / plan.width; ph = int(plan.height * scale)
-    ox, oy = 56, 572
-    zones = []
-    for z in s['zones']:
-        x0, y0 = plan_px(z[0], z[3], scale, ox, oy)
-        x1, y1 = plan_px(z[2], z[1], scale, ox, oy)
-        zones.append(f"<div class='on' style='left:{x0:.0f}px;top:{y0:.0f}px;width:{x1 - x0:.0f}px;height:{y1 - y0:.0f}px;background:rgba(140,45,62,.16)'></div>")
+    ox = 56 + (boxw - pw) // 2
+    oy = 560 + (boxh - ph) // 2
     labels = []
-    for key, (name, (lx, ly)) in ROOMS_F1.items():
-        x, y = plan_px(lx, ly, scale, ox, oy)
-        cur = key == s.get('room_key')
-        labels.append(f"<div class='on mono' style='left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%);font-size:{17 if cur else 14}px;"
-                      f"color:{ACCENT if cur else INK3};white-space:nowrap'>{name}</div>")
+    for name, fx, fy, cur in meta['labels']:
+        x, y = ox + fx * pw, oy + fy * ph
+        labels.append(f"<div class='on mono' style='left:{x:.0f}px;top:{y:.0f}px;transform:translate(-50%,-50%);font-size:{17 if cur else 13}px;"
+                      f"color:{ACCENT if cur else INK3};white-space:nowrap;background:{'rgba(239,238,234,.85)' if cur else 'transparent'};padding:0 4px'>{html.escape(name)}</div>")
     facts = s.get('facts', [])
+    floor = meta.get('floor', '')
     inner = (edge_words(post, top=-260) + head(f"Журнал · {post['series']}") +
              f"<div class='on mono kick' style='left:56px;top:140px'>{html.escape(post['series'] + ' · ' + post['num'] + ' · ' + s.get('kicker', 'Где это в доме'))}</div>"
              f"<div class='on light' style='left:50px;top:178px;font-size:96px'>{html.escape(post['room'])}</div>"
              + facts_table(facts, 56, 316, 968) +
-             f"<div class='on' style='left:{ox}px;top:{oy - 10}px;width:{pw}px;height:{ph + 20}px;background:{PAPER}'></div>"
-             + ''.join(zones) +
+             f"<div class='on' style='left:56px;top:552px;width:968px;height:616px;background:{PAPER}'></div>"
              f"<img class='on' src='{plan_uri}' style='left:{ox}px;top:{oy}px;width:{pw}px;height:{ph}px'>"
              + ''.join(labels) +
-             f"<div class='on mono ann' style='left:56px;top:{oy + ph + 18}px;background:{PAPER}'>План первого этажа. Выделено: {html.escape(s.get('zone_name', post['room'].lower()))}</div>"
+             f"<div class='on mono ann' style='left:56px;top:{H - 196}px;background:{PAPER}'>{html.escape(floor)} · по чертежу Владислава Изотова · выделено: {html.escape(s.get('zone_name', post['room'].lower()))}</div>"
              + ruler_block(post, H - 156) +
              f"<div class='on mono' style='left:56px;top:{H - 66}px;font-size:16px;color:{ACCENT}'>{html.escape(s.get('next', ''))}</div>")
     return page(inner)

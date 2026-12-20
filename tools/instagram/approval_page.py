@@ -2,23 +2,23 @@ import json, html
 from pathlib import Path
 
 P = Path('/home/claude/dgc.architects/tools/instagram/posts')
-posts = {p: json.load(open(P / f'{p}.json', encoding='utf-8')) for p in ['ws01-prihozhaya', 'ws02-kuhnya', 'ws03-terrasa']}
+posts = {p: json.load(open(P / f'{p}.json', encoding='utf-8')) for p in ['ws01-kabinet', 'ws02-sanuzel', 'ws03-terrasa']}
 TAGS = "#dgcarchitects #вабисаби #дизайнинтерьера #загородныйдом #wabisabiinterior"
-REEL_CAPTION = ("7 комнат первого этажа одного дома в стиле ваби-саби: глина, дуб, лён и тёплый свет.\n\n"
+REEL_CAPTION_OLD = ("7 комнат первого этажа одного дома в стиле ваби-саби: глина, дуб, лён и тёплый свет.\n\n"
                 "Каждую комнату разбираем отдельным постом: материалы, детали и место на плане. Прихожая и кухня уже в профиле, в воскресенье — терраса.\n\n"
                 "Какую комнату показать подробнее?\n\n"
                 "Интерьер — Владислав Изотов @plxrgram\nАрхитектура и визуализация — DGC.Architects\n\n"
                 "EN: One wabi-sabi house, seven ground-floor rooms. The room-by-room series is in the profile.\n\n" + TAGS)
-json.dump({'caption': REEL_CAPTION}, open('/home/claude/dgc.architects/tools/instagram/reels/ws-trailer.caption.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+REEL_CAPTION = json.load(open('/home/claude/dgc.architects/tools/instagram/reels/ws-trailer.caption.json', encoding='utf-8'))['caption']
 
 # n, day, time, kind, title, key
 plan = [
-    (1, 'Пн 22.12', '20:00', 'Карусель · 7 слайдов', 'Ваби-саби 01 — прихожая', 'ws01-prihozhaya'),
-    (2, 'Пн 22.12', '21:00', 'Сторис', 'Анонс серии: «Новая серия · 01»', 'ws01-prihozhaya:story'),
-    (3, 'Ср 24.12', '12:30', 'Карусель · 7 слайдов', 'Ваби-саби 02 — кухня', 'ws02-kuhnya'),
-    (4, 'Ср 24.12', '13:30', 'Сторис', 'Кухня уже в ленте', 'ws02-kuhnya:story'),
-    (5, 'Чт 25.12', '09:00', 'Рилс · 14 с', '7 комнат первого этажа', 'reel'),
-    (6, 'Вс 28.12', '20:00', 'Карусель · 8 слайдов', 'Ваби-саби 03 — терраса', 'ws03-terrasa'),
+    (1, 'Пн 22.12', '20:00', 'Карусель · 8 слайдов', 'Ваби-саби 01 — кабинет', 'ws01-kabinet'),
+    (2, 'Пн 22.12', '21:00', 'Сторис', 'Анонс серии: «Новая серия · 01»', 'ws01-kabinet:story'),
+    (3, 'Ср 24.12', '12:30', 'Карусель · 7 слайдов', 'Ваби-саби 02 — гостевой санузел', 'ws02-sanuzel'),
+    (4, 'Ср 24.12', '13:30', 'Сторис', 'Санузел уже в ленте', 'ws02-sanuzel:story'),
+    (5, 'Чт 25.12', '09:00', 'Рилс · 12 с', 'Один дом — 6 комнат', 'reel'),
+    (6, 'Вс 28.12', '20:00', 'Карусель · 9 слайдов', 'Ваби-саби 03 — терраса', 'ws03-terrasa'),
     (7, 'Вс 28.12', '21:00', 'Сторис', 'Терраса с печью-мазанкой', 'ws03-terrasa:story'),
 ]
 
@@ -60,7 +60,7 @@ def post_card(n, d, t, kind, title, key):
                 "<p class='note'>Опрос и кнопку «поделиться публикацией» Instagram через сервисы не даёт ставить: если захочешь опрос, добавишь его в приложении за 10 секунд.</p>")
         return section(n, d, t, kind, title, media, side)
     allf = sorted(f.name for f in Path(f'img/{k}').glob('0*.jpg'))
-    pairs = [(f, s) for f, s in zip(allf, p['slides']) if s['type'] != 'plan']  # план пересобирается по DWG Влада
+    pairs = list(zip(allf, p['slides']))
     files = [f for f, _ in pairs]
     slides = ''.join(f"<img src='img/{k}/{f}' alt='{e(s.get('alt', ''))}' loading='lazy'>" for f, s in pairs)
     dots = ''.join('<i></i>' for _ in files)
@@ -71,8 +71,8 @@ def post_card(n, d, t, kind, title, key):
     strip = ''.join(f"<figure><img src='img/{k}/{f}' alt='' loading='lazy'><figcaption>{i + 1}</figcaption></figure>" for i, f in enumerate(files))
     side = (f"<p class='k'>Слайды</p><div class='strip'>{strip}</div>"
             f"<p class='k'>Текст поста · {len(p['caption'])} знаков</p><pre>{e(p['caption'])}</pre>"
-            "<p class='note'>Последним слайдом добавится «Где это в доме» — план этажа по DWG Влада с заливкой стен и выделенной комнатой. Пересоберу, как только будет файл.</p>"
-            "<p class='note'>Соавтор публикации — @plxrgram: пост выйдет и в профиле Влада, если он примет приглашение.</p>")
+            "<p class='note'>План на последнем слайде — по чертежу Влада: несущие стены залиты, перегородки линией, комната выделена.</p>"
+            "<p class='note'>Соавтор — @plxrgram: Instagram пришлёт Владу приглашение, после принятия пост будет и в его профиле.</p>")
     return section(n, d, t, kind, title, media, side)
 
 
@@ -86,10 +86,10 @@ cards = ''.join(post_card(*x) for x in plan)
 findings = [
     ('Наш аккаунт', '55 подписчиков, рост ноль. За 90 дней 622 просмотра: 55 % — сторис, 45 % — рилс DOLINA (250 просмотров, 20 взаимодействий). 69 заходов в профиль, 5 переходов по ссылке.'),
     ('brizzartt', '21 тыс. подписчиков при 77 публикациях и ни одном рилсе. За 6 дней после 15.12 +1 200. Взлетел пост из 5 рендеров одной ванной: 12 тыс. лайков, 106 комментариев, 137 репостов, подпись в две строки.'),
-    ('Вывод', 'Комната — отдельный пост, первый слайд — чистый рендер без надписей. Это и есть идея Влада. Текст с журнальными деталями — ниже, в подписи и на последних слайдах.'),
+    ('Вывод', 'Комната — отдельный пост, первый слайд — самый сильный чистый рендер без надписей. Поэтому начинаем с кабинета и санузла, прихожую — после пересъёмки.'),
     ('ZROBIM', '242 тыс., 3–4 поста в неделю, 1,7–2,2 тыс. лайков. Длинные журнальные подписи и блок авторов — берём тон и авторов.'),
     ('Время', 'Пн 20:00 и вс 20:00 — вечерние пики (Metricool, Buffer). Ср 12:30 — дневной пик (Buffer, Sprout). Чт 09:00 — лучший утренний слот Buffer, туда рилс. Пятница и суббота у Buffer слабейшие — оставляем пустыми.'),
-    ('Сторис', 'У маленьких аккаунтов норма 3 и больше в неделю. Ставим через час после каждого поста: это возвращает подписчиков в ленту.'),
+    ('Цены и ссылки', 'С 1.09.2025 реклама в Instagram в России запрещена (72-ФЗ), а цена и ссылка на магазин — признаки рекламы по ФАС. Поэтому в постах — модель и производитель («что стоит в комнате»), а полный список со ссылками и ценами — на сайте или в Telegram по ссылке в шапке. Я не юрист.'),
 ]
 fnd = ''.join(f"<div class='f'><p class='k'>{e(a)}</p><p>{e(b)}</p></div>" for a, b in findings)
 
@@ -97,7 +97,8 @@ need = [
     'Разрешить Buffer доступ к @dgc.architects — страница открыта во встроенном браузере.',
     'Ответить в чате: «ок» или правки по номерам (например, «3 — другая обложка», «6 — убрать слайд 5»).',
     'Подтвердить, что заказчица не против публикации рендеров и плана без адреса и имени.',
-    'Влад: согласен на соавторство @plxrgram? Иначе уберу отметку.',
+    'Предупредить Влада: ему придут приглашения в соавторы — их нужно принять в приложении.',
+    'Решить, где жить списку «со ссылками и ценами»: страница на dgcarh.com или пост в Telegram DGCArchitects.',
 ]
 needs = ''.join(f"<li>{e(x)}</li>" for x in need)
 
@@ -138,10 +139,10 @@ header .wrap{{display:flex;align-items:center;justify-content:space-between;heig
 .ruler i{{position:absolute;top:2px;width:1px;height:24px;background:var(--ink)}}.ruler s{{position:absolute;top:10px;height:7px;background:var(--acc)}}
 @media(max-width:820px){{.hero{{grid-template-columns:1fr}}}}
 </style>
-<div class="edges" aria-hidden="true">ВАБИ-САБИ <em>ПРИХОЖАЯ</em> ВАБИ-САБИ <em>КУХНЯ</em> ВАБИ-САБИ <em>ТЕРРАСА</em> ВАБИ-САБИ <em>ПРИХОЖАЯ</em> ВАБИ-САБИ <em>КУХНЯ</em> ВАБИ-САБИ <em>ТЕРРАСА</em></div>
+<div class="edges" aria-hidden="true">ВАБИ-САБИ <em>КАБИНЕТ</em> ВАБИ-САБИ <em>САНУЗЕЛ</em> ВАБИ-САБИ <em>ТЕРРАСА</em> ВАБИ-САБИ <em>КАБИНЕТ</em> ВАБИ-САБИ <em>САНУЗЕЛ</em> ВАБИ-САБИ <em>ТЕРРАСА</em></div>
 <header><div class="wrap"><span class="logo"><b>DGC</b><span>.Architects</span></span><span class="mono">Instagram · неделя 22–28.12</span></div></header>
 <main class="wrap">
-<div class="hero"><div><p class="kick">Ваби-саби · серия по комнатам · 01–03 из 10</p>
+<div class="hero"><div><p class="kick">Ваби-саби · серия по комнатам · 01–03 из 10 · совместно с @plxrgram</p>
 <h1>Неделя на утверждение</h1>
 <p class="lead">4 публикации и 3 сторис. После твоего «ок» в чате всё встанет в Buffer и выйдет само.</p>
 <div class="ruler" id="ruler"></div><p class="mono">Серия: 10 частей · на этой неделе 01–03</p></div>
