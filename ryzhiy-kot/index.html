@@ -378,31 +378,33 @@ summary::-webkit-details-marker{display:none}
 <h2 data-reveal="" id="h-zapis" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Запись на консультацию</h2>
 <p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Выберите удобное время. Запись подтвердим после получения заявки.</p>
 </div>
-<p style="margin:0; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демо-расписание</p>
+<sc-if value="{{ isDemo }}" hint-placeholder-val="{{ true }}"><p style="margin:0; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демо-расписание</p></sc-if>
 </div>
 
 <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
 <div style="background:#FBF1E1; border-radius:24px; padding:clamp(24px,4vw,56px); display:flex; flex-direction:column; gap:20px; max-width:760px">
-<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демонстрация интерфейса: заявка никуда не отправлена — приёмщик Tilda ещё не подключён</p>
+<sc-if value="{{ isDemo }}" hint-placeholder-val="{{ true }}"><p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демонстрация интерфейса: заявка никуда не отправлена — приёмщик Tilda ещё не подключён</p></sc-if>
 <img src="assets/cats/cheer.png" alt="" width="480" height="640" style="display:block; width:clamp(110px,14vw,150px); height:auto">
 <div role="status" style="display:flex; flex-direction:column; gap:12px">
 <h3 id="rc-success" tabindex="-1" style="margin:0; font-size:clamp(26px,3vw,36px); line-height:1.15; font-weight:500; outline:none">Заявка получена</h3>
-<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Вы выбрали {{ successDate }} в {{ time }}, по московскому времени. Мы свяжемся с вами, чтобы подтвердить запись.</p>
+<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">{{ successText }}</p>
+<sc-if value="{{ bookingId }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:15px; color:#635A45">Номер заявки: {{ bookingId }}</p></sc-if>
 </div>
-<details style="border-top:1px solid #E8D9BF">
+<sc-if value="{{ showPayload }}" hint-placeholder-val="{{ false }}"><details style="border-top:1px solid #E8D9BF">
 <summary style="display:flex; justify-content:space-between; align-items:center; min-height:52px; cursor:pointer; font-size:16px; font-weight:500">Поля, которые уйдут в форму Tilda <span aria-hidden="true">+</span></summary>
 <dl style="margin:0 0 8px; display:grid; grid-template-columns:minmax(140px, auto) 1fr; gap:6px 20px; font-size:15px">
 <sc-for list="{{ payloadRows }}" as="p" hint-placeholder-count="6">
 <dt style="color:#635A45; font-family:ui-monospace, Menlo, monospace; font-size:14px">{{ p.k }}</dt><dd style="margin:0; overflow-wrap:anywhere">{{ p.v }}</dd>
 </sc-for>
 </dl>
-</details>
+</details></sc-if>
 <div><button type="button" onClick="{{ resetForm }}" style="min-height:48px; padding:12px 20px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:16px; font-weight:500; cursor:pointer" style-hover="background:#E3EDC2">Оставить ещё одну заявку</button></div>
 </div>
 </sc-if>
 
 <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-<form data-reveal="" noValidate="{{ true }}" onSubmit="{{ onSubmit }}" aria-describedby="rc-form-note" style="display:flex; flex-wrap:wrap; gap:clamp(20px,2.5vw,32px); align-items:flex-start">
+<form data-reveal="" noValidate="{{ true }}" onSubmit="{{ onSubmit }}" aria-describedby="rc-form-note" style="position:relative; display:flex; flex-wrap:wrap; gap:clamp(20px,2.5vw,32px); align-items:flex-start">
+<div aria-hidden="true" style="position:absolute; left:-10000px; top:0; width:1px; height:1px; overflow:hidden"><label>Ваш сайт<input ref="{{ hpRef }}" type="text" name="website" tabIndex="-1" autoComplete="off"></label></div>
 <div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:16px">
 
 <fieldset id="rc-f-spec" tabindex="-1" style="margin:0; border:0; padding:0; min-width:0; outline:none">
@@ -459,7 +461,10 @@ summary::-webkit-details-marker{display:none}
 <fieldset id="rc-f-time" tabindex="-1" aria-describedby="rc-time-hint" style="margin:0; border:0; padding:0; min-width:0; outline:none">
 <legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Дата и время</legend>
 <div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; border:{{ timeBorder }}; display:flex; flex-direction:column; gap:20px">
-<p id="rc-time-hint" style="margin:0; font-size:15px; color:#635A45">Это предпочтительное время. Время московское.{{ tzNote }}</p>
+<p id="rc-time-hint" style="margin:0; font-size:15px; color:#635A45">{{ timeHint }}{{ tzNote }}</p>
+<sc-if value="{{ takenMsg }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; padding:12px 14px; border-radius:14px; background:#FFE0C2; font-size:16px; font-weight:500">Это время только что заняли. Выберите другое — расписание обновлено.</p></sc-if>
+<sc-if value="{{ schedLoading }}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex; flex-direction:column; gap:10px"><p style="margin:0; font-size:16px">Загружаем свободное время…</p><div aria-hidden="true" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px"><sc-for list="{{ skel }}" as="k" hint-placeholder-count="7"><span style="display:block; height:76px; border-radius:14px; background:#F1E4CC; opacity:{{ k.o }}"></span></sc-for></div></div></sc-if>
+<sc-if value="{{ noSlotsNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0; padding:14px 16px; border-radius:14px; background:#E3EDC2; font-size:16px; text-wrap:pretty">{{ noSlotsNote }}</p></sc-if>
 
 <sc-if value="{{ schedOk }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex; flex-direction:column; gap:12px">
@@ -503,7 +508,8 @@ summary::-webkit-details-marker{display:none}
 <div role="status" style="display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; background:#FFE0C2">
 <p style="margin:0; font-size:17px; font-weight:500">{{ schedProblemTitle }}</p>
 <p style="margin:0; font-size:16px">{{ schedProblemText }}</p>
-<a href="#kak-dobratsya" style="align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:500; text-underline-offset:5px">Связаться с нами</a>
+<sc-if value="{{ canRetry }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ retryLive }}" style="align-self:flex-start; min-height:44px; padding:10px 18px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:16px; font-weight:500; cursor:pointer">Обновить расписание</button></sc-if>
+<sc-if value="{{ isDemo }}" hint-placeholder-val="{{ true }}"><a href="#kak-dobratsya" style="align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:500; text-underline-offset:5px">Связаться с нами</a></sc-if>
 </div>
 </sc-if>
 
@@ -556,8 +562,8 @@ summary::-webkit-details-marker{display:none}
 </div>
 <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
 <div role="alert" style="padding:14px 16px; border-radius:14px; background:#FFE0C2; border:1.5px solid #A8321C; display:flex; flex-direction:column; gap:4px">
-<p style="margin:0; font-size:16px; font-weight:500">! Не получилось отправить заявку</p>
-<p style="margin:0; font-size:15px">Проверьте подключение к интернету и попробуйте ещё раз. Введённые данные сохранены.</p>
+<p style="margin:0; font-size:16px; font-weight:500">! {{ errTitle }}</p>
+<p style="margin:0; font-size:15px">{{ errText }}</p>
 </div>
 </sc-if>
 <button type="submit" disabled="{{ sending }}" style="display:flex; align-items:center; justify-content:center; gap:12px; min-height:56px; padding:14px 22px; border-radius:16px; border:0; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; cursor:pointer; transition:background-color 180ms ease" style-hover="background:#F2742A">{{ submitLabel }} <span aria-hidden="true">↗</span></button>
@@ -940,6 +946,9 @@ const SCHEDULE = {
   closedDates: []
 };
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign'];
+// Живое расписание: адрес функции Yandex Cloud (rk-api). Пусто — демо (так на холсте); при выкладке подставляется настоящий.
+const LIVE_API = 'https://functions.yandexcloud.net/d4eljb5b6fas6130outp';
+const fmtOk = (f, fm) => !fm || f === 'both' || (f === 'offline' && fm === 'Очно') || (f === 'online' && fm === 'Онлайн');
 // Движение: появление 520 мс, сдвиг 16 px, один раз; отключается при prefers-reduced-motion.
 const EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 const FROM = { opacity: 0, transform: 'translateY(16px)' };
@@ -1007,13 +1016,14 @@ class Component extends DCLogic {
   splashLabelRef = React.createRef();
   railRef = React.createRef();
   detailRef = React.createRef();
+  hpRef = React.createRef();
   state = {
     splash: this.shouldSplash(), fading: false, reduce: this.prefersReduce(),
     wide: typeof window === 'undefined' ? true : window.innerWidth >= 1000,
     compact: typeof window === 'undefined' ? false : window.innerWidth < 700,
     tiny: typeof window === 'undefined' ? false : window.innerWidth < 360,
     menuOpen: false, serviceId: null, specialistId: null, format: null, openSpec: null,
-    date: null, time: null, weekOffset: 0, railIdx: 0,
+    date: null, time: null, weekOffset: 0, railIdx: 0, live: null, liveAt: 0, takenMsg: false, submitErr: '', bookingId: '',
     name: '', phone: '', comment: '', consent: false, tried: false, submit: 'idle'
   };
 
@@ -1060,6 +1070,11 @@ class Component extends DCLogic {
     document.addEventListener('keydown', this._onKey);
     document.addEventListener('toggle', this._onToggle, true);
     this.setupMotion();
+    if (LIVE_API) {
+      this.loadLive();
+      this._onVis = () => { if (document.visibilityState === 'visible' && Date.now() - this.state.liveAt > 180000) this.loadLive(true); };
+      document.addEventListener('visibilitychange', this._onVis);
+    }
     if (this.state.splash) this.startSplash();
     else this.playHero(60);
   }
@@ -1127,6 +1142,7 @@ class Component extends DCLogic {
     document.removeEventListener('keydown', this._onKey);
     document.removeEventListener('toggle', this._onToggle, true);
     if (this._unreveal) this._unreveal();
+    if (this._onVis) document.removeEventListener('visibilitychange', this._onVis);
     if (this._onRail && this.railRef.current) this.railRef.current.removeEventListener('scroll', this._onRail);
     if (this._railRaf) cancelAnimationFrame(this._railRaf);
     this._closed = true;
@@ -1240,8 +1256,47 @@ class Component extends DCLogic {
     if (this.state.date && this.state.time && svc && !this.slotsFor(this.state.date, svc.duration, this.mskNow()).includes(this.state.time)) st.time = null;
     this.setState(st);
   }
-  schedStatus() { const v = this.props.scheduleState; return v === 'Пустое расписание' ? 'empty' : v === 'Ошибка загрузки' ? 'error' : 'ok'; }
+  loadLive(quiet) {
+    if (!quiet) this.setState({ live: { status: 'loading' } });
+    const ctl = window.AbortController ? new AbortController() : null;
+    const t = setTimeout(() => { if (ctl) ctl.abort(); }, 15000);
+    return fetch(LIVE_API + '?a=slots', { signal: ctl ? ctl.signal : undefined })
+      .then(r => r.json())
+      .then(j => {
+        clearTimeout(t);
+        if (!j || !j.ok) throw new Error('bad');
+        this.setState({ live: { status: 'ok', data: j }, liveAt: Date.now() }, () => {
+          const s = this.state;
+          if (s.date && s.time && !this.slotsFor(s.date, this.duration(), this.mskNow()).includes(s.time)) this.setState({ time: null });
+        });
+      })
+      .catch(() => { clearTimeout(t); if (!quiet || !this.state.live || this.state.live.status !== 'ok') this.setState({ live: { status: 'error' } }); });
+  }
+  liveData() { const L = this.state.live; return LIVE_API && L && L.status === 'ok' ? L.data : null; }
+  specFree(id) { const L = this.liveData(); return L ? (L.specialists[id] || []) : null; }
+  specNoSlots() { const sp = this.spec(), f = sp ? this.specFree(sp.id) : null; return !!(f && f.length === 0); }
+  horizonDays() { const L = this.liveData(); return L ? L.horizonDays : SCHEDULE.horizonDays; }
+  schedStatus() {
+    if (LIVE_API) {
+      const L = this.state.live;
+      if (!L || L.status === 'loading') return 'loading';
+      if (L.status === 'error') return 'error';
+      return Object.keys(L.data.specialists).some(k => L.data.specialists[k].length) ? 'ok' : 'empty';
+    }
+    const v = this.props.scheduleState; return v === 'Пустое расписание' ? 'empty' : v === 'Ошибка загрузки' ? 'error' : 'ok';
+  }
   slotsFor(date, duration, now) {
+    const L = this.liveData();
+    if (L) {
+      const sp = this.spec(), fm = this.format(), out = {};
+      (sp ? [sp.id] : Object.keys(L.specialists)).forEach(id => (L.specialists[id] || []).forEach(x => {
+        if (x.d !== date || !fmtOk(x.f, fm)) return;
+        if (date === now.date && this.toMin(x.t) < now.min + L.minLeadMinutes) return;
+        out[x.t] = true;
+      }));
+      return Object.keys(out).sort();
+    }
+    if (LIVE_API) return [];
     const S = SCHEDULE;
     if (date < now.date || S.closedDates.includes(date)) return [];
     if (this.diffDays(now.date, date) >= S.horizonDays) return [];
@@ -1269,7 +1324,8 @@ class Component extends DCLogic {
     if (!this.spec()) e.spec = 'Выберите специалиста';
     else if (!this.service()) e.service = 'Выберите услугу';
     else if (!this.format()) e.format = 'Выберите формат: очно или онлайн';
-    if (this.schedStatus() === 'ok' && (!s.date || !s.time)) e.time = s.date ? 'Выберите время' : 'Выберите дату и время';
+    if (this.schedStatus() === 'ok' && !this.specNoSlots() && (!s.date || !s.time)) e.time = s.date ? 'Выберите время' : 'Выберите дату и время';
+    if (this.schedStatus() === 'loading') e.time = 'Подождите, загружаем свободное время';
     if (s.name.trim().length < 2) e.name = 'Укажите, как к вам обращаться';
     const digits = s.phone.replace(/\D/g, '');
     if (digits.length < 10 || digits.length > 15) e.phone = digits.length ? 'Проверьте номер: нужно не меньше 10 цифр' : 'Укажите телефон для связи';
@@ -1287,13 +1343,37 @@ class Component extends DCLogic {
       this.setState({ tried: true }, () => { const el = document.getElementById(id); el && el.focus(); });
       return;
     }
+    if (LIVE_API) return this.sendLive();
     // Демо: приёмщик не подключён, данные не уходят. В Tilda здесь штатная отправка нативной формы.
     this.setState({ submit: 'sending' }, () => {
       const r = this.props.submitResult === 'Ошибка сети (демо)' ? 'error' : 'demo-success';
       this.setState({ submit: r }, () => { if (r === 'demo-success') { const h = document.getElementById('rc-success'); h && h.focus(); } });
     });
   };
-  resetForm = () => this.setState({ submit: 'idle', name: '', phone: '', comment: '', consent: false, tried: false, date: null, time: null });
+  sendLive() {
+    const s = this.state, svc = this.service(), sp = this.spec(), fm = this.format(), noTime = this.specNoSlots();
+    const body = {
+      a: 'book', sid: sp.id, d: noTime ? '' : s.date, t: noTime ? '' : s.time, format: fm || '', dur: svc ? svc.duration : '',
+      service: svc ? svc.name : '', price: svc ? svc.price : '', name: s.name.trim(), phone: s.phone.trim(), comment: s.comment.trim(),
+      consent: s.consent, website: this.hpRef.current ? this.hpRef.current.value : ''
+    };
+    this.setState({ submit: 'sending', submitErr: '', takenMsg: false }, () => {
+      fetch(LIVE_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+        .then(r => r.json())
+        .then(j => {
+          if (j && j.ok) {
+            const when = !noTime && s.date && s.time ? 'Вы выбрали ' + this.fmt(s.date, { day: 'numeric', month: 'long' }) + ' в ' + s.time + ' по московскому времени. Мы свяжемся с вами, чтобы подтвердить запись.' : 'Мы свяжемся с вами и подберём удобное время.';
+            this.setState({ submit: 'success', bookingId: j.id || '', doneText: when }, () => { const h = document.getElementById('rc-success'); h && h.focus(); });
+            this.loadLive(true);
+          } else if (j && (j.error === 'taken' || j.error === 'format' || j.error === 'need_time')) {
+            this.setState({ submit: 'idle', time: null, takenMsg: true }, () => { const el = document.getElementById('rc-f-time'); el && el.focus(); });
+            this.loadLive(true);
+          } else this.setState({ submit: 'error', submitErr: j && j.error === 'rate' ? 'rate' : 'server' });
+        })
+        .catch(() => this.setState({ submit: 'error', submitErr: 'network' }));
+    });
+  }
+  resetForm = () => this.setState({ submit: 'idle', name: '', phone: '', comment: '', consent: false, tried: false, date: null, time: null, bookingId: '', takenMsg: false, doneText: '' });
 
   payload() {
     const s = this.state, svc = this.service(), sp = this.spec(), fm = this.format();
@@ -1313,10 +1393,10 @@ class Component extends DCLogic {
     const s = this.state, devNotes = this.props.devNotes ?? false;
     const now = this.mskNow(), dur = this.duration(), svcList = this.services(), svc = this.service(), sp = this.spec(), fm = this.format(), fmList = this.formats();
     const status = this.schedStatus();
-    const maxWeek = Math.floor((SCHEDULE.horizonDays - 1) / 7);
+    const maxWeek = Math.floor((this.horizonDays() - 1) / 7);
     const wo = Math.min(s.weekOffset, maxWeek);
     const start = this.addDays(now.date, wo * 7);
-    const maxDate = this.addDays(now.date, SCHEDULE.horizonDays - 1);
+    const maxDate = this.addDays(now.date, this.horizonDays() - 1);
     const errs = s.tried ? this.validate() : {};
     const price = p => p ? p.toLocaleString('ru-RU') + ' ₽' : 'Уточняется';
     const SEL = { bg: '#1F3A2A', fg: '#FBF1E1', border: '2px solid #1F3A2A' };
@@ -1390,7 +1470,7 @@ class Component extends DCLogic {
         name: x.short, role: x.role, rules: x.rules, prepay: x.prepay || '', hasPrepay: !!x.prepay,
         rows: x.services.map(v => ({ name: v.name, meta: v.formats.join(' и ').toLowerCase().replace(/^./, c => c.toUpperCase()) + ' · ' + fmtDur(v.duration), price: rub(v.price), label: 'Выбрать время: ' + x.short + ', ' + v.name, choose: () => this.selectSpecialist(x.id, v.id) }))
       })),
-      specOptions: SPECIALISTS.map(x => { const sel = sp && sp.id === x.id; const min = Math.min.apply(null, x.services.map(v => v.price)); return Object.assign({}, sel ? SEL : AV, { name: x.short, meta: (x.services.length > 1 ? 'от ' : '') + rub(min), mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', onClick: () => this.selectSpecialist(x.id) }); }),
+      specOptions: SPECIALISTS.filter(x => !this.liveData() || this.specFree(x.id) !== null && (x.id in this.liveData().specialists)).map(x => { const sel = sp && sp.id === x.id; const min = Math.min.apply(null, x.services.map(v => v.price)); const fr = this.specFree(x.id); const nx = fr && fr.filter(y => y.d > now.date || this.toMin(y.t) >= now.min + this.liveData().minLeadMinutes)[0]; return Object.assign({}, sel ? SEL : AV, { name: x.short, meta: (x.services.length > 1 ? 'от ' : '') + rub(min) + (fr ? (nx ? ' · ближайшее ' + this.fmt(nx.d, { day: 'numeric', month: 'short' }).replace('.', '') + ', ' + nx.t : ' · время по договорённости') : ''), mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', onClick: () => this.selectSpecialist(x.id) }); }),
       errSpec: errs.spec || '', errFormat: errs.format || '',
       showServices: !!sp && svcList.length > 1,
       showFormats: !!svc && fmList.length > 1,
@@ -1400,9 +1480,13 @@ class Component extends DCLogic {
       rulesNote: sp ? sp.rules : '', prepayNote: sp && sp.prepay ? sp.prepay : '',
       multiService: svcList.length > 1,
       serviceOptions: svcList.map(x => { const sel = svc && svc.id === x.id; return Object.assign({}, sel ? SEL : AV, { name: x.name, meta: fmtDur(x.duration) + ' · ' + rub(x.price), mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', onClick: () => this.selectService(x.id) }); }),
-      schedOk: status === 'ok', schedProblem: status !== 'ok',
+      schedOk: status === 'ok' && !this.specNoSlots(), schedProblem: status === 'empty' || status === 'error', schedLoading: status === 'loading',
+      skel: [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4].map(o => ({ o })), isDemo: !LIVE_API, canRetry: !!LIVE_API && status === 'error', retryLive: () => this.loadLive(),
+      takenMsg: s.takenMsg, hpRef: this.hpRef,
+      noSlotsNote: status === 'ok' && this.specNoSlots() ? 'У специалиста пока нет свободных окон в ближайшие недели. Оставьте заявку без времени — мы свяжемся и подберём удобное.' : '',
+      timeHint: LIVE_API ? 'Свободное время специалистов, по Москве.' : 'Это предпочтительное время. Время московское.',
       schedProblemTitle: status === 'empty' ? 'Расписание пока не опубликовано' : 'Не удалось загрузить расписание',
-      schedProblemText: status === 'empty' ? 'Свяжитесь с нами, и мы подберём удобное время.' : 'Попробуйте обновить страницу или свяжитесь с нами напрямую.',
+      schedProblemText: status === 'empty' ? (LIVE_API ? 'Оставьте заявку без времени — мы свяжемся и подберём удобное.' : 'Свяжитесь с нами, и мы подберём удобное время.') : (LIVE_API ? 'Проверьте интернет и нажмите «Обновить расписание». Можно и просто оставить заявку — мы перезвоним.' : 'Попробуйте обновить страницу или свяжитесь с нами напрямую.'),
       weekLabel: this.weekLabel(start),
       prevDisabled: wo <= 0, nextDisabled: wo >= maxWeek, prevOpacity: wo <= 0 ? 0.35 : 1, nextOpacity: wo >= maxWeek ? 0.35 : 1, prevCursor: wo <= 0 ? 'default' : 'pointer', nextCursor: wo >= maxWeek ? 'default' : 'pointer',
       prevWeek: () => this.setState({ weekOffset: Math.max(0, wo - 1) }),
@@ -1424,7 +1508,11 @@ class Component extends DCLogic {
       sumService: svc ? svc.name : '—', sumSpecialist: sp ? sp.short : 'Не выбран', sumFormat: fm || '—',
       sumDate: longDate || '—', sumTime: s.time ? s.time + ' (МСК)' : '—', sumDuration: svc ? fmtDur(svc.duration) : '—', sumPrice: svc ? rub(svc.price) : '—',
       onSubmit: this.onSubmit, sending: s.submit === 'sending', submitLabel: s.submit === 'sending' ? 'Отправляем…' : 'Отправить заявку',
-      showForm: s.submit !== 'demo-success', showSuccess: s.submit === 'demo-success', showError: s.submit === 'error',
+      showForm: s.submit !== 'demo-success' && s.submit !== 'success', showSuccess: s.submit === 'demo-success' || s.submit === 'success', showError: s.submit === 'error',
+      showPayload: !LIVE_API && devNotes, bookingId: s.bookingId,
+      successText: s.doneText ? s.doneText : s.date && s.time && !this.specNoSlots() ? 'Вы выбрали ' + this.fmt(s.date, { day: 'numeric', month: 'long' }) + ' в ' + s.time + ' по московскому времени. Мы свяжемся с вами, чтобы подтвердить запись.' : 'Мы свяжемся с вами и подберём удобное время.',
+      errTitle: s.submitErr === 'rate' ? 'Мы уже получили ваши заявки' : s.submitErr === 'server' ? 'Что-то пошло не так' : 'Не получилось отправить заявку',
+      errText: s.submitErr === 'rate' ? 'С этого номера пришло несколько заявок подряд. Мы скоро свяжемся с вами.' : s.submitErr === 'server' ? 'Попробуйте ещё раз через минуту. Введённые данные сохранены.' : 'Проверьте подключение к интернету и попробуйте ещё раз. Введённые данные сохранены.',
       successDate: s.date ? this.fmt(s.date, { day: 'numeric', month: 'long' }) : '', time: s.time,
       payloadRows: this.payload(), resetForm: this.resetForm
     };

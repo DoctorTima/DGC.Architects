@@ -6,4 +6,4 @@
 - `stati.html` — все статьи
 - `statya.html?a=<slug>` — статья
 
-Страницы рисует движок Claude Design (`support.js`) на React 18 (`vendor/`). Форма записи работает в демо-режиме и заявки не отправляет.
+Страницы рисует движок Claude Design (`support.js`) на React 18 (`vendor/`). Запись живая: свободное время и заявки идут через функцию Yandex Cloud (`ryzhiy-kot-backend/yc`). `kabinet.html` — кабинет специалистов (вход по личной ссылке).

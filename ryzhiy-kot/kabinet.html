@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Кабинет · Рыжий кот</title>
+<link rel="icon" href="assets/cat_clean.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#FBF1E1;--ink:#1F3A2A;--muted:#635A45;--line:#E8D9BF;--card:#FFFDF8;--acc:#FF8A3D;--acc2:#F2742A;--g1:#E3EDC2;--g2:#CBE68C;--peach:#FFE0C2;--err:#A8321C;--ease:cubic-bezier(0.22,0.61,0.36,1)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand img{width:40px;height:27px;flex:none}
+.brand b{display:block;font-weight:500;font-size:17px;line-height:1.1;white-space:nowrap}
+.brand small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{display:flex;align-items:center;gap:8px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--ink);background:transparent;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .18s ease,opacity .18s ease}
+.btn:hover{background:var(--g1)}
+.btn.primary{background:var(--acc);border-color:var(--acc)}
+.btn.primary:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn.ghost{border-color:var(--line)}
+.btn.small{min-height:40px;padding:8px 12px;font-size:15px;border-radius:12px}
+.btn.danger{border-color:var(--err);color:var(--err)}
+.btn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 10px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:500;font-size:15px}
+@media (max-width:400px){.tab{padding:8px 8px;font-size:14px}.badge{min-width:20px;height:20px;font-size:12px}}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.badge{display:inline-flex;min-width:22px;height:22px;padding:0 6px;align-items:center;justify-content:center;border-radius:999px;background:var(--acc);color:var(--ink);font-size:13px;font-weight:600}
+main{padding:20px 0 calc(120px + env(safe-area-inset-bottom))}
+h1{margin:0 0 6px;font-size:clamp(26px,4vw,34px);line-height:1.12;font-weight:500;letter-spacing:-.01em}
+h2{margin:0;font-size:20px;font-weight:500}
+.lead{margin:0;color:var(--muted);font-size:16px;max-width:38em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.hint{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--g1);font-size:15px}
+.hint img{width:40px;height:auto;flex:none}
+.hint p{margin:0}
+.hint button{margin-left:auto;flex:none;border:0;background:transparent;font-size:20px;line-height:1;min-width:36px;min-height:36px;border-radius:10px}
+.picker{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.picker::-webkit-scrollbar{display:none}
+.chipbtn{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
+.chipbtn[aria-pressed="true"]{background:var(--g2);border-color:var(--ink)}
+.weeknav{display:flex;align-items:center;gap:10px}
+.weeknav .lbl{flex:1;min-width:0}
+.weeknav .lbl b{display:block;font-size:19px;font-weight:500}
+.weeknav .lbl small{display:block;font-size:14px;color:var(--muted)}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid var(--ink);background:transparent;padding:0}
+.icon:disabled{opacity:.3;cursor:default}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);min-height:32px}
+.status.err{color:var(--err);font-weight:500}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#8FB04A}
+.status.saving .dot{background:var(--acc);animation:pulse 1s var(--ease) infinite}
+@keyframes pulse{50%{opacity:.3}}
+.day{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.day.today{border-color:var(--ink)}
+.dayhead{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;text-align:left;min-height:60px}
+.dayhead .dname{flex:none;width:7.6em}
+.dayhead .dname b{display:block;font-weight:500;font-size:16px}
+.dayhead .dname small{display:block;font-size:13px;color:var(--muted)}
+.dayhead .sum{flex:1;min-width:0;font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dayhead .sum.on{color:var(--ink);font-weight:500}
+.chev{flex:none;transition:transform .22s var(--ease)}
+.day.open .chev{transform:rotate(180deg)}
+.daybody{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.seg.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.seg.eq button{padding:6px 4px}
+.seg button{min-height:36px;padding:6px 12px;border-radius:10px;border:0;background:transparent;font-size:14px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slot{position:relative;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:background-color .14s ease,border-color .14s ease,transform .14s var(--ease)}
+.slot:active{transform:scale(.96)}
+.slot[aria-pressed="true"]{background:var(--g2);border-color:var(--ink)}
+.slot[aria-pressed="true"]::after{content:"✓";position:absolute;top:3px;right:7px;font-size:12px}
+.slot.booked{background:var(--peach);border-color:var(--acc);cursor:default}
+.slot.booked small{font-size:11px;font-weight:500;max-width:100%;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot:disabled{opacity:.35;cursor:default}
+.addtime{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.addtime input{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:16px}
+.tiny{font-size:14px;color:var(--muted);margin:0}
+.linkbtn{border:0;background:transparent;padding:6px 0;min-height:36px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.bk{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.bk .when{grid-row:span 3;min-width:74px;text-align:center;padding:10px 8px;border-radius:14px;background:var(--g1)}
+.bk .when b{display:block;font-size:22px;font-weight:600;line-height:1.1}
+.bk .when small{display:block;font-size:13px}
+.bk.st-new .when{background:var(--peach)}
+.bk.st-cancel{opacity:.6}
+.bk .name{font-weight:500;font-size:18px}
+.bk .meta{font-size:14px;color:var(--muted)}
+.bk .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--g1)}
+.pill.new{background:var(--peach)}
+.pill.cancel{background:#EFE4D2;color:var(--muted)}
+.empty{text-align:center;padding:28px 16px}
+.empty img{width:120px;height:auto}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:500;font-size:15px}
+.field input,.field select{min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:16px;width:100%}
+.linkbox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--g1)}
+.linkbox code{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere;user-select:all}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;z-index:60;max-width:min(520px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px;box-shadow:0 10px 30px rgba(31,58,42,.25);transition:opacity .24s var(--ease),transform .24s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;border-radius:22px;padding:22px;max-width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(31,58,42,.3)}
+dialog::backdrop{background:rgba(31,58,42,.35)}
+dialog:not([open]){display:none}
+dialog h3{margin:0 0 8px;font-size:20px;font-weight:500}
+dialog p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.dlg-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.sk{border-radius:18px;background:linear-gradient(90deg,#F3E7D2 0%,#F8EEDC 50%,#F3E7D2 100%);background-size:200% 100%;animation:sk 1.2s linear infinite;height:60px}
+@keyframes sk{to{background-position:-200% 0}}
+.center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px}
+.center img{width:150px;height:auto}
+.fade{animation:fadein .32s var(--ease) both}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.warn{color:#9A4A10}
+.okc{color:#3E6B1F}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"><h3 id="dlg-t"></h3><p id="dlg-p"></p><div class="dlg-acts" id="dlg-a"></div></dialog>
+<script>
+(function () {
+  'use strict';
+  // Адрес функции Yandex Cloud (rk-api). Подставляется при выкладке.
+  var API = 'https://functions.yandexcloud.net/d4eljb5b6fas6130outp';
+  var host = location.hostname;
+  if ((host === '127.0.0.1' || host === 'localhost') && /[?&]api=/.test(location.search)) {
+    API = decodeURIComponent(location.search.match(/[?&]api=([^&]+)/)[1]);
+  }
+  var SITE = './';
+  var KEY = 'rk_cab_token';
+  var HOURS = []; for (var h = 8; h <= 21; h++) HOURS.push((h < 10 ? '0' : '') + h + ':00');
+  var WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  var MO = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var MOS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  var FMT = { both: 'Очно и онлайн', offline: 'Только очно', online: 'Только онлайн' };
+  var FMTS = { both: 'Оба формата', offline: 'Очно', online: 'Онлайн' };
+  var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  // ---------- токен ----------
+  var token = null;
+  var m = location.hash.match(/[#&]k=([A-Za-z0-9]+)/);
+  if (m) {
+    token = m[1];
+    try { localStorage.setItem(KEY, token); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  } else {
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+  }
+
+  // ---------- состояние ----------
+  var S = {
+    screen: 'loading', role: null, me: null, specialists: [], now: null, horizon: 28,
+    tab: 'time', sid: null, week: null, weekData: null, open: {}, dirty: false, saving: false, saveErr: false, loadingWeek: false,
+    bookings: null, bFilter: 'upcoming', team: null, links: {}, settings: null, hintClosed: false, addFor: null
+  };
+  try { S.hintClosed = localStorage.getItem('rk_cab_hint') === '1'; } catch (e) {}
+
+  // ---------- даты ----------
+  function utc(s) { var p = s.split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
+  function addDays(s, n) { var d = utc(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function monday(s) { var d = utc(s); return addDays(s, -((d.getUTCDay() + 6) % 7)); }
+  function dayName(s) { return WD[utc(s).getUTCDay()]; }
+  function dayLong(s) { var d = utc(s); return WDL[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MO[d.getUTCMonth()]; }
+  function dayShort(s) { var d = utc(s); return d.getUTCDate() + ' ' + MO[d.getUTCMonth()]; }
+  function weekLabel(from) {
+    var a = utc(from), b = utc(addDays(from, 6));
+    if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + '–' + b.getUTCDate() + ' ' + MO[b.getUTCMonth()];
+    return a.getUTCDate() + ' ' + MOS[a.getUTCMonth()] + ' — ' + b.getUTCDate() + ' ' + MOS[b.getUTCMonth()];
+  }
+  function weekRel(from) {
+    var n = Math.round((utc(from) - utc(monday(S.now.date))) / 6048e5);
+    return n === 0 ? 'Эта неделя' : n === 1 ? 'Следующая неделя' : 'Через ' + n + ' ' + (n < 5 ? 'недели' : 'недель');
+  }
+  function toMin(t) { var p = t.split(':').map(Number); return p[0] * 60 + p[1]; }
+  function ranges(times) {
+    if (!times.length) return '';
+    var out = [], st = times[0], prev = times[0];
+    for (var i = 1; i <= times.length; i++) {
+      var t = times[i];
+      if (t && toMin(t) - toMin(prev) === 60) { prev = t; continue; }
+      out.push(st === prev ? st : st + '–' + prev);
+      st = prev = t;
+    }
+    return out.join(', ');
+  }
+  function stamp(v) { var m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec(v || ''); return m ? dayShort(m[1]) + ', ' + m[2] : v; }
+  function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; }
+
+  // ---------- утилиты ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var toastT;
+  function toast(msg) {
+    var el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('show'); }, 2800);
+  }
+  function ask(title, text, buttons) {
+    return new Promise(function (resolve) {
+      var d = document.getElementById('dlg');
+      document.getElementById('dlg-t').textContent = title;
+      document.getElementById('dlg-p').textContent = text;
+      var box = document.getElementById('dlg-a'); box.innerHTML = '';
+      buttons.forEach(function (b) {
+        var el = document.createElement('button'); el.type = 'button'; el.className = 'btn ' + (b.cls || 'ghost'); el.textContent = b.label;
+        el.onclick = function () { close(b.value); }; box.appendChild(el);
+      });
+      function close(v) { if (d.close) d.close(); else d.removeAttribute('open'); resolve(v); }
+      d.oncancel = function (e) { e.preventDefault(); close(null); };
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    });
+  }
+  function api(body) {
+    body.token = token;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    return fetch(API, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(t);
+        if (!j.ok && j.error === 'auth') { forget(); S.screen = 'nolink'; render(); throw new Error('auth'); }
+        return j;
+      }, function (e) { clearTimeout(t); throw e; });
+  }
+  function forget() { token = null; try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  // ---------- загрузка ----------
+  function boot() {
+    if (!token) { S.screen = 'nolink'; return render(); }
+    if (API.indexOf('__RK') === 0) { S.screen = 'noapi'; return render(); }
+    render();
+    api({ a: 'me' }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || 'err');
+      S.role = j.role; S.me = j.me; S.specialists = j.specialists; S.now = j.now; S.horizon = j.horizonDays;
+      S.sid = j.me ? j.me.id : (j.specialists[0] && j.specialists[0].id);
+      try { var saved = localStorage.getItem('rk_cab_sid'); if (S.role === 'admin' && saved && j.specialists.some(function (x) { return x.id === saved; })) S.sid = saved; } catch (e) {}
+      S.week = monday(S.now.date);
+      S.screen = 'main'; render();
+      loadWeek(); loadBookings(true);
+    }).catch(function (e) { if (e.message !== 'auth') { S.screen = 'neterr'; render(); } });
+  }
+
+  function loadWeek() {
+    S.loadingWeek = true; S.weekData = null; render();
+    var want = S.sid + '|' + S.week;
+    api({ a: 'week', sid: S.sid, from: S.week }).then(function (j) {
+      if (want !== S.sid + '|' + S.week) return;
+      S.loadingWeek = false;
+      if (!j.ok) { toast('Не удалось загрузить неделю'); return render(); }
+      S.now = j.now; S.weekData = normWeek(j); S.dirty = false; S.saveErr = false;
+      if (!Object.keys(S.open).length || S.open._w !== want) {
+        S.open = { _w: want };
+        var firstOpen = S.week === monday(S.now.date) ? S.now.date : S.week;
+        S.open[firstOpen] = true;
+      }
+      render();
+    }).catch(function () { S.loadingWeek = false; S.weekData = null; S.saveErr = true; render(); });
+  }
+  function normWeek(j) {
+    var days = {};
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(S.week, i), src = j.days[d];
+      days[d] = { f: src ? src.f : 'both', times: src ? src.times.slice() : [] };
+    }
+    var booked = {};
+    (j.bookings || []).forEach(function (b) { if (b.d) { booked[b.d] = booked[b.d] || {}; booked[b.d][b.t] = b; } });
+    return { days: days, booked: booked };
+  }
+  function loadBookings(silent) {
+    if (!silent) { S.bookings = null; render(); }
+    return api({ a: 'bookings' }).then(function (j) { if (j.ok) { S.bookings = j.bookings; S.now = j.now; render(); } })
+      .catch(function () { if (!silent) toast('Не удалось загрузить заявки'); });
+  }
+  function loadTeam() { S.team = null; render(); api({ a: 'team' }).then(function (j) { if (j.ok) { S.team = j; render(); } }).catch(function () { toast('Не удалось загрузить команду'); }); }
+  function loadSettings() { S.settings = null; render(); api({ a: 'settings' }).then(function (j) { if (j.ok) { S.settings = j; render(); } }).catch(function () { toast('Не удалось загрузить настройки'); }); }
+
+  // ---------- сохранение недели (автоматически) ----------
+  var saveT = null, inflight = false, again = false;
+  function touch() { S.dirty = true; S.saveErr = false; clearTimeout(saveT); saveT = setTimeout(save, 900); render(); }
+  function save() {
+    if (!S.weekData) return;
+    if (inflight) { again = true; return; }
+    inflight = true; S.saving = true; render();
+    var sid = S.sid, from = S.week, days = {};
+    Object.keys(S.weekData.days).forEach(function (d) { var x = S.weekData.days[d]; days[d] = { f: x.f, times: x.times.slice() }; });
+    api({ a: 'saveWeek', sid: sid, from: from, days: days }).then(function (j) {
+      inflight = false; S.saving = false;
+      if (!j.ok) { S.saveErr = true; render(); return; }
+      if (again) { again = false; save(); return; }
+      if (sid === S.sid && from === S.week) { S.dirty = false; var keepOpen = S.open; var nw = normWeek(j); S.weekData.booked = nw.booked; S.open = keepOpen; }
+      render();
+    }).catch(function (e) { inflight = false; S.saving = false; if (e.message !== 'auth') { S.saveErr = true; render(); } });
+  }
+  function flushThen(fn) {
+    if (!S.dirty && !inflight) return fn();
+    clearTimeout(saveT);
+    if (!inflight) save();
+    var tries = 0;
+    (function wait() { if ((!S.dirty && !inflight) || tries++ > 60 || S.saveErr) return S.saveErr ? toast('Изменения не сохранились, попробуйте ещё раз') : fn(); setTimeout(wait, 150); })();
+  }
+  window.addEventListener('beforeunload', function (e) { if (S.dirty || inflight) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---------- действия ----------
+  var A = {
+    tab: function (el) {
+      var t = el.getAttribute('data-v'); if (t === S.tab) return;
+      S.tab = t;
+      if (t === 'bookings') loadBookings(S.bookings !== null);
+      if (t === 'team') loadTeam();
+      if (t === 'settings') loadSettings();
+      render(true);
+    },
+    logout: function () {
+      ask('Выйти из кабинета?', 'Чтобы войти снова, понадобится ваша личная ссылка.', [{ label: 'Отмена', value: null }, { label: 'Выйти', value: 1, cls: 'primary' }])
+        .then(function (v) { if (v) { forget(); S.screen = 'nolink'; render(); } });
+    },
+    closeHint: function () { S.hintClosed = true; try { localStorage.setItem('rk_cab_hint', '1'); } catch (e) {} render(); },
+    pickSid: function (el) {
+      var v = el.getAttribute('data-v'); if (v === S.sid) return;
+      flushThen(function () { S.sid = v; try { localStorage.setItem('rk_cab_sid', v); } catch (e) {} S.open = {}; loadWeek(); });
+    },
+    week: function (el) {
+      var n = +el.getAttribute('data-v');
+      flushThen(function () { S.week = addDays(S.week, n * 7); S.open = {}; loadWeek(); });
+    },
+    toggleDay: function (el) { var d = el.getAttribute('data-d'); S.open[d] = !S.open[d]; render(); },
+    slot: function (el) {
+      var d = el.getAttribute('data-d'), t = el.getAttribute('data-t'), day = S.weekData.days[d];
+      var i = day.times.indexOf(t);
+      if (i >= 0) day.times.splice(i, 1); else { day.times.push(t); day.times.sort(); }
+      touch();
+    },
+    booked: function (el) {
+      var b = S.weekData.booked[el.getAttribute('data-d')][el.getAttribute('data-t')];
+      toast('Здесь запись: ' + b.name + '. Изменить её можно во вкладке «Заявки».');
+    },
+    fmt: function (el) { var d = el.getAttribute('data-d'); S.weekData.days[d].f = el.getAttribute('data-v'); touch(); },
+    clearDay: function (el) { var d = el.getAttribute('data-d'); S.weekData.days[d].times = []; touch(); },
+    addTimeOpen: function (el) { S.addFor = el.getAttribute('data-d'); render(); var i = document.getElementById('add-' + S.addFor); if (i) i.focus(); },
+    addTime: function (el) {
+      var d = el.getAttribute('data-d'), inp = document.getElementById('add-' + d), v = inp && inp.value;
+      if (!v || !/^\d{2}:\d{2}$/.test(v)) { toast('Укажите время, например 18:30'); return; }
+      var day = S.weekData.days[d]; if (day.times.indexOf(v) < 0) { day.times.push(v); day.times.sort(); }
+      S.addFor = null; touch();
+    },
+    copyPrev: function () {
+      var has = Object.keys(S.weekData.days).some(function (d) { return S.weekData.days[d].times.length; });
+      var go = function () {
+        api({ a: 'week', sid: S.sid, from: addDays(S.week, -7) }).then(function (j) {
+          if (!j.ok) return toast('Не удалось взять прошлую неделю');
+          var n = 0;
+          for (var i = 0; i < 7; i++) {
+            var d = addDays(S.week, i), src = j.days[addDays(d, -7)];
+            if (d < S.now.date) continue;
+            S.weekData.days[d] = { f: src ? src.f : 'both', times: src ? src.times.slice() : [] };
+            if (src) n += src.times.length;
+          }
+          if (!n) { toast('На прошлой неделе время не было отмечено'); render(); return; }
+          toast('Перенесли ' + n + ' ' + plural(n, 'час', 'часа', 'часов') + ' с прошлой недели');
+          touch();
+        }).catch(function () { toast('Нет связи, попробуйте ещё раз'); });
+      };
+      if (!has) return go();
+      ask('Заменить отмеченное время?', 'На этой неделе уже есть отмеченные часы. Их заменят часы с прошлой недели.', [{ label: 'Отмена', value: null }, { label: 'Заменить', value: 1, cls: 'primary' }])
+        .then(function (v) { if (v) go(); });
+    },
+    clearWeek: function () {
+      ask('Очистить неделю?', 'Отмеченные часы этой недели исчезнут с сайта. Уже записанных клиентов это не отменит.', [{ label: 'Отмена', value: null }, { label: 'Очистить', value: 1, cls: 'primary' }])
+        .then(function (v) { if (!v) return; Object.keys(S.weekData.days).forEach(function (d) { if (d >= S.now.date) S.weekData.days[d].times = []; }); touch(); });
+    },
+    retrySave: function () { save(); },
+    retryWeek: function () { loadWeek(); },
+    bFilter: function (el) { S.bFilter = el.getAttribute('data-v'); render(); },
+    setStatus: function (el) {
+      var id = el.getAttribute('data-id'), st = el.getAttribute('data-v');
+      var b = (S.bookings || []).filter(function (x) { return x.id === id; })[0];
+      var run = function () {
+        el.disabled = true;
+        api({ a: 'setStatus', id: id, status: st }).then(function (j) {
+          if (!j.ok) { el.disabled = false; return toast('Не получилось, попробуйте ещё раз'); }
+          b.status = st; toast(st === 'Отменена' ? 'Запись отменена, время снова свободно на сайте' : st === 'Подтверждена' ? 'Запись подтверждена' : 'Готово');
+          render(); if (S.weekData) loadWeekSilently();
+        }).catch(function () { el.disabled = false; toast('Нет связи, попробуйте ещё раз'); });
+      };
+      if (st !== 'Отменена') return run();
+      ask('Отменить запись?', (b ? b.name + ', ' + (b.d ? dayLong(b.d) + ', ' + b.t : 'без времени') + '. ' : '') + 'Время снова станет свободным на сайте. Клиенту нужно сообщить самим.',
+        [{ label: 'Не отменять', value: null }, { label: 'Отменить запись', value: 1, cls: 'danger' }]).then(function (v) { if (v) run(); });
+    },
+    newLink: function (el) {
+      var sid = el.getAttribute('data-sid'), p = S.team.team.filter(function (x) { return x.id === sid; })[0];
+      var go = function () {
+        el.disabled = true;
+        api({ a: 'newLink', sid: sid }).then(function (j) {
+          el.disabled = false;
+          if (!j.ok) return toast('Не получилось, попробуйте ещё раз');
+          S.links[sid] = j.link; p.hasLink = true; p.linkIssued = 'только что'; render();
+        }).catch(function () { el.disabled = false; toast('Нет связи'); });
+      };
+      if (!p.hasLink) return go();
+      ask('Выпустить новую ссылку?', 'Старая ссылка ' + p.name + ' перестанет работать. Новую нужно будет отправить заново.', [{ label: 'Отмена', value: null }, { label: 'Выпустить', value: 1, cls: 'primary' }])
+        .then(function (v) { if (v) go(); });
+    },
+    copy: function (el) {
+      var v = el.getAttribute('data-v');
+      var done = function () { toast('Ссылка скопирована'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { fallbackCopy(v); done(); });
+      else { fallbackCopy(v); done(); }
+    },
+    share: function (el) {
+      var v = el.getAttribute('data-v'), n = el.getAttribute('data-n');
+      var text = 'Ваш личный вход в кабинет «Рыжего кота»: здесь можно отмечать время для записи клиентов. Ссылку никому не пересылайте.';
+      if (navigator.share) { navigator.share({ title: 'Кабинет · Рыжий кот', text: text, url: v }).catch(function () {}); return; }
+      window.open('https://t.me/share/url?url=' + encodeURIComponent(v) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+    },
+    setActive: function (el) {
+      var sid = el.getAttribute('data-sid'), on = el.getAttribute('data-v') === '1';
+      api({ a: 'setActive', sid: sid, active: on }).then(function (j) {
+        if (!j.ok) return toast('Не получилось');
+        S.team.team.forEach(function (x) { if (x.id === sid) x.active = on; });
+        toast(on ? 'Специалист снова виден в записи на сайте' : 'Специалист скрыт из записи на сайте'); render();
+      });
+    },
+    saveEmail: function () {
+      var v = document.getElementById('set-email').value;
+      api({ a: 'saveSettings', notifyEmail: v }).then(function (j) {
+        if (!j.ok) return toast(j.error === 'email' ? 'Проверьте адрес почты' : 'Не получилось');
+        S.settings = j; toast('Почта сохранена'); render();
+      });
+    },
+    saveBooking: function () {
+      var h = document.getElementById('set-horizon').value, l = document.getElementById('set-lead').value;
+      api({ a: 'saveSettings', horizonDays: h, minLeadMinutes: l }).then(function (j) {
+        if (!j.ok) return toast('Не получилось'); S.settings = j; toast('Настройки записи сохранены'); render();
+      });
+    },
+    saveTg: function () {
+      var inp = document.getElementById('set-tg'), v = inp.value.trim();
+      if (!v) return toast('Вставьте токен бота');
+      api({ a: 'saveSettings', tgToken: v }).then(function (j) {
+        if (!j.ok) return toast(j.error === 'tg_token' ? 'Токен не подошёл. Скопируйте его из сообщения @BotFather целиком' : 'Не получилось');
+        inp.value = ''; S.settings = j; toast('Бот подключён: @' + j.tgBot); render();
+      });
+    },
+    tgConnect: function () {
+      var w = window.open('about:blank', '_blank');
+      api({ a: 'tgConnect' }).then(function (j) {
+        if (!j.ok) { if (w) w.close(); return toast('Сначала сохраните токен бота'); }
+        S.tgLink = j.link; if (w) w.location = j.link; else location.href = j.link; render();
+      }).catch(function () { if (w) w.close(); });
+    },
+    tgCheck: function (el) {
+      el.disabled = true;
+      api({ a: 'tgCheck' }).then(function (j) {
+        el.disabled = false;
+        if (!j.ok) return toast('Не получилось');
+        S.settings.tgChats = j.tgChats; render();
+        toast(j.added ? 'Готово! Заявки будут приходить в этот Telegram' : 'Пока не видим нажатия «Start». Откройте бота и нажмите «Start», затем проверьте снова.');
+      }).catch(function () { el.disabled = false; });
+    },
+    tgTest: function () { api({ a: 'tgTest' }).then(function (j) { toast(j.ok && j.sent ? 'Отправили проверку в Telegram' : 'Нет подключённых чатов'); }); },
+    tgForget: function () {
+      ask('Отключить Telegram?', 'Заявки перестанут приходить во все подключённые чаты, пока вы не подключите их снова.', [{ label: 'Отмена', value: null }, { label: 'Отключить', value: 1, cls: 'danger' }])
+        .then(function (v) { if (v) api({ a: 'tgForget' }).then(function (j) { if (j.ok) { S.settings = j; render(); } }); });
+    },
+    reload: function () { location.reload(); }
+  };
+  function fallbackCopy(v) { var t = document.createElement('textarea'); t.value = v; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); }
+  function loadWeekSilently() {
+    api({ a: 'week', sid: S.sid, from: S.week }).then(function (j) { if (j.ok && !S.dirty && !inflight) { var open = S.open; S.weekData = normWeek(j); S.open = open; render(); } }).catch(function () {});
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+    var fn = A[el.getAttribute('data-act')]; if (fn) { e.preventDefault(); fn(el); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target && e.target.id && e.target.id.indexOf('add-') === 0) { e.preventDefault(); var b = document.querySelector('[data-act="addTime"][data-d="' + S.addFor + '"]'); if (b) A.addTime(b); }
+  });
+
+  // ---------- отрисовка ----------
+  var CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARL = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function header() {
+    var name = S.role === 'admin' ? 'Администратор' : (S.me ? S.me.name : '');
+    var newCount = (S.bookings || []).filter(function (b) { return b.status === 'Новая' && (!b.d || b.d >= S.now.date); }).length;
+    var tabs = [['time', 'Время'], ['bookings', 'Заявки' + (newCount ? ' <span class="badge" aria-label="новых: ' + newCount + '">' + newCount + '</span>' : '')]];
+    if (S.role === 'admin') { tabs.push(['team', 'Команда']); tabs.push(['settings', 'Настройки']); }
+    return '<header class="top"><div class="wrap"><div class="row">' +
+      '<a class="brand" href="' + SITE + '" aria-label="Сайт «Рыжий кот»"><img src="assets/cat_clean.svg" alt=""><span><b>Кабинет</b><small>' + esc(name) + '</small></span></a>' +
+      '<div class="who"><button type="button" class="btn small ghost" data-act="logout">Выйти</button></div></div>' +
+      '<nav class="tabs" role="tablist" aria-label="Разделы кабинета">' + tabs.map(function (t) {
+        return '<button type="button" role="tab" class="tab" data-act="tab" data-v="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + '</button>';
+      }).join('') + '</nav></div></header>';
+  }
+
+  function timeTab() {
+    var h = '';
+    var who = S.specialists.filter(function (x) { return x.id === S.sid; })[0];
+    h += '<div class="stack fade">';
+    h += '<div><h1>' + (S.role === 'admin' ? 'Время специалистов' : 'Ваше время для записи') + '</h1><p class="lead">Отметьте часы, когда готовы принять клиента: это время появится в записи на сайте.</p></div>';
+    if (!S.hintClosed) h += '<div class="hint"><img src="assets/cats-sm/armchair.webp" alt=""><p>Каждая отметка — начало сессии. Сохраняется само. Быстрее всего — <b>«Как на прошлой неделе»</b>.</p><button type="button" data-act="closeHint" aria-label="Скрыть подсказку">×</button></div>';
+    if (S.role === 'admin') {
+      h += '<div class="picker" role="group" aria-label="Чьё расписание">' + S.specialists.map(function (x) {
+        return '<button type="button" class="chipbtn" data-act="pickSid" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === S.sid) + '">' + esc(x.name) + (x.active ? '' : ' · скрыт') + '</button>';
+      }).join('') + '</div>';
+    }
+    var cur = monday(S.now.date), maxW = addDays(cur, Math.ceil(S.horizon / 7) * 7);
+    h += '<div class="card stack" style="gap:12px"><div class="weeknav">' +
+      '<button type="button" class="icon" data-act="week" data-v="-1" aria-label="Предыдущая неделя"' + (S.week <= cur ? ' disabled' : '') + '>' + ARL + '</button>' +
+      '<div class="lbl"><b>' + weekLabel(S.week) + '</b><small>' + weekRel(S.week) + (S.role === 'admin' && who ? ' · ' + esc(who.name) : '') + '</small></div>' +
+      '<button type="button" class="icon" data-act="week" data-v="1" aria-label="Следующая неделя"' + (S.week >= maxW ? ' disabled' : '') + '>' + ARR + '</button></div>';
+    var W = S.weekData;
+    var total = 0, booked = 0;
+    if (W) Object.keys(W.days).forEach(function (d) { total += W.days[d].times.length; booked += Object.keys(W.booked[d] || {}).length; });
+    h += '<div class="bar">';
+    h += '<button type="button" class="btn small" data-act="copyPrev"' + (W ? '' : ' disabled') + '>Как на прошлой неделе</button>';
+    if (W && total) h += '<button type="button" class="linkbtn" data-act="clearWeek">Очистить неделю</button>';
+    h += '</div>';
+    var st = S.saveErr ? '<span class="status err" role="alert">Не сохранилось. <button type="button" class="linkbtn" data-act="' + (W ? 'retrySave' : 'retryWeek') + '">Повторить</button></span>'
+      : S.saving || S.dirty ? '<span class="status saving"><span class="dot"></span>Сохраняем…</span>'
+      : W ? '<span class="status"><span class="dot"></span>' + (total ? 'Сохранено · ' + total + ' ' + plural(total, 'час', 'часа', 'часов') + ' на сайте' + (booked ? ' · записей: ' + booked : '') : 'На этой неделе время пока не отмечено') + '</span>' : '';
+    h += st + '</div>';
+    if (!W) {
+      if (S.loadingWeek) h += '<div class="stack">' + [0, 1, 2, 3].map(function () { return '<div class="sk"></div>'; }).join('') + '</div>';
+      h += '</div>'; return h;
+    }
+    var pastN = Object.keys(W.days).filter(function (d) { return d < S.now.date; }).length;
+    h += '<div class="stack" style="gap:10px">';
+    if (pastN) h += '<p class="tiny">' + (pastN === 1 ? 'Прошедший день' : 'Прошедшие дни') + ' этой недели скрыты.</p>';
+    Object.keys(W.days).forEach(function (d) {
+      var day = W.days[d], bk = W.booked[d] || {}, past = d < S.now.date, isToday = d === S.now.date, open = !!S.open[d] && !past;
+      if (past) return;
+      var times = day.times.slice(), bkt = Object.keys(bk);
+      var sum = past ? 'прошёл' : (times.length || bkt.length) ? ranges(times.filter(function (t) { return bkt.indexOf(t) < 0; }).concat(bkt).sort()) + (bkt.length ? ' · записей: ' + bkt.length : '') : 'нет приёма';
+      h += '<section class="day' + (open ? ' open' : '') + (isToday ? ' today' : '') + '">';
+      h += '<button type="button" class="dayhead" data-act="toggleDay" data-d="' + d + '" aria-expanded="' + open + '"' + (past ? ' disabled' : '') + '>' +
+        '<span class="dname"><b>' + (isToday ? 'Сегодня' : dayName(d).replace(/^./, function (c) { return c.toUpperCase(); })) + '</b><small>' + dayShort(d) + '</small></span>' +
+        '<span class="sum' + (times.length ? ' on' : '') + '">' + esc(sum) + '</span>' + (past ? '' : CHEV) + '</button>';
+      if (open) {
+        var all = HOURS.slice(); times.concat(bkt).forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); all.sort();
+        h += '<div class="daybody">';
+        if (times.length) {
+          h += '<div class="seg eq" role="group" aria-label="Формат приёма в этот день">' + ['both', 'offline', 'online'].map(function (f) {
+            return '<button type="button" data-act="fmt" data-d="' + d + '" data-v="' + f + '" aria-pressed="' + (day.f === f) + '" aria-label="' + FMT[f] + '">' + FMTS[f] + '</button>';
+          }).join('') + '</div>';
+        }
+        h += '<div class="grid" role="group" aria-label="Часы на ' + dayLong(d) + '">';
+        all.forEach(function (t) {
+          if (bk[t]) { h += '<button type="button" class="slot booked" data-act="booked" data-d="' + d + '" data-t="' + t + '" aria-label="' + t + ', запись: ' + esc(bk[t].name) + '">' + t + '<small>' + esc(bk[t].name) + '</small></button>'; return; }
+          var tooSoon = isToday && toMin(t) <= S.now.min;
+          h += '<button type="button" class="slot" data-act="slot" data-d="' + d + '" data-t="' + t + '" aria-pressed="' + (times.indexOf(t) >= 0) + '"' + (tooSoon ? ' disabled' : '') + '>' + t + '</button>';
+        });
+        h += '</div>';
+        if (S.addFor === d) {
+          h += '<div class="addtime"><label for="add-' + d + '" class="tiny">Время начала</label><input id="add-' + d + '" type="time" step="900" min="07:00" max="23:00" value="18:30">' +
+            '<button type="button" class="btn small primary" data-act="addTime" data-d="' + d + '">Добавить</button></div>';
+        } else {
+          h += '<div class="bar"><button type="button" class="linkbtn" data-act="addTimeOpen" data-d="' + d + '">+ Другое время, например 18:30</button>' +
+            (times.length ? '<button type="button" class="linkbtn" data-act="clearDay" data-d="' + d + '">Очистить день</button>' : '') + '</div>';
+        }
+        h += '</div>';
+      }
+      h += '</section>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
+  function bookingCard(b) {
+    var cls = b.status === 'Новая' ? 'st-new' : b.status === 'Отменена' ? 'st-cancel' : '';
+    var pill = b.status === 'Новая' ? '<span class="pill new">Новая</span>' : b.status === 'Отменена' ? '<span class="pill cancel">Отменена</span>' : '<span class="pill">Подтверждена</span>';
+    var when = b.d ? '<b>' + esc(b.t) + '</b><small>' + dayName(b.d) + ', ' + dayShort(b.d).replace(/ (\S+)$/, function (m, mo) { return ' ' + mo.slice(0, 3); }) + '</small>' : '<b>—</b><small>без времени</small>';
+    var meta = [b.service, b.format, b.d ? b.dur + ' мин' : '', b.price ? Number(b.price).toLocaleString('ru-RU') + ' ₽' : ''].filter(Boolean).join(' · ');
+    var acts = '';
+    if (b.phone) acts += '<a class="btn small" href="tel:' + esc(b.phone.replace(/[^\d+]/g, '')) + '">Позвонить</a>';
+    if (b.status === 'Новая') acts += '<button type="button" class="btn small primary" data-act="setStatus" data-id="' + esc(b.id) + '" data-v="Подтверждена">Подтвердить</button>';
+    if (b.status !== 'Отменена') acts += '<button type="button" class="btn small ghost" data-act="setStatus" data-id="' + esc(b.id) + '" data-v="Отменена">Отменить</button>';
+    else acts += '<button type="button" class="btn small ghost" data-act="setStatus" data-id="' + esc(b.id) + '" data-v="Новая">Вернуть</button>';
+    return '<article class="card bk ' + cls + '"><div class="when">' + when + '</div>' +
+      '<div><div class="bar" style="gap:8px"><span class="name">' + esc(b.name) + '</span>' + pill + '</div></div>' +
+      '<div class="meta">' + (S.role === 'admin' ? '<b style="color:var(--ink);font-weight:500">' + esc(b.specialist) + '</b> · ' : '') + esc(meta) + '<br>' + esc(b.phone) + (b.source === 'Тильда' ? ' · с Тильды' : '') + '</div>' +
+      (b.comment ? '<div class="meta" style="color:var(--ink)">«' + esc(b.comment) + '»</div>' : '<div></div>') +
+      '<div class="acts">' + acts + '</div></article>';
+  }
+
+  function bookingsTab() {
+    var h = '<div class="stack fade"><div><h1>Заявки</h1><p class="lead">Новые заявки с сайта. Свяжитесь с клиентом, подтвердите или отмените запись — отменённое время снова откроется на сайте.</p></div>';
+    if (!S.bookings) return h + '<div class="stack">' + [0, 1, 2].map(function () { return '<div class="sk" style="height:120px"></div>'; }).join('') + '</div></div>';
+    var today = S.now.date;
+    var groups = {
+      new: S.bookings.filter(function (b) { return b.status === 'Новая' && (!b.d || b.d >= today); }),
+      upcoming: S.bookings.filter(function (b) { return b.status !== 'Отменена' && (!b.d || b.d >= today); }),
+      past: S.bookings.filter(function (b) { return b.status === 'Отменена' || (b.d && b.d < today); }).reverse()
+    };
+    var names = { new: 'Новые', upcoming: 'Впереди', past: 'Архив' };
+    h += '<div class="seg eq" role="group" aria-label="Какие заявки показать">' + ['new', 'upcoming', 'past'].map(function (k) {
+      return '<button type="button" data-act="bFilter" data-v="' + k + '" aria-pressed="' + (S.bFilter === k) + '">' + names[k] + ' · ' + groups[k].length + '</button>';
+    }).join('') + '</div>';
+    var list = groups[S.bFilter];
+    if (!list.length) {
+      h += '<div class="card empty"><img src="assets/cats-sm/think.webp" alt=""><p style="margin:8px 0 0;font-weight:500">' +
+        (S.bFilter === 'past' ? 'Здесь пока пусто' : 'Пока заявок нет') + '</p><p class="tiny">' +
+        (S.bFilter === 'past' ? 'Сюда попадут прошедшие и отменённые записи.' : 'Как только клиент запишется на сайте, заявка появится здесь, а уведомление придёт в Telegram и на почту.') + '</p></div>';
+    } else h += '<div class="stack" style="gap:10px">' + list.map(bookingCard).join('') + '</div>';
+    return h + '</div>';
+  }
+
+  function teamTab() {
+    var h = '<div class="stack fade"><div><h1>Команда</h1><p class="lead">Выдайте каждому специалисту личную ссылку на кабинет. По ней он отмечает своё время. Ссылка показывается один раз — сразу отправьте её.</p></div>';
+    if (!S.team) return h + '<div class="stack">' + [0, 1, 2].map(function () { return '<div class="sk" style="height:110px"></div>'; }).join('') + '</div></div>';
+    h += '<div class="stack" style="gap:10px">';
+    S.team.team.forEach(function (p) {
+      var wk = function (n) { return n ? '<span class="okc">' + n + ' ' + plural(n, 'час', 'часа', 'часов') + '</span>' : '<span class="warn">не заполнено</span>'; };
+      h += '<article class="card stack" style="gap:10px"><div class="bar" style="justify-content:space-between"><h2>' + esc(p.name) + '</h2>' + (p.active ? '' : '<span class="pill cancel">скрыт на сайте</span>') + '</div>';
+      h += '<p class="tiny">Эта неделя: ' + wk(p.thisWeek) + ' · Следующая: ' + wk(p.nextWeek) + ' · Записей впереди: ' + p.upcoming + '</p>';
+      h += '<p class="tiny">' + (p.hasLink ? 'Ссылка выдана ' + esc(stamp(p.linkIssued)) : 'Ссылки ещё нет') + '</p>';
+      if (S.links[p.id]) {
+        h += '<div class="linkbox"><code>' + esc(S.links[p.id]) + '</code><div class="bar">' +
+          '<button type="button" class="btn small primary" data-act="share" data-v="' + esc(S.links[p.id]) + '" data-n="' + esc(p.name) + '">Отправить</button>' +
+          '<button type="button" class="btn small" data-act="copy" data-v="' + esc(S.links[p.id]) + '">Скопировать</button></div>' +
+          '<p class="tiny">Ссылку видно только сейчас. Отправьте её ' + esc(p.name.split(' ')[0]) + ' лично.</p></div>';
+      }
+      h += '<div class="bar"><button type="button" class="btn small' + (p.hasLink ? ' ghost' : ' primary') + '" data-act="newLink" data-sid="' + esc(p.id) + '">' + (p.hasLink ? 'Новая ссылка' : 'Создать ссылку') + '</button>' +
+        '<button type="button" class="btn small ghost" data-act="setActive" data-sid="' + esc(p.id) + '" data-v="' + (p.active ? '0' : '1') + '">' + (p.active ? 'Скрыть на сайте' : 'Показать на сайте') + '</button></div>';
+      h += '</article>';
+    });
+    return h + '</div></div>';
+  }
+
+  function settingsTab() {
+    var h = '<div class="stack fade"><div><h1>Настройки</h1><p class="lead">Куда приходят заявки и как работает запись на сайте.</p></div>';
+    var s = S.settings;
+    if (!s) return h + '<div class="sk" style="height:200px"></div></div>';
+    h += '<section class="card stack"><h2>Telegram</h2>';
+    if (!s.hasTgToken) {
+      h += '<p class="tiny">1. Создайте бота у @BotFather и скопируйте токен из его сообщения.<br>2. Вставьте токен сюда и сохраните.</p>' +
+        '<div class="field"><label for="set-tg">Токен бота</label><input id="set-tg" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:AA…"></div>' +
+        '<div><button type="button" class="btn primary" data-act="saveTg">Сохранить токен</button></div>';
+    } else {
+      h += '<p class="tiny">Бот: <b>@' + esc(s.tgBot) + '</b></p>';
+      h += s.tgChats.length ? '<p class="tiny">Заявки приходят: <b>' + s.tgChats.map(esc).join(', ') + '</b></p>' : '<p class="tiny warn">Пока ни один чат не подключён.</p>';
+      h += '<p class="tiny">Чтобы подключить ещё один Telegram: нажмите «Подключить чат», в открывшемся боте нажмите «Start», затем вернитесь и нажмите «Проверить».</p>';
+      h += '<div class="bar"><button type="button" class="btn primary small" data-act="tgConnect">Подключить чат</button>' +
+        '<button type="button" class="btn small" data-act="tgCheck">Проверить</button>' +
+        (s.tgChats.length ? '<button type="button" class="btn small ghost" data-act="tgTest">Отправить проверку</button><button type="button" class="btn small ghost" data-act="tgForget">Отключить все</button>' : '') + '</div>';
+      if (S.tgLink) h += '<p class="tiny">Если бот не открылся: <a href="' + esc(S.tgLink) + '" target="_blank" rel="noopener">открыть бота</a></p>';
+    }
+    h += '</section>';
+    h += '<section class="card stack"><h2>Почта</h2><div class="field"><label for="set-email">Адреса для заявок, через запятую</label><input id="set-email" type="email" multiple autocomplete="email" value="' + esc(s.notifyEmail) + '"></div>' +
+      (s.emailEnabled ? '' : '<p class="tiny">Письма начнут приходить, когда подключим почтовый ящик для отправки. Пока заявки приходят в Telegram и в раздел «Заявки».</p>') +
+      '<div><button type="button" class="btn" data-act="saveEmail">Сохранить почту</button></div></section>';
+    var hz = [14, 21, 28, 42, 56], ld = [60, 120, 180, 360, 720, 1440];
+    h += '<section class="card stack"><h2>Запись на сайте</h2><div class="row2">' +
+      '<div class="field"><label for="set-horizon">Запись открыта на</label><select id="set-horizon">' + hz.map(function (d) { return '<option value="' + d + '"' + (d === s.horizonDays ? ' selected' : '') + '>' + (d / 7) + ' ' + plural(d / 7, 'неделю', 'недели', 'недель') + ' вперёд</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label for="set-lead">Записаться можно не позже чем за</label><select id="set-lead">' + ld.map(function (m) { var hh = m / 60; return '<option value="' + m + '"' + (m === s.minLeadMinutes ? ' selected' : '') + '>' + (hh === 24 ? 'сутки' : hh + ' ' + plural(hh, 'час', 'часа', 'часов')) + '</option>'; }).join('') + '</select></div>' +
+      '</div><div><button type="button" class="btn" data-act="saveBooking">Сохранить</button></div></section>';
+    return h + '</div>';
+  }
+
+  function screenCenter(img, title, text, btn) {
+    return '<div class="center fade"><img src="assets/cats-sm/' + img + '.webp" alt=""><h1>' + title + '</h1><p class="lead">' + text + '</p>' + (btn || '') + '</div>';
+  }
+
+  var lastTab = null;
+  function render() {
+    var app = document.getElementById('app');
+    var y = window.scrollY, focusId = document.activeElement && document.activeElement.id, focusKey = keyOf(document.activeElement);
+    if (S.screen === 'loading') app.innerHTML = '<div class="center"><img src="assets/cats-sm/book.webp" alt=""><p class="lead">Открываем кабинет…</p></div>';
+    else if (S.screen === 'nolink') app.innerHTML = screenCenter('think', 'Нужна личная ссылка', 'Откройте ссылку на кабинет, которую прислал администратор центра. Если ссылка не работает, попросите новую.', '<a class="btn" href="' + SITE + '">На сайт</a>');
+    else if (S.screen === 'neterr') app.innerHTML = screenCenter('think', 'Нет связи', 'Не получилось открыть кабинет. Проверьте интернет и попробуйте ещё раз.', '<button type="button" class="btn primary" data-act="reload">Повторить</button>');
+    else if (S.screen === 'noapi') app.innerHTML = screenCenter('think', 'Кабинет ещё не подключён', 'Адрес расписания не настроен.', '');
+    else {
+      var body = S.tab === 'time' ? timeTab() : S.tab === 'bookings' ? bookingsTab() : S.tab === 'team' ? teamTab() : settingsTab();
+      app.innerHTML = header() + '<main><div class="wrap">' + body + '</div></main>';
+      if (lastTab === S.tab) { var fades = app.querySelectorAll('.fade'); for (var i = 0; i < fades.length; i++) fades[i].classList.remove('fade'); }
+      lastTab = S.tab;
+    }
+    if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus({ preventScroll: true });
+    else if (focusKey) { var el = document.querySelector(focusKey); if (el) el.focus({ preventScroll: true }); }
+    window.scrollTo(0, y);
+  }
+  function keyOf(el) {
+    if (!el || !el.getAttribute || !el.getAttribute('data-act')) return null;
+    var k = '[data-act="' + el.getAttribute('data-act') + '"]';
+    ['data-d', 'data-t', 'data-v', 'data-sid', 'data-id'].forEach(function (a) { var v = el.getAttribute(a); if (v !== null) k += '[' + a + '="' + v.replace(/"/g, '\\"') + '"]'; });
+    return k;
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
