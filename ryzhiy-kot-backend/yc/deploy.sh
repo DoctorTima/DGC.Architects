@@ -54,12 +54,13 @@ URL="https://functions.yandexcloud.net/$FNID"
 echo "url $URL"
 echo "$URL" > "$HOME/.rk_api_url"
 
-curl -s -X POST -H 'Content-Type: text/plain;charset=utf-8' -d "{\"a\":\"setup\",\"key\":\"$KEY\"}" "$URL" > "$HOME/rk_setup.json"
-python3 - "$HOME/rk_setup.json" <<'PY'
+curl -s -X POST -H 'Content-Type: text/plain;charset=utf-8' -d "{\"a\":\"setup\",\"key\":\"$KEY\"}" "$URL" > "$HOME/rk_setup_last.json"
+python3 - "$HOME/rk_setup_last.json" "$HOME/rk_setup.json" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1]))
 print('setup', 'ok' if d.get('ok') else d)
-if d.get('adminLink'):
+if d.get('adminLink'):  # ссылка администратора выдаётся один раз — сохраняем её отдельно
+    json.dump(d, open(sys.argv[2], 'w'))
     print('ADMIN', d['adminLink'])
 PY
 curl -s "$URL?a=slots" | head -c 400; echo

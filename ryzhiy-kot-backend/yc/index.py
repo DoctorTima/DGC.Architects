@@ -32,7 +32,7 @@ SEED = [
     ('novikova', 'Мария Новикова', 60),
     ('rogover', 'Юлия Роговер', 60),
 ]
-CACHE_SECONDS = 30
+CACHE_SECONDS = 300
 HI = '\uffff'
 
 
@@ -266,9 +266,16 @@ def free_for(ops, sp, now, st, books):
     return out
 
 
+def bump(ops):
+    """Любое изменение расписания или заявок меняет версию — кэш свободного времени сбрасывается во всех экземплярах."""
+    ops.put([('prop', 'VER', secrets.token_hex(6))])
+
+
 def public_slots(fresh=False):
     if not fresh and _cache['data'] and time.time() - _cache['t'] < CACHE_SECONDS:
-        return _cache['data']
+        ver = store().run(lambda ops: ops.get('prop', 'VER'), write=False)
+        if ver == _cache.get('ver'):
+            return _cache['data']
 
     def fn(ops):
         now = msk_now()
@@ -279,10 +286,10 @@ def public_slots(fresh=False):
             if sp['active']:
                 out[sp['id']] = free_for(ops, sp, now, st, books)
         return {'ok': True, 'v': 1, 'now': now, 'horizonDays': st['horizon'], 'minLeadMinutes': st['lead'],
-                'specialists': out, 'generatedAt': datetime.now(timezone.utc).isoformat()}
+                'specialists': out, 'generatedAt': datetime.now(timezone.utc).isoformat()}, ops.get('prop', 'VER')
 
-    res = store().run(fn, write=False)
-    _cache.update(t=time.time(), data=res)
+    res, ver = store().run(fn, write=False)
+    _cache.update(t=time.time(), data=res, ver=ver)
     return res
 
 
@@ -352,6 +359,7 @@ def book(b, source):
               'format': fmt, 'price': price, 'name': name, 'phone': phone, 'comment': note + comment, 'source': source,
               'changed': ts, 'by': 'клиент'}
         key = book_key(bk)
+        bump(ops)
         ops.put([('book', key, bk), ('bid', bid, {'k': key}),
                  ('rate', digits, {'n': n + 1, 'exp': rate.get('exp') if n else time.time() + 3600})])
         return {'ok': True, 'id': bid}, bk, sp
@@ -463,6 +471,7 @@ def save_week(ops, me, b):
     ops.del_range('slot', sid + '|' + frm, sid + '|' + to + '|' + HI)
     if add:
         ops.put(add)
+    bump(ops)
     return week(ops, me, {'sid': sid, 'from': frm})
 
 
@@ -495,6 +504,7 @@ def set_status(ops, me, b):
         raise ApiError('forbidden')
     bk.update(status=status, changed=stamp(), by=me['label'])
     ops.put([('book', ref['k'], bk)])
+    bump(ops)
     return {'ok': True, 'id': bid, 'status': status}
 
 
@@ -534,6 +544,7 @@ def set_active(ops, b):
     v = spec_raw(ops, sid)
     v['active'] = bool(b.get('active'))
     ops.put([('spec', sid, v)])
+    bump(ops)
     return {'ok': True}
 
 
@@ -572,6 +583,7 @@ def save_settings(ops, b):
             pass
     if put:
         ops.put(put)
+        bump(ops)
     return settings_info(ops)
 
 
@@ -714,6 +726,7 @@ def setup(b):
             put.append(('prop', 'ADMIN_HASH', sha(tok)))
         if put:
             ops.put(put)
+        bump(ops)
         return {'ok': True, 'specialists': len(have) + sum(1 for p in put if p[0] == 'spec'),
                 'adminLink': (site_url(ops) if not b.get('siteUrl') else str(b['siteUrl'])) + 'kabinet.html#k=' + tok if tok else None}
     drop_cache()
@@ -738,6 +751,7 @@ def cleanup(b):
                 n += 1
         for d in digits:
             ops.delete('rate', d)
+        bump(ops)
         return {'ok': True, 'deleted': n}
     res = store().run(fn)
     drop_cache()
