@@ -1,0 +1,44 @@
+name: Threads — публикация по очереди
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # каждые 10 минут (GitHub иногда опаздывает на 5–15 минут)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Только проверить очередь, ничего не публиковать"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/threads
+            threads-queue
+      - name: Опубликовать посты, у которых подошло время
+        id: pub
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python3 tools/threads/publish.py
+      - name: Записать статусы в очередь
+        if: steps.pub.outputs.changed == 'true'
+        run: |
+          git config user.name "threads-bot"
+          git config user.email "threads-bot@users.noreply.github.com"
+          git add threads-queue
+          git commit -m "Threads: статусы публикаций"
+          git pull --rebase
+          git push
