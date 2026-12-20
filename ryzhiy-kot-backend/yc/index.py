@@ -720,6 +720,30 @@ def setup(b):
     return store().run(fn)
 
 
+def cleanup(b):
+    """Служебное: удалить заявки по номерам (после проверок). Нужен ключ установки."""
+    key = os.environ.get('SETUP_KEY', '')
+    if not key or str(b.get('key') or '') != key:
+        raise ApiError('forbidden')
+    ids = [str(x) for x in (b.get('ids') or [])][:500]
+    digits = [str(x) for x in (b.get('rateDigits') or [])][:500]
+
+    def fn(ops):
+        n = 0
+        for bid in ids:
+            ref = ops.get('bid', bid)
+            if ref:
+                ops.delete('book', ref['k'])
+                ops.delete('bid', bid)
+                n += 1
+        for d in digits:
+            ops.delete('rate', d)
+        return {'ok': True, 'deleted': n}
+    res = store().run(fn)
+    drop_cache()
+    return res
+
+
 # ───────────── HTTP ─────────────
 
 CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -744,6 +768,8 @@ def route(b):
         return book(b, 'Сайт')
     if a == 'setup':
         return setup(b)
+    if a == 'cleanup':
+        return cleanup(b)
     if a == 'slots':
         return public_slots()
 
