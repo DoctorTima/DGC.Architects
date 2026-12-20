@@ -12,6 +12,7 @@ import secrets
 import smtplib
 import threading
 import time
+import traceback
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -824,4 +825,11 @@ def handler(event, context=None):
         return reply({'ok': False, 'error': e.code})
     except Exception as e:
         print('server error', repr(e))
-        return reply({'ok': False, 'error': 'server'})
+        out = {'ok': False, 'error': 'server'}
+        try:  # подробности — только тому, кто знает ключ установки
+            key = os.environ.get('SETUP_KEY')
+            if key and key in (body or ''):
+                out['detail'] = traceback.format_exc()[-1500:]
+        except Exception:
+            pass
+        return reply(out)
