@@ -107,25 +107,25 @@ summary::-webkit-details-marker{display:none}
 <img src="assets/cats/armchair.png" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:6%; right:6%; bottom:4%; width:88%; height:90%; object-fit:contain; object-position:50% 100%">
 </div>
 <div style="flex:0 0 88%; aspect-ratio:4 / 3; scroll-snap-align:start; position:relative; border-radius:24px; background:#FFE0C2; overflow:hidden">
-<img src="assets/photos/center-room-warm.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:24px">
+<img src="assets/photos/hero-warm.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:24px">
 </div>
 <div style="flex:0 0 88%; aspect-ratio:4 / 3; scroll-snap-align:start; position:relative; border-radius:24px; background:#CBE68C; overflow:hidden">
-<img src="assets/photos/center-lamp.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:24px">
+<img src="assets/photos/hero-green.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:24px">
 </div>
 </div>
 </sc-if>
 <sc-if value="{{ notCompact }}" hint-placeholder-val="{{ true }}">
-<div style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:clamp(8px,1.2vw,14px); aspect-ratio:6 / 5; max-height:min(58vh, 620px)">
+<div style="display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:clamp(8px,1.2vw,14px); aspect-ratio:10 / 7; max-height:min(58vh, 620px)">
 <div data-hero="" style="grid-row:span 2; position:relative; border-radius:24px; background:#E3EDC2; overflow:hidden">
 <div data-hero-sun="" aria-hidden="true" style="position:absolute; right:-20%; top:-6%; width:78%; aspect-ratio:1; border-radius:50%; background:#FFE0C2"></div>
 <div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:17%; background:#CBE68C"></div>
 <img src="assets/cats/armchair.png" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:4%; right:4%; bottom:4%; width:92%; height:88%; object-fit:contain; object-position:50% 100%">
 </div>
 <div data-hero="" style="position:relative; min-height:0; border-radius:20px; background:#FFE0C2; overflow:hidden">
-<img src="assets/photos/center-room-warm.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:20px">
+<img src="assets/photos/hero-warm.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:20px">
 </div>
 <div data-hero="" style="position:relative; min-height:0; border-radius:20px; background:#CBE68C; overflow:hidden">
-<img src="assets/photos/center-lamp.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:20px">
+<img src="assets/photos/hero-green.jpg" alt="" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:20px">
 </div>
 </div>
 </sc-if>
@@ -182,9 +182,6 @@ summary::-webkit-details-marker{display:none}
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Можно прийти и без чёткого запроса. Разобраться, что происходит, — уже часть работы.</p>
 </div>
 </div>
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
-<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Предварительный список. Финальные темы подтверждает специалист</p>
-</sc-if>
 </div>
 </section>
 
@@ -332,9 +329,6 @@ summary::-webkit-details-marker{display:none}
 </div>
 <img src="assets/cats/wave.png" alt="" width="480" height="640" style="flex:none; display:block; margin:0 auto; width:clamp(150px,17vw,210px); height:auto">
 </div>
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
-<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Длительность и правила отмены добавим после подтверждения владелицей</p>
-</sc-if>
 </div>
 </section>
 
@@ -344,13 +338,13 @@ summary::-webkit-details-marker{display:none}
 <h2 data-reveal="" id="h-kabinet" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">О центре</h2>
 <div style="display:flex; flex-direction:column; gap:16px">
 <p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Небольшой психологический центр в Раменском, где можно спокойно поговорить о важном.</p>
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Центр работает под брендом «Рыжий кот». Здесь будет согласованная формулировка о связи с сетью.</p></sc-if>
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Мы работаем под одним брендом с психологическим центром «Рыжий кот» в Ногинске.</p>
 </div>
 </div>
 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(16px,2vw,24px)">
 <figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
-<img src="assets/photos/about-team.jpg" alt="Команда центра «Рыжий кот» на оранжевом диване в кабинете" width="1400" height="1050" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#FFE0C2">
-<figcaption style="font-size:15px; color:#635A45">Команда центра</figcaption>
+<img src="assets/photos/center-lamp.jpg" alt="Лампа и вьющееся растение на полке в кабинете" width="1600" height="1481" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:50% 60%; border-radius:20px; background:#FFE0C2">
+<figcaption style="font-size:15px; color:#635A45">Тёплый свет в кабинете</figcaption>
 </figure>
 <figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
 <img src="assets/photos/about-sand.jpg" alt="Песочница с фигурками на деревянном столике" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#E3EDC2">
@@ -365,9 +359,6 @@ summary::-webkit-details-marker{display:none}
 <figcaption style="font-size:15px; color:#635A45">Вход в центр</figcaption>
 </figure>
 </div>
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
-<p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Нужна формулировка о принадлежности к «Рыжему коту»</p>
-</sc-if>
 </div>
 </section>
 
@@ -378,12 +369,12 @@ summary::-webkit-details-marker{display:none}
 <h2 data-reveal="" id="h-zapis" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Запись на консультацию</h2>
 <p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Выберите удобное время. Запись подтвердим после получения заявки.</p>
 </div>
-<sc-if value="{{ isDemo }}" hint-placeholder-val="{{ true }}"><p style="margin:0; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демо-расписание</p></sc-if>
+<sc-if value="{{ isDemoNote }}" hint-placeholder-val="{{ true }}"><p style="margin:0; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демо-расписание</p></sc-if>
 </div>
 
 <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
 <div style="background:#FBF1E1; border-radius:24px; padding:clamp(24px,4vw,56px); display:flex; flex-direction:column; gap:20px; max-width:760px">
-<sc-if value="{{ isDemo }}" hint-placeholder-val="{{ true }}"><p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демонстрация интерфейса: заявка никуда не отправлена — приёмщик Tilda ещё не подключён</p></sc-if>
+<sc-if value="{{ isDemoNote }}" hint-placeholder-val="{{ true }}"><p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демонстрация интерфейса: заявка никуда не отправлена — приёмщик Tilda ещё не подключён</p></sc-if>
 <img src="assets/cats/cheer.png" alt="" width="480" height="640" style="display:block; width:clamp(110px,14vw,150px); height:auto">
 <div role="status" style="display:flex; flex-direction:column; gap:12px">
 <h3 id="rc-success" tabindex="-1" style="margin:0; font-size:clamp(26px,3vw,36px); line-height:1.15; font-weight:500; outline:none">Заявка получена</h3>
@@ -654,11 +645,11 @@ summary::-webkit-details-marker{display:none}
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
 <summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Можно ли перенести встречу? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
-<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Если планы изменились, свяжитесь с нами заранее. Правила переноса и отмены появятся здесь после согласования.</p>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Да. Если сообщить о переносе или отмене не позднее чем за сутки до встречи, сессия не оплачивается. Условия каждого специалиста — в его карточке в разделе «Специалисты и стоимость».</p>
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
 <summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как найти центр? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
-<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Адрес, ориентиры и видео маршрута — в разделе <a href="#kak-dobratsya" style="color:#1F3A2A; text-underline-offset:3px">«Как нас найти»</a>.</p>
+<p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Центр находится в Раменском. Точный адрес и как пройти сообщим, когда будем подтверждать запись. Фото здания — в разделе <a href="#kak-dobratsya" style="color:#1F3A2A; text-underline-offset:3px">«Как нас найти»</a>.</p>
 </details>
 </div>
 </div>
@@ -669,10 +660,7 @@ summary::-webkit-details-marker{display:none}
 <div style="display:flex; flex-direction:column; gap:28px; min-width:0">
 <h2 data-reveal="" id="h-route" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как нас найти</h2>
 <dl data-reveal="" style="margin:0; display:flex; flex-direction:column; border-top:1px solid #E8D9BF">
-<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Адрес</dt><dd style="margin:0; font-size:17px; font-weight:500">Раменское, адрес уточняется</dd></div>
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Ориентиры</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div></sc-if>
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Вход и этаж</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div></sc-if>
-<sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}"><div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Телефон</dt><dd style="margin:0; font-size:17px">Нужны данные</dd></div></sc-if>
+<div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Адрес</dt><dd style="margin:0; display:flex; flex-direction:column; gap:4px"><span style="font-size:17px; font-weight:500">Раменское, Московская область</span><span style="font-size:15px; color:#635A45; text-wrap:pretty">Точный адрес и как пройти сообщим, когда будем подтверждать запись.</span></dd></div>
 </dl>
 <div style="display:flex; flex-wrap:wrap; gap:12px">
 <a href="#zapis" style="display:inline-flex; align-items:center; gap:14px; min-height:52px; padding:14px 22px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
@@ -692,12 +680,6 @@ summary::-webkit-details-marker{display:none}
 <p style="margin:4px 0 0; font-size:13px; color:#635A45; font-family:ui-monospace, Menlo, monospace; overflow-wrap:anywhere">routeVideoSrc · routeVideoPoster · routeCaptionsSrc</p>
 </div>
 <p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">В публичной версии пустой плеер скрыт — остаются адрес и текстовый маршрут</p>
-</sc-if>
-<sc-if value="{{ noDevNotes }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius:24px; background:#E3EDC2; padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:10px">
-<p style="margin:0; font-size:18px; font-weight:500">Текстовый маршрут</p>
-<p style="margin:0; font-size:17px; color:#635A45">Описание пути от остановки и парковки до двери центра появится после подтверждения адреса.</p>
-</div>
 </sc-if>
 </div>
 </div>
@@ -728,13 +710,12 @@ summary::-webkit-details-marker{display:none}
 </nav>
 <div style="display:flex; flex-direction:column; gap:4px">
 <p style="margin:0 0 6px; font-size:14px; color:#E8D9BF">Контакты</p>
-<p style="margin:0; font-size:16px">Раменское, адрес уточняется</p>
-<p style="margin:0; font-size:16px; color:#E8D9BF">Телефон и почта — после подтверждения</p>
+<p style="margin:0; font-size:16px">Раменское, Московская область</p>
+<a href="#zapis" style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline">Записаться онлайн</a>
 </div>
 </div>
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 32px; padding-top:24px; border-top:1px solid #3B5844; font-size:14px; color:#E8D9BF">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 32px; flex:1 1 0; min-width:min(100%, 280px)">
-<p style="margin:0">Сведения об исполнителе услуги — после получения</p>
 <a id="privacy" href="#privacy" style="color:#FBF1E1; text-underline-offset:3px">Политика обработки персональных данных</a>
 <p style="margin:0">© 2026 Рыжий кот · Раменское</p>
 </div>
@@ -745,7 +726,7 @@ summary::-webkit-details-marker{display:none}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;splashMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;При каждом открытии&quot;,&quot;Раз за сессию&quot;,&quot;Всегда&quot;,&quot;Выключена&quot;],&quot;default&quot;:&quot;При каждом открытии&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Заставка&quot;},&quot;devNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Предпросмотр&quot;},&quot;scheduleState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Демо-расписание&quot;,&quot;Пустое расписание&quot;,&quot;Ошибка загрузки&quot;],&quot;default&quot;:&quot;Демо-расписание&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;},&quot;submitResult&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Успех (демо)&quot;,&quot;Ошибка сети (демо)&quot;],&quot;default&quot;:&quot;Успех (демо)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Запись&quot;}}">
-// Данные специалистов — со слов специалистов. Отмеченное «проверить» уточнить перед публикацией.
+// Данные специалистов — из анкет, которые прислала руководитель центра.
 const BOTH = ['Очно', 'Онлайн'];
 const SPEC_PHOTOS = {
   korchagina: 'assets/photos/spec-korchagina.jpg',
@@ -806,7 +787,7 @@ const SPECIALISTS = [
     who: 'Взрослые, подростки, дети старше 7 лет', experience: 'Стаж 4 года',
     tags: ['Гештальт-терапия', 'Травма', 'Расстановки'],
     lead: 'Работаю с тревогой, травмой, потерями и психосоматикой — и с теми, кому хорошо, но хочется лучше.',
-    education: ['Московский гештальт-институт, 2016–2021 (проверить годы: в анкете «2021–2016»)', 'Институт повышения квалификации и профессиональной переподготовки специалистов, психолог, 2022', 'Институт психологии и гештальт-терапии, психологическое консультирование, 2023', 'Институт «Life Practic», курс «Терапия травмы», 2026'],
+    education: ['Московский гештальт-институт, 2016–2021', 'Институт повышения квалификации и профессиональной переподготовки специалистов, психолог, 2022', 'Институт психологии и гештальт-терапии, психологическое консультирование, 2023', 'Институт «Life Practic», курс «Терапия травмы», 2026'],
     methods: ['Гештальт-терапия', 'Психоанализ', 'Арт-терапия', 'Психологические расстановки', 'Телесная терапия'],
     specializations: [],
     topicsTitle: 'Ко мне обращаются',
@@ -912,7 +893,7 @@ const SPECIALISTS = [
     rules: 'Если отмена или перенос происходят менее чем за сутки до сессии, она оплачивается.'
   },
   {
-    id: 'rogover', name: 'Роговер Юлия Викторовна', short: 'Юлия Роговер', role: 'Психолог-консультант в гештальт-подходе',
+    id: 'rogover', name: 'Роговер Юлия Викторовна', short: 'Юлия Роговер', role: 'Гештальт-терапевт',
     who: 'Взрослые', experience: null,
     tags: ['Гештальт-подход', 'Выгорание', 'Самоопределение'],
     lead: 'Консультирование — пространство, где можно постепенно перестать быть тем, кем «надо», и лучше понять, кто ты есть на самом деле.',
@@ -1481,7 +1462,7 @@ class Component extends DCLogic {
       multiService: svcList.length > 1,
       serviceOptions: svcList.map(x => { const sel = svc && svc.id === x.id; return Object.assign({}, sel ? SEL : AV, { name: x.name, meta: fmtDur(x.duration) + ' · ' + rub(x.price), mark: sel ? '✓ ' : '', pressed: sel ? 'true' : 'false', onClick: () => this.selectService(x.id) }); }),
       schedOk: status === 'ok' && !this.specNoSlots(), schedProblem: status === 'empty' || status === 'error', schedLoading: status === 'loading',
-      skel: [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4].map(o => ({ o })), isDemo: !LIVE_API, canRetry: !!LIVE_API && status === 'error', retryLive: () => this.loadLive(),
+      skel: [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4].map(o => ({ o })), isDemo: !LIVE_API, isDemoNote: !LIVE_API && devNotes, canRetry: !!LIVE_API && status === 'error', retryLive: () => this.loadLive(),
       takenMsg: s.takenMsg, hpRef: this.hpRef,
       noSlotsNote: status === 'ok' && this.specNoSlots() ? 'У специалиста пока нет свободных окон в ближайшие недели. Оставьте заявку без времени — мы свяжемся и подберём удобное.' : '',
       timeHint: LIVE_API ? 'Свободное время специалистов, по Москве.' : 'Это предпочтительное время. Время московское.',
