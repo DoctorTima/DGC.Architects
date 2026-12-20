@@ -1166,7 +1166,7 @@ class Component extends DCLogic {
   startSplash() {
     this._closed = false;
     clearTimeout(this._cap);
-    this._cap = setTimeout(() => this.closeSplash(), 4000); // общий предел, ставится до запуска анимации
+    this._cap = setTimeout(() => this.closeSplash(), 4500); // общий предел (кот v8: 2,6 с + загрузка), ставится до запуска анимации
     try { sessionStorage.setItem('rc-splash-seen', '1'); } catch (e) {}
     this.lock();
     setTimeout(() => {
