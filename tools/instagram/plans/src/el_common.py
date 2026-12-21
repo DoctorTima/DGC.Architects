@@ -14,7 +14,7 @@ def common(fa,fb,out):
     mx=np.maximum(np.maximum(rr,gg),bb); mn=np.minimum(np.minimum(rr,gg),bb); sat=mx-mn
     part=((sat<25)&(mx>=90)&(mx<120)).astype(np.uint8)
     blue=((bb>150)&(rr<80)&(gg<80)).astype(np.uint8)
-    np.savez_compressed(out,black=cb,grey=cg,part=part,blue=blue,valid=valid,shift=np.array([dx,dy]))
+    np.savez_compressed(out,black=cb,grey=cg,part=part,blue=blue,valid=valid,shift=np.array([dx,dy]),bblack=bw)
     vis=np.full((H,W,3),255,np.uint8)
     vis[cg>0]=(150,150,150); vis[part>0]=(90,90,90); vis[cb>0]=(0,0,0); vis[blue>0]=(255,0,0)
     cv2.imwrite(out+'_vis.jpg',cv2.resize(vis,(W//2,H//2),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_JPEG_QUALITY,88])

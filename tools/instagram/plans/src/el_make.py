@@ -29,10 +29,25 @@ FLOORS = {1: ('light_f1.png', 'f1c.npz', F1, 'Первый этаж', [(215, 450
 _cache = {}
 
 
+def entrance_door(w, f, l):
+    """Входная дверь (на листах электрики створки нет). Тимофей 21.12: проём А между тамбуром и прихожей,
+    открывается наружу (в тамбур), петли слева, если смотреть с улицы, — на плане это правый косяк проёма."""
+    l[525:608, 2800:2966] = 0                       # линии поперёк проёма
+    l[476:592, 856:964] = 0                         # значок ПММ без подписи читается как мусор
+    cv2.rectangle(l, (2955, 361), (2970, 532), 1, -1)  # створка в открытом положении
+    cv2.ellipse(l, (2962, 532), (167, 167), 0, 180, 270, 1, 3)
+    return w, f, l
+
+
+EXTRA = {1: entrance_door}
+
+
 def make(floor, keys, out):
     light, npz, rooms, fname, drop = FLOORS[floor]
     if floor not in _cache:
         _cache[floor] = el_plan.layers(light, npz, drop)
+        if floor in EXTRA:
+            _cache[floor] = EXTRA[floor](*_cache[floor])
     w, f, l = _cache[floor]
     rects = [r for k in keys for r in rooms[k][1]]
     (x0, y0, x1, y1), size = el_plan.render(w, f, l, rects, out + '.png')
