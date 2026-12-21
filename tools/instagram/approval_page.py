@@ -13,13 +13,13 @@ REEL_CAPTION = json.load(open('/home/claude/dgc.architects/tools/instagram/reels
 
 # n, day, time, kind, title, key
 plan = [
-    (1, 'Пн 22.12', '20:00', 'Карусель · 8 слайдов', 'Ваби-саби 01 — кабинет', 'ws01-kabinet'),
-    (2, 'Пн 22.12', '21:00', 'Сторис', 'Анонс серии: «Новая серия · 01»', 'ws01-kabinet:story'),
-    (3, 'Ср 24.12', '12:30', 'Карусель · 7 слайдов', 'Ваби-саби 02 — гостевой санузел', 'ws02-sanuzel'),
-    (4, 'Ср 24.12', '13:30', 'Сторис', 'Санузел уже в ленте', 'ws02-sanuzel:story'),
-    (5, 'Чт 25.12', '09:00', 'Рилс · 12 с', 'Один дом — 6 комнат', 'reel'),
-    (6, 'Вс 28.12', '20:00', 'Карусель · 9 слайдов', 'Ваби-саби 03 — терраса', 'ws03-terrasa'),
-    (7, 'Вс 28.12', '21:00', 'Сторис', 'Терраса с печью-мазанкой', 'ws03-terrasa:story'),
+    (1, 'Пн 21.12', '20:00', 'Карусель · 8 слайдов', 'Ваби-саби 01 — кабинет', 'ws01-kabinet'),
+    (2, 'Пн 21.12', '21:00', 'Сторис', 'Анонс серии: «Новая серия · 01»', 'ws01-kabinet:story'),
+    (3, 'Ср 23.12', '12:30', 'Карусель · 7 слайдов', 'Ваби-саби 02 — гостевой санузел', 'ws02-sanuzel'),
+    (4, 'Ср 23.12', '13:30', 'Сторис', 'Санузел уже в ленте', 'ws02-sanuzel:story'),
+    (5, 'Чт 24.12', '09:00', 'Рилс · 12 с', 'Один дом — 6 комнат', 'reel'),
+    (6, 'Вс 27.12', '20:00', 'Карусель · 9 слайдов', 'Ваби-саби 03 — терраса', 'ws03-terrasa'),
+    (7, 'Вс 27.12', '21:00', 'Сторис', 'Терраса с печью-мазанкой', 'ws03-terrasa:story'),
 ]
 
 e = html.escape
@@ -105,7 +105,7 @@ needs = ''.join(f"<li>{e(x)}</li>" for x in need)
 
 page = f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instagram DGC.Architects — неделя 22–28 декабря</title>
+<title>Instagram DGC.Architects — неделя 21–27 декабря</title>
 <meta name="claude:search" content="Страница утверждения недели публикаций в Instagram для архитектурной студии: расписание, превью каруселей как в телефоне, тексты постов, сторис и рилс. Стиль архитектурного журнала: светлая бумага, тонкие линии, моноширинные подписи. Контент-план, сетка публикаций, approval board.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&family=Dela+Gothic+One&display=swap&subset=cyrillic" rel="stylesheet">
@@ -141,7 +141,7 @@ header .wrap{{display:flex;align-items:center;justify-content:space-between;heig
 @media(max-width:820px){{.hero{{grid-template-columns:1fr}}}}
 </style>
 <div class="edges" aria-hidden="true">ВАБИ-САБИ <em>КАБИНЕТ</em> ВАБИ-САБИ <em>САНУЗЕЛ</em> ВАБИ-САБИ <em>ТЕРРАСА</em> ВАБИ-САБИ <em>КАБИНЕТ</em> ВАБИ-САБИ <em>САНУЗЕЛ</em> ВАБИ-САБИ <em>ТЕРРАСА</em></div>
-<header><div class="wrap"><span class="logo"><b>DGC</b><span>.Architects</span></span><span class="mono">Instagram · неделя 22–28.12</span></div></header>
+<header><div class="wrap"><span class="logo"><b>DGC</b><span>.Architects</span></span><span class="mono">Instagram · неделя 21–27.12</span></div></header>
 <main class="wrap">
 <div class="hero"><div><p class="kick">Ваби-саби · серия по комнатам · 01–03 из 10 · совместно с @plxrgram</p>
 <h1>Неделя на утверждение</h1>
