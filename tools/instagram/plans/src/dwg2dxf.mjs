@@ -1,0 +1,10 @@
+import createModule from "@mlightcad/libredwg-web/wasm/libredwg-web.js";
+import fs from "fs";
+const [,, inp, out] = process.argv;
+const m = await createModule();
+m.FS.writeFile('in.dwg', new Uint8Array(fs.readFileSync(inp)));
+const r = m.dwg_write_dxf('in.dwg', 'out.dxf');
+console.log('dwg_write_dxf ->', r);
+const data = m.FS.readFile('out.dxf');
+fs.writeFileSync(out, data);
+console.log('bytes', data.length);
