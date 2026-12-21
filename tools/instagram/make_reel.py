@@ -5,6 +5,10 @@ python3 make_reel.py reels/ws-trailer.json --src DIR --out file.mp4
 JSON: {"hook": "...", "outro": "...", "series": "Ваби-саби",
        "scenes": [{"src": "hall_1.jpg", "room": "Прихожая", "num": "01", "focus": [0.5, 0.5]}, ...],
        "sec": 1.9, "fade": 0.35}
+В такт музыке: "cuts" — границы сцен в секундах (n+1 чисел, от 0 до конца), их считает beat_cuts.py;
+тогда "hook_full"/"hook_until" — до какой секунды крючок виден полностью и когда он ушёл,
+"outro_from" — с какой секунды выходит финальная надпись, "xfade" — [до удара, после удара] для растворения.
+Звук подкладывается отдельно (beat_cuts.py --mux).
 """
 import argparse, io, json, subprocess, tempfile
 from pathlib import Path
@@ -89,13 +93,22 @@ def main():
         edge_full = overlay_png_h(pg, edge_html(spec['series'].upper()), td, 'edge', H * 2)
         br.close()
         n = len(bases)
-        total = int(round((n * sec) * FPS))
-        per = sec * FPS
+        if 'cuts' in spec:
+            bounds = [float(x) for x in spec['cuts']]
+            assert len(bounds) == n + 1, 'cuts: нужно n+1 границ'
+        else:
+            bounds = [k * sec for k in range(n + 1)]
+        total = int(round(bounds[-1] * FPS))
+        hook_full = spec.get('hook_full', 1.5)
+        hook_until = spec.get('hook_until', 1.8)
+        outro_from = spec.get('outro_from', bounds[-1] - 1.6)
+        xa, xb = spec.get('xfade', [fade, 0.0])
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a.out], stdin=subprocess.PIPE)
 
         def frame_of(i, t):  # t — 0..1 внутри сцены, плавный наезд 1.0 → 1.07
             base = bases[i]
+            t = min(1.0, max(0.0, t))
             s = 1.0 / 1.08 * (1.0 + 0.07 * t)
             M = np.float32([[s * 1.0, 0, 0], [0, s * 1.0, 0]])
             bh, bw = base.shape[:2]
@@ -108,24 +121,33 @@ def main():
             al = al * alpha_mul
             return (img.astype(np.float32) * (1 - al) + bgr.astype(np.float32) * al).astype(np.uint8)
 
+        def scene_img(i, tf):
+            return frame_of(i, (tf - bounds[i]) / (bounds[i + 1] - bounds[i]))
+
+        def label_alpha(i, tf):
+            if i == 0:
+                return 0.0 if tf < hook_until else min(1.0, (tf - hook_until) / 0.2)
+            return min(1.0, max(0.0, (tf - bounds[i]) / 0.3))
+
         for f in range(total):
-            i = min(int(f // per), n - 1)
-            t = (f - i * per) / per
-            img = frame_of(i, t)
-            lab_a = min(1.0, t / 0.18) if i > 0 else (0.0 if f < 1.6 * FPS else min(1.0, (f - 1.6 * FPS) / 6))
+            tf = f / FPS
+            i = max(k for k in range(n) if bounds[k] <= tf + 1e-9)
+            img = scene_img(i, tf)
+            img = comp(img, labels[i], label_alpha(i, tf))
+            # растворение вокруг границы сцены: [удар - xa, удар + xb]
+            for j in (i, i + 1):
+                if 1 <= j < n and bounds[j] - xa <= tf < bounds[j] + xb:
+                    k = (tf - (bounds[j] - xa)) / (xa + xb)
+                    pa = comp(scene_img(j - 1, tf), labels[j - 1], label_alpha(j - 1, min(tf, bounds[j] - 1e-6)))
+                    pb = comp(scene_img(j, tf), labels[j], label_alpha(j, tf))
+                    img = cv2.addWeighted(pa, 1 - k, pb, k, 0)
             off = int(f * 2.2) % H  # бегущие слова: медленно вверх
             eb, ea = edge_full
             img = comp(img, (eb[off:off + H], ea[off:off + H]))
-            img = comp(img, labels[i], lab_a)
-            fade_f = fade * FPS
-            if i < n - 1 and (i + 1) * per - f < fade_f:
-                k = 1 - ((i + 1) * per - f) / fade_f
-                nxt = frame_of(i + 1, 0.0)
-                img = cv2.addWeighted(img, 1 - k, nxt, k, 0)
-            if f < 1.8 * FPS:  # крючок в первые 1,8 с
-                img = comp(img, hook, 1.0 if f < 1.5 * FPS else 1 - (f - 1.5 * FPS) / (0.3 * FPS))
-            if f > total - 1.6 * FPS:
-                img = comp(img, outro, min(1.0, (f - (total - 1.6 * FPS)) / 8))
+            if tf < hook_until:  # крючок в начале
+                img = comp(img, hook, 1.0 if tf < hook_full else 1 - (tf - hook_full) / (hook_until - hook_full))
+            if tf >= outro_from:
+                img = comp(img, outro, min(1.0, (tf - outro_from) / 0.27))
             ff.stdin.write(img.tobytes())
         ff.stdin.close(); ff.wait()
     print(a.out)
