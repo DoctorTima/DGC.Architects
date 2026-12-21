@@ -7,7 +7,7 @@ TAGS = "#dgcarchitects #вабисаби #дизайнинтерьера #заг
 REEL_CAPTION_OLD = ("7 комнат первого этажа одного дома в стиле ваби-саби: глина, дуб, лён и тёплый свет.\n\n"
                 "Каждую комнату разбираем отдельным постом: материалы, детали и место на плане. Прихожая и кухня уже в профиле, в воскресенье — терраса.\n\n"
                 "Какую комнату показать подробнее?\n\n"
-                "Интерьер — Владислав Изотов @plxrgram\nАрхитектура и визуализация — DGC.Architects\n\n"
+                "Интерьер — Владислав Изотов @plxrgram и Тимофей Мельниченко\nАрхитектура и визуализация — DGC.Architects\n\n"
                 "EN: One wabi-sabi house, seven ground-floor rooms. The room-by-room series is in the profile.\n\n" + TAGS)
 REEL_CAPTION = json.load(open('/home/claude/dgc.architects/tools/instagram/reels/ws-trailer.caption.json', encoding='utf-8'))['caption']
 
@@ -71,7 +71,7 @@ def post_card(n, d, t, kind, title, key):
     strip = ''.join(f"<figure><img src='img/{k}/{f}' alt='' loading='lazy'><figcaption>{i + 1}</figcaption></figure>" for i, f in enumerate(files))
     side = (f"<p class='k'>Слайды</p><div class='strip'>{strip}</div>"
             f"<p class='k'>Текст поста · {len(p['caption'])} знаков</p><pre>{e(p['caption'])}</pre>"
-            "<p class='note'>План на последнем слайде — прямо из DWG «Листы Мальцево 11.12»: стены залиты, двери, шкафы и мебель как в чертеже, комната выделена.</p>"
+            "<p class='note'>План на последнем слайде — прямо из DWG «Листы Мальцево 11.12»: стены залиты, двери, шкафы и мебель как в чертеже, комната выделена. Подпись под планом: «по чертежу В. Изотова и Т. Мельниченко».</p>"
             "<p class='note'>Соавтор — @plxrgram: Instagram пришлёт Владу приглашение, после принятия пост будет и в его профиле.</p>")
     return section(n, d, t, kind, title, media, side)
 
@@ -186,7 +186,7 @@ footer{{border-top:1px solid var(--ink);padding:18px 0 40px}}
 <section style="padding-top:40px"><p class="kick">Почему так</p><h2 style="font-size:clamp(30px,3.4vw,46px);margin:8px 0 22px">Что показал анализ 21 декабря</h2><div class="fnd">{fnd}</div></section>
 <section class="need"><p class="kick">Что нужно от тебя</p><ol>{needs}</ol></section>
 </main>
-<footer><div class="wrap"><p class="mono">DGC.Architects · журнал · Instagram @dgc.architects. Картинки — визуализации по модели интерьера Владислава Изотова.</p></div></footer>
+<footer><div class="wrap"><p class="mono">DGC.Architects · журнал · Instagram @dgc.architects. Картинки — визуализации DGC.Architects; интерьер — Владислав Изотов и Тимофей Мельниченко.</p></div></footer>
 
 <script>
 {{

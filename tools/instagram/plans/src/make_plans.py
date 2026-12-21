@@ -70,7 +70,8 @@ def extras(doc, ents, floor, ax, lw):
                     door_leaf(ax, (hx, hy), D if sign > 0 else D, h, 40 if (C.x - H.x) * sign < 0 else -40, lw)
                     swing(ax, (hx, hy), tip, M, lw)
     if floor == 1:
-        # входная дверь (Тимофей 21.12): проём А между тамбуром и прихожей, наружу в тамбур, петли слева с улицы
+        # входная дверь (Тимофей 21.12): проём А между тамбуром и прихожей, открывается наружу в тамбур,
+        # петли — у левого косяка на плане (Тимофей 10:27: «в другую сторону»)
         g = dp.wall_geometry(ents)
         from shapely.geometry import LineString
         x0, y0, x1, y1 = dp.wall_bbox(ents)
@@ -85,8 +86,8 @@ def extras(doc, ents, floor, ax, lw):
         col = LineString([(xr + 60, fy(250)), (xr + 60, fy(380))]).intersection(g)
         ytop = col.bounds[3]
         L = xr - xl
-        door_leaf(ax, (xr, ytop), (0, 1), L, 40, lw)
-        swing(ax, (xr, ytop), (xr, ytop + L), (xl, ytop), lw)
+        door_leaf(ax, (xl, ytop), (0, 1), L, -40, lw)
+        swing(ax, (xl, ytop), (xl, ytop + L), (xr, ytop), lw)
         return (xl, xr, ytop)
 
 

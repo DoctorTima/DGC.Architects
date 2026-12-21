@@ -242,7 +242,7 @@ def slide_plan(s, post, src):
              f"<div class='on' style='left:56px;top:552px;width:968px;height:616px;background:{PAPER}'></div>"
              f"<img class='on' src='{plan_uri}' style='left:{ox}px;top:{oy}px;width:{pw}px;height:{ph}px'>"
              + ''.join(labels) +
-             f"<div class='on mono ann' style='left:56px;top:{H - 196}px;background:{PAPER}'>{html.escape(floor)} · по чертежу Владислава Изотова · выделено: {html.escape(s.get('zone_name', post['room'].lower()))}</div>"
+             f"<div class='on mono ann' style='left:56px;top:{H - 196}px;background:{PAPER}'>{html.escape(floor)} · по чертежу В. Изотова и Т. Мельниченко · выделено: {html.escape(s.get('zone_name', post['room'].lower()))}</div>"
              + ruler_block(post, H - 156) +
              f"<div class='on mono' style='left:56px;top:{H - 66}px;font-size:16px;color:{ACCENT}'>{html.escape(s.get('next', ''))}</div>")
     return page(inner)
