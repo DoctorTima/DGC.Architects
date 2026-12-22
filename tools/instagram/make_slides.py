@@ -10,10 +10,17 @@
   paper     — горизонтальный рендер на светлой бумаге с подписью
   materials — 2×2 фрагмента с подписями, items[{src, box [cx, cy, size], label, note}]
   plan      — где комната на плане этажа: zones [[x0, y0, x1, y1] в метрах модели]
+  house     — план дома целиком (plans/<plan>.png) и колонка цифр facts [[что, сколько]]
+  price_cover — цена крупно, ниже одна и та же камера: «Сейчас» и «Проект»
+  price_step  — часть работ: сумма, что входит, кадр модели; внизу линия бюджета с набранной суммой
+  pair      — фото сейчас сверху, модель проекта снизу
+  budget    — все части полосами, резерв и крупный вопрос (данные из post['budget'])
+  price_story — сторис с ценой и двумя моделями
   story     — сторис 1080×1920: рендер + строка текста
 Размер ленты 1080×1350 (4:5), сторис 1080×1920.
 """
 import argparse, base64, html, io, json, os, sys
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from PIL import Image
 
@@ -55,6 +62,8 @@ def font_css():
             face('PlexMono', f'ibm-plex-mono-{sub}-{w}-normal.woff2', w, rng)
         for w in (300, 400, 500, 600):
             face('Plex', f'ibm-plex-sans-{sub}-{w}-normal.woff2', w, rng)
+    for w in (300, 400):   # знак рубля
+        face('Plex', f'ibm-plex-sans-latin-ext-{w}-normal.woff2', w, 'U+20BD')
     return '\n'.join(faces)
 
 
@@ -147,13 +156,15 @@ def ruler_block(post, top, left=56, width=968):
 
 def slide_cover(s, post, src):
     img = fit_cover(Image.open(src / s['src']), W, H, tuple(s.get('focus', (0.5, 0.5))))
-    tag = f"{post['series']} · {post['num']} · {post['room']}"
+    tag = s.get('tag') or f"{post['series']} · {post['num']} · {post['room']}"
     return page(f"<img class='full' src='{data_uri(img)}'><div class='tag mono'>{html.escape(tag)}</div>")
 
 
 def slide_photo(s, post, src):
     img = fit_cover(Image.open(src / s['src']), W, H, tuple(s.get('focus', (0.5, 0.5))))
-    return page(f"<img class='full' src='{data_uri(img)}'>")
+    lab = (f"<div style='position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(to top,rgba(14,12,10,.72),rgba(14,12,10,0))'></div>"
+           f"<div style='position:absolute;left:56px;right:56px;bottom:56px;font-size:36px;line-height:1.3;font-weight:400;color:#fff'>{html.escape(s['label'])}</div>") if s.get('label') else ''
+    return page(f"<img class='full' src='{data_uri(img)}'>{lab}")
 
 
 def slide_crop(s, post, src):
@@ -168,7 +179,7 @@ def slide_paper(s, post, src):
     img = fit_cover(im, iw, ih, tuple(s.get('focus', (0.5, 0.5))))
     top = 250
     inner = (edge_words(post, top=-120) + head(f"Журнал · {post['series']}") +
-             f"<div class='on mono kick' style='left:56px;top:140px'>{html.escape(s.get('kicker', post['series'] + ' · ' + post['num']))}</div>"
+             f"<div class='on mono kick' style='left:56px;top:140px'>{html.escape(s.get('kicker', post['series'] + ' · ' + post.get('num', '')))}</div>"
              f"<div class='on light' style='left:52px;top:176px;font-size:52px'>{html.escape(s.get('title', post['room']))}</div>"
              f"<img class='on' src='{data_uri(img)}' style='left:0;top:{top}px;width:{iw}px;height:{ih}px;object-fit:cover'>"
              f"<div class='on' style='left:56px;right:56px;top:{top + ih + 30}px;font-size:30px;line-height:1.34;font-weight:300;background:{PAPER}'>{html.escape(s.get('caption', ''))}</div>"
@@ -248,10 +259,133 @@ def slide_plan(s, post, src):
     return page(inner)
 
 
+def png_uri(path):
+    return 'data:image/png;base64,' + base64.b64encode(Path(path).read_bytes()).decode()
+
+
+def mln(v):
+    return str(Decimal(str(round(v, 6))).quantize(Decimal('0.01'), ROUND_HALF_UP)).replace('.', ',')
+
+
+def budget_line(post, upto, top, labels=False):
+    """Размерная линия на весь бюджет: набранные части винным, засечки на границах частей."""
+    b, w, left = post['budget'], 968, 56
+    total = sum(p['sum'] for p in b['parts']) + b['reserve']
+    x, out, got = 0, [], 0
+    edges = [0]
+    for i, p in enumerate(b['parts']):
+        nx = x + p['sum'] / total * w
+        if i < upto:
+            got += p['sum']
+            out.append(f"<div class='on' style='left:{left + x + 4:.1f}px;top:{top + 9}px;width:{nx - x - 8:.1f}px;height:{12 if i == upto - 1 else 8}px;margin-top:{0 if i == upto - 1 else 2}px;background:{ACCENT};opacity:{1 if i == upto - 1 else .45}'></div>")
+        x = nx; edges.append(x)
+    edges.append(w)
+    ticks = ''.join(f"<div class='on' style='left:{left + e - .75:.1f}px;top:{top}px;width:1.5px;height:30px;background:{INK}'></div>" for e in edges)
+    base = f"<div class='on' style='left:{left}px;top:{top + 14}px;width:{w}px;height:1.5px;background:{INK}'></div>"
+    lab = (f"<div class='on' style='left:{left}px;top:{top + 46}px;font-size:26px;font-weight:400;color:{ACCENT}'>Набралось {mln(got)} млн ₽</div>"
+           f"<div class='on' style='right:{W - left - w}px;top:{top + 46}px;font-size:26px;font-weight:300;color:{INK2}'>из {mln(total)} с резервом</div>")
+    return base + ''.join(out) + ticks + (lab if labels else '')
+
+
+def slide_price_cover(s, post, src):
+    """Цена внутри вопроса: «Переделать этот дом за / 21,76 млн ₽ / или построить новый?», ниже «Сейчас» и «Проект»."""
+    hh = 500
+    inner = (head(s.get('right', 'Реконструкция')) +
+             f"<div class='on light' style='left:52px;top:124px;font-size:64px;line-height:1.05'>{html.escape(s['title'])}</div>"
+             f"<div class='on light' style='left:46px;top:192px;font-size:160px;letter-spacing:-.05em;color:{ACCENT};white-space:nowrap'>{html.escape(s['price'])}</div>"
+             f"<div class='on light' style='left:52px;top:366px;font-size:64px;line-height:1.05'>{html.escape(s['question'])}</div>"
+             f"<img class='on' src='{png_uri(src / s['before'])}' style='left:0;top:424px;width:{W}px;height:{hh}px'>"
+             f"<img class='on' src='{png_uri(src / s['after'])}' style='left:0;top:842px;width:{W}px;height:{hh}px'>"
+             f"<div class='on' style='left:56px;top:508px;font-size:32px;font-weight:400'>Сейчас</div>"
+             f"<div class='on' style='left:56px;top:930px;font-size:32px;font-weight:400;color:{ACCENT}'>Проект</div>")
+    return page(inner)
+
+
+def slide_price_step(s, post, src):
+    n = s['part']; p = post['budget']['parts'][n - 1]
+    inner = (head(s.get('right', 'Реконструкция')) +
+             f"<div class='on' style='left:56px;top:126px;font-size:34px;font-weight:400;color:{ACCENT}'>{html.escape(p['name'])}</div>"
+             f"<div class='on light' style='left:48px;top:172px;font-size:148px;letter-spacing:-.05em;white-space:nowrap'>{mln(p['sum'])} <span style='font-size:72px;letter-spacing:-.03em'>млн ₽</span></div>"
+             f"<div class='on' style='left:56px;right:56px;top:342px;font-size:33px;line-height:1.32;font-weight:300'>{html.escape(s['text'])}</div>"
+             f"<img class='on' src='{png_uri(src / s['src'])}' style='left:0;top:{s.get('top', 500)}px;width:{W}px'>"
+             + budget_line(post, n, 1262, s.get('line_labels', False)))
+    return page(inner)
+
+
+def slide_pair(s, post, src):
+    ph = fit_cover(Image.open(src / s['photo']), W, 675, tuple(s.get('focus', (0.5, 0.5))))
+    inner = (f"<div class='on' style='left:0;top:675px;width:{W}px;height:675px;background:#D8D4CB'></div>"
+             f"<img class='on' src='{data_uri(ph)}' style='left:0;top:0;width:{W}px;height:675px'>"
+             f"<div class='on' style='left:56px;top:606px;font-size:34px;font-weight:500;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.6)'>Сейчас</div>"
+             f"<div class='on' style='left:56px;top:706px;font-size:34px;font-weight:500;color:{ACCENT}'>Проект</div>"
+             f"<img class='on' src='{png_uri(src / s['model'])}' style='left:0;top:675px;width:{W}px'>")
+    return page(inner)
+
+
+def slide_budget(s, post, src):
+    b = post['budget']; parts = b['parts']
+    total = sum(p['sum'] for p in parts) + b['reserve']
+    rows = sorted(parts, key=lambda p: -p['sum']) + [{'name': f"Резерв {b['reserve_pct']} %", 'sum': b['reserve'], 'r': 1}]
+    mx = max(p['sum'] for p in rows)
+    out, y = [], 306
+    for p in rows:
+        wd = p['sum'] / mx * 968
+        out.append(f"<div class='on' style='left:56px;top:{y}px;font-size:32px;font-weight:300'>{html.escape(p['name'])}</div>"
+                   f"<div class='on' style='right:56px;top:{y}px;font-size:32px;font-weight:400;font-variant-numeric:tabular-nums'>{mln(p['sum'])}</div>"
+                   f"<div class='on' style='left:56px;top:{y + 46}px;width:968px;height:1px;background:{RULE}'></div>"
+                   f"<div class='on' style='left:56px;top:{y + 43}px;width:{wd:.0f}px;height:7px;background:{RULE2 if p.get('r') else ACCENT}'></div>")
+        y += 92
+    inner = (head(s.get('right', 'Реконструкция')) +
+             f"<div class='on light' style='left:46px;top:134px;font-size:136px;letter-spacing:-.05em;white-space:nowrap'>{mln(total)} <span style='font-size:72px;letter-spacing:-.03em'>млн ₽</span></div>"
+             + ''.join(out) +
+             f"<div class='on light' style='left:52px;right:40px;top:{y + 88}px;font-size:92px;line-height:1.06;letter-spacing:-.045em;color:{ACCENT}'>{html.escape(s['question']).replace('|', '<br>')}</div>")
+    return page(inner)
+
+
+def slide_price_story(s, post, src):
+    sw, sh = 1080, 1920
+    inner = (f"<div style='position:absolute;left:64px;top:270px;font:600 34px/1 Plex,sans-serif;color:{BLUE}'>DGC<span style='font-weight:400;color:{INK}'>.Architects</span></div>"
+             f"<div class='light' style='position:absolute;left:60px;top:346px;font-size:74px;line-height:1.05'>{html.escape(s['title'])}</div>"
+             f"<div class='light' style='position:absolute;left:52px;top:426px;font-size:168px;letter-spacing:-.05em;color:{ACCENT};white-space:nowrap'>{html.escape(s['price'])}</div>"
+             f"<div class='light' style='position:absolute;left:60px;top:612px;font-size:74px;line-height:1.05'>{html.escape(s['question'])}</div>"
+             f"<img src='{png_uri(src / s['before'])}' style='position:absolute;left:0;top:700px;width:1080px'>"
+             f"<div style='position:absolute;left:64px;top:800px;font-size:36px;font-weight:400'>Сейчас</div>"
+             f"<img src='{png_uri(src / s['after'])}' style='position:absolute;left:0;top:1140px;width:1080px'>"
+             f"<div style='position:absolute;left:64px;top:1240px;font-size:36px;font-weight:400;color:{ACCENT}'>Проект</div>")
+    return page(inner, w=sw, h=sh), (sw, sh)
+
+
+def slide_house(s, post, src):
+    """Проект дома: план крупно слева, цифры колонкой справа, авторы внизу."""
+    pdir = Path(__file__).resolve().parent / 'plans'
+    meta = json.load(open(pdir / (s['plan'] + '.json'), encoding='utf-8'))
+    im = Image.open(pdir / (s['plan'] + '.png')).convert('RGB')
+    top, ph = 316, 900
+    pw = int(im.width * ph / im.height)
+    im = im.resize((pw * 2, ph * 2), Image.LANCZOS).resize((pw, ph), Image.LANCZOS)
+    buf = io.BytesIO(); im.save(buf, 'PNG')
+    ox = 56
+    labels = ''.join(f"<div class='on mono' style='left:{ox + fx * pw:.0f}px;top:{top + fy * ph:.0f}px;transform:translate(-50%,-50%);font-size:15px;"
+                     f"color:{ACCENT};white-space:nowrap;background:{PAPER};padding:1px 5px;letter-spacing:.02em'>{html.escape(n)}</div>" for n, fx, fy in meta['labels'])
+    cx = ox + pw + 28
+    cw = W - 56 - cx
+    facts = ''.join(f"<div class='on' style='left:{cx}px;top:{top + 10 + i * 118}px;width:{cw}px;height:118px;border-top:1px solid {INK}'>"
+                    f"<div class='mono' style='font-size:14px;color:{INK3};margin-top:12px'>{html.escape(k)}</div>"
+                    f"<div style='font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1.1;margin-top:8px;white-space:nowrap'>{html.escape(v)}</div></div>"
+                    for i, (k, v) in enumerate(s['facts']))
+    inner = (head(f"Журнал · {post['series']}") +
+             f"<div class='on mono kick' style='left:56px;top:140px'>{html.escape(s.get('kicker', 'План'))}</div>"
+             f"<div class='on light' style='left:50px;top:178px;font-size:96px'>{html.escape(post['room'])}</div>"
+             f"<img class='on' src='data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}' style='left:{ox}px;top:{top}px;width:{pw}px;height:{ph}px'>"
+             + labels + facts +
+             f"<div class='on mono ann' style='left:56px;top:{H - 74}px'>{html.escape(s.get('note', ''))}</div>")
+    return page(inner)
+
+
 def slide_story(s, post, src):
     sw, sh = 1080, 1920
     img = fit_cover(Image.open(src / s['src']), sw, sh, tuple(s.get('focus', (0.5, 0.5))))
-    top = html.escape(s.get('top', f"{post['series']} · {post['num']}"))
+    top = html.escape(s.get('top', f"{post['series']} · {post.get('num', '')}"))
     text = html.escape(s.get('text', ''))
     word = html.escape(post['series'].upper())
     inner = (f"<img class='full' src='{data_uri(img)}'>"
@@ -269,7 +403,8 @@ def slide_story(s, post, src):
 
 
 RENDER = {'cover': slide_cover, 'photo': slide_photo, 'crop': slide_crop, 'paper': slide_paper,
-          'materials': slide_materials, 'plan': slide_plan, 'story': slide_story}
+          'materials': slide_materials, 'plan': slide_plan, 'house': slide_house, 'story': slide_story,
+          'price_cover': slide_price_cover, 'price_step': slide_price_step, 'pair': slide_pair, 'budget': slide_budget, 'price_story': slide_price_story}
 
 
 def main():
@@ -298,7 +433,7 @@ def main():
             pg.evaluate('document.fonts.ready')
             pg.wait_for_timeout(150)
             png = pg.screenshot(type='png')
-            name = (f"story{i - len(post['slides']):02d}.jpg" if s['type'] == 'story' else f"{i:02d}.jpg")
+            name = (f"story{i - len(post['slides']):02d}.jpg" if s['type'].endswith('story') else f"{i:02d}.jpg")
             Image.open(io.BytesIO(png)).convert('RGB').save(out / name, 'JPEG', quality=92, subsampling=0)
             files.append(name)
             tmp.unlink()
