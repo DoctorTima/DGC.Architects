@@ -22,7 +22,7 @@ html,body{height:auto!important}
 #rk-static{max-width:760px;margin:0 auto;padding:32px 20px}
 </style>
 <div id="rk-static"><h1>Статьи</h1><ul><li><a href="/stati/vnutrennie-opory">Как взрастить новые внутренние опоры</a><p>Что делать, когда привычные опоры перестают работать, и как постепенно вырастить новые.</p></li><li><a href="/stati/blizost">Что такое близость и почему она может пугать?</a><p>Почему, как только отношения становятся теплее и глубже, внутри срабатывает стоп-кран.</p></li><li><a href="/stati/strah-terapii">Почему мы боимся терапии?</a><p>Страх идти к психологу — не слабость. Что на самом деле значит безопасность рядом с терапевтом.</p></li><li><a href="/stati/otkladyvaem-psihologa">Почему люди годами откладывают поход к психологу?</a><p>Гараж, винишко, гадалка — и почему терапевт не даёт готовых ответов.</p></li><li><a href="/stati/styd">Как же вам не стыдно? А что скажут люди?</a><p>Чем стыд отличается от вины и что делать, когда кажется, что все вокруг оценивают.</p></li><li><a href="/stati/trevoga">Про тревогу. Как себе помочь?</a><p>Как заметить тревогу, что можно сделать самому и когда пора к специалисту.</p></li><li><a href="/stati/introekty">Проглотил и не жужжу: что такое интроекты и почему они портят нам жизнь</a><p>«Мужчины не плачут», «стерпится — слюбится»: как чужие установки становятся нашими и как вернуть себе выбор.</p></li></ul></div>
-<x-dc>
+<script type="text/x-dc-template" id="rk-tpl"><x-dc>
 <div style="min-height:100vh; display:flex; flex-direction:column">
 <header style="position:sticky; top:0; z-index:40; background:#FBF1E1; border-bottom:1px solid #E8D9BF">
 <div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
@@ -133,7 +133,7 @@ html,body{height:auto!important}
 </div>
 </footer>
 </div>
-</x-dc>
+</x-dc></script>
 <script type="text/x-dc" data-dc-script>
 const ARTICLES = [{"slug": "vnutrennie-opory", "title": "Как взрастить новые внутренние опоры", "card": "Что делать, когда привычные опоры перестают работать, и как постепенно вырастить новые.", "topic": "o-sebe", "cat": "cheer", "bg": "#E3EDC2", "minutes": 3}, {"slug": "blizost", "title": "Что такое близость и почему она может пугать?", "card": "Почему, как только отношения становятся теплее и глубже, внутри срабатывает стоп-кран.", "topic": "otnosheniya", "cat": "wave", "bg": "#FFE0C2", "minutes": 2}, {"slug": "strah-terapii", "title": "Почему мы боимся терапии?", "card": "Страх идти к психологу — не слабость. Что на самом деле значит безопасность рядом с терапевтом.", "topic": "terapiya", "cat": "armchair", "bg": "#CBE68C", "minutes": 2}, {"slug": "otkladyvaem-psihologa", "title": "Почему люди годами откладывают поход к психологу?", "card": "Гараж, винишко, гадалка — и почему терапевт не даёт готовых ответов.", "topic": "terapiya", "cat": "diploma", "bg": "#FFE0C2", "minutes": 3}, {"slug": "styd", "title": "Как же вам не стыдно? А что скажут люди?", "card": "Чем стыд отличается от вины и что делать, когда кажется, что все вокруг оценивают.", "topic": "chuvstva", "cat": "think", "bg": "#E3EDC2", "minutes": 2}, {"slug": "trevoga", "title": "Про тревогу. Как себе помочь?", "card": "Как заметить тревогу, что можно сделать самому и когда пора к специалисту.", "topic": "chuvstva", "cat": "armchair", "bg": "#FFE0C2", "minutes": 2}, {"slug": "introekty", "title": "Проглотил и не жужжу: что такое интроекты и почему они портят нам жизнь", "card": "«Мужчины не плачут», «стерпится — слюбится»: как чужие установки становятся нашими и как вернуть себе выбор.", "topic": "o-sebe", "cat": "book", "bg": "#CBE68C", "minutes": 3}];
 const TOPICS = [{"id": "all", "name": "Все"}, {"id": "terapiya", "name": "О терапии"}, {"id": "chuvstva", "name": "Чувства"}, {"id": "otnosheniya", "name": "Отношения"}, {"id": "o-sebe", "name": "О себе"}];
@@ -258,7 +258,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script>(function(d){var b=d.body,x=d.querySelector('x-dc'),s=d.getElementById('rk-static');if(x)b.insertBefore(x,b.firstChild);if(s)s.remove();})(document);</script>
+<script>(function(d){var b=d.body,h=d.createElement('div'),s=d.getElementById('rk-static');h.innerHTML=d.getElementById('rk-tpl').textContent;b.insertBefore(h.firstElementChild,b.firstChild);if(s)s.remove();})(document);</script>
 <script src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/vendor/react.production.min.js"></script>
 <script src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/vendor/react-dom.production.min.js"></script>
 <script src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/support.js?v=1222"></script>
