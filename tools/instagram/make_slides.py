@@ -289,15 +289,15 @@ def budget_line(post, upto, top, labels=False):
 
 def slide_price_cover(s, post, src):
     """Цена внутри вопроса: «Переделать этот дом за / 21,76 млн ₽ / или построить новый?», ниже «Сейчас» и «Проект»."""
-    hh = 500
-    inner = (head(s.get('right', 'Реконструкция')) +
-             f"<div class='on light' style='left:52px;top:124px;font-size:64px;line-height:1.05'>{html.escape(s['title'])}</div>"
-             f"<div class='on light' style='left:46px;top:192px;font-size:160px;letter-spacing:-.05em;color:{ACCENT};white-space:nowrap'>{html.escape(s['price'])}</div>"
-             f"<div class='on light' style='left:52px;top:366px;font-size:64px;line-height:1.05'>{html.escape(s['question'])}</div>"
-             f"<img class='on' src='{png_uri(src / s['before'])}' style='left:0;top:424px;width:{W}px;height:{hh}px'>"
-             f"<img class='on' src='{png_uri(src / s['after'])}' style='left:0;top:842px;width:{W}px;height:{hh}px'>"
-             f"<div class='on' style='left:56px;top:508px;font-size:32px;font-weight:400'>Сейчас</div>"
-             f"<div class='on' style='left:56px;top:930px;font-size:32px;font-weight:400;color:{ACCENT}'>Проект</div>")
+    hh, m = 500, s.get('margin', 56)   # в сетке профиля 4:5 режется до 3:4: по 34 px с боков, поэтому margin 90
+    inner = (head(s.get('right', 'Реконструкция')).replace("class='head'", f"class='head' style='left:{m}px;right:{m}px'") +
+             f"<div class='on light' style='left:{m - 4}px;top:124px;font-size:64px;line-height:1.05'>{html.escape(s['title'])}</div>"
+             f"<div class='on light' style='left:{m - 10}px;top:192px;font-size:160px;letter-spacing:-.05em;color:{ACCENT};white-space:nowrap'>{html.escape(s['price'])}</div>"
+             f"<div class='on light' style='left:{m - 4}px;top:366px;font-size:64px;line-height:1.05'>{html.escape(s['question'])}</div>"
+             f"<img class='on' src='{png_uri(src / s['before'])}' style='left:{(m - 56) // 2}px;top:424px;width:{W}px;height:{hh}px'>"
+             f"<img class='on' src='{png_uri(src / s['after'])}' style='left:{(m - 56) // 2}px;top:842px;width:{W}px;height:{hh}px'>"
+             f"<div class='on' style='left:{m}px;top:508px;font-size:32px;font-weight:400'>Сейчас</div>"
+             f"<div class='on' style='left:{m}px;top:930px;font-size:32px;font-weight:400;color:{ACCENT}'>Проект</div>")
     return page(inner)
 
 
@@ -344,14 +344,14 @@ def slide_budget(s, post, src):
 
 def slide_price_story(s, post, src):
     sw, sh = 1080, 1920
-    inner = (f"<div style='position:absolute;left:64px;top:270px;font:600 34px/1 Plex,sans-serif;color:{BLUE}'>DGC<span style='font-weight:400;color:{INK}'>.Architects</span></div>"
-             f"<div class='light' style='position:absolute;left:60px;top:346px;font-size:74px;line-height:1.05'>{html.escape(s['title'])}</div>"
-             f"<div class='light' style='position:absolute;left:52px;top:426px;font-size:168px;letter-spacing:-.05em;color:{ACCENT};white-space:nowrap'>{html.escape(s['price'])}</div>"
-             f"<div class='light' style='position:absolute;left:60px;top:612px;font-size:74px;line-height:1.05'>{html.escape(s['question'])}</div>"
-             f"<img src='{png_uri(src / s['before'])}' style='position:absolute;left:0;top:700px;width:1080px'>"
-             f"<div style='position:absolute;left:64px;top:800px;font-size:36px;font-weight:400'>Сейчас</div>"
-             f"<img src='{png_uri(src / s['after'])}' style='position:absolute;left:0;top:1140px;width:1080px'>"
-             f"<div style='position:absolute;left:64px;top:1240px;font-size:36px;font-weight:400;color:{ACCENT}'>Проект</div>")
+    inner = (f"<div style='position:absolute;left:64px;top:300px;font:600 34px/1 Plex,sans-serif;color:{BLUE}'>DGC<span style='font-weight:400;color:{INK}'>.Architects</span></div>"
+             f"<div class='light' style='position:absolute;left:60px;top:376px;font-size:74px;line-height:1.05'>{html.escape(s['title'])}</div>"
+             f"<div class='light' style='position:absolute;left:52px;top:456px;font-size:168px;letter-spacing:-.05em;color:{ACCENT};white-space:nowrap'>{html.escape(s['price'])}</div>"
+             f"<div class='light' style='position:absolute;left:60px;top:642px;font-size:74px;line-height:1.05'>{html.escape(s['question'])}</div>"
+             f"<img src='{png_uri(src / s['before'])}' style='position:absolute;left:0;top:726px;width:1080px'>"
+             f"<div style='position:absolute;left:64px;top:826px;font-size:36px;font-weight:400'>Сейчас</div>"
+             f"<img src='{png_uri(src / s['after'])}' style='position:absolute;left:0;top:1160px;width:1080px'>"
+             f"<div style='position:absolute;left:64px;top:1260px;font-size:36px;font-weight:400;color:{ACCENT}'>Проект</div>")
     return page(inner, w=sw, h=sh), (sw, sh)
 
 
@@ -383,6 +383,7 @@ def slide_house(s, post, src):
 
 
 def slide_story(s, post, src):
+    # верхние ~250 px закрывает строка аккаунта в Instagram: логотип и текст только ниже
     sw, sh = 1080, 1920
     img = fit_cover(Image.open(src / s['src']), sw, sh, tuple(s.get('focus', (0.5, 0.5))))
     top = html.escape(s.get('top', f"{post['series']} · {post.get('num', '')}"))
@@ -391,8 +392,8 @@ def slide_story(s, post, src):
     inner = (f"<img class='full' src='{data_uri(img)}'>"
              f"<div style='position:absolute;right:-30px;top:-60px;writing-mode:vertical-rl;white-space:nowrap;font-family:Dela,sans-serif;font-size:250px;line-height:1;"
              f"color:transparent;-webkit-text-stroke:1.6px rgba(255,255,255,.42)'>{word} {word}</div>"
-             f"<div style='position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(to bottom,rgba(18,14,10,.45),rgba(18,14,10,0))'></div>"
-             f"<div style='position:absolute;left:64px;top:120px;font:600 30px/1 Plex,sans-serif;color:#fff'>DGC<span style='font-weight:400'>.Architects</span></div>"
+             f"<div style='position:absolute;left:0;right:0;top:0;height:440px;background:linear-gradient(to bottom,rgba(18,14,10,.5),rgba(18,14,10,0))'></div>"
+             f"<div style='position:absolute;left:64px;top:270px;font:600 32px/1 Plex,sans-serif;color:#fff;text-shadow:0 1px 16px rgba(0,0,0,.6)'>DGC<span style='font-weight:400'>.Architects</span></div>"
              f"<div style='position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(to top,rgba(18,14,10,.74),rgba(18,14,10,0))'></div>"
              f"<div class='mono' style='position:absolute;left:68px;bottom:560px;font-size:24px;color:rgba(255,255,255,.92)'>{top}</div>"
              f"<div class='light' style='position:absolute;left:62px;right:72px;bottom:430px;font-size:112px;color:#fff'>{html.escape(post['room'])}</div>"
