@@ -1052,6 +1052,7 @@ class Component extends DCLogic {
     document.addEventListener('keydown', this._onKey);
     document.addEventListener('toggle', this._onToggle, true);
     this.setupMotion();
+    this.openFromLink();
     if (LIVE_API) {
       this.loadLive();
       this._onVis = () => { if (document.visibilityState === 'visible' && Date.now() - this.state.liveAt > 180000) this.loadLive(true); };
@@ -1087,6 +1088,24 @@ class Component extends DCLogic {
     const list = this._hero || [];
     this._hero = [];
     list.forEach((a, i) => this.run(a, base + i * 90));
+  }
+  // Ссылка с другой страницы: /#zapis или /?spec=korchagina#zapis.
+  // Страницу рисует скрипт, поэтому браузер сам к якорю не прокручивает: делаем это здесь и поправляем, пока догружаются фото.
+  openFromLink() {
+    try { const q = new URLSearchParams(location.search).get('spec'); if (q && SPECIALISTS.some(x => x.id === q)) this.selectSpecialist(q); } catch (e) {}
+    const id = (location.hash || '').slice(1);
+    if (!id || id === 'top' || this.state.splash) return;
+    try { const nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.type === 'back_forward') return; } catch (e) {}
+    let stop = false, n = 0;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, () => { stop = true; }, { once: true, passive: true }));
+    const waits = [80, 200, 400, 700, 1200];
+    const go = () => {
+      if (stop) return;
+      const el = document.getElementById(id);
+      if (el && Math.abs(el.getBoundingClientRect().top - 88) > 6) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (n < waits.length) setTimeout(go, waits[n++]);
+    };
+    requestAnimationFrame(go);
   }
   setupMotion() {
     this.prepHero();

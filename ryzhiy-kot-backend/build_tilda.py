@@ -20,6 +20,9 @@ os.makedirs(OUT, exist_ok=True)
 
 HOME, LIST = '/', '/stati'
 ART = lambda slug: '/stati/' + slug          # адрес отдельной статьи
+SPEC_SLUG = {'korchagina': 'mariya-korchagina', 'khokhryakova': 'yuliya-khokhryakova', 'tuvaykina': 'olga-tuvaykina',
+             'zyatchenkov': 'aleksandr-zyatchenkov', 'molchanova': 'elena-molchanova', 'novikova': 'mariya-novikova', 'rogover': 'yuliya-rogover'}
+SPEC = lambda s: '/specialisty/' + SPEC_SLUG[s['id']]
 
 
 def read(name):
@@ -148,6 +151,7 @@ def home_static(arts):
             o += [spec_html(s) for s in SEO['specs']]
         if tag == 'h2' and sec == 'stati':
             o.append('<ul>' + ''.join(f'<li><a href="{ART(a["slug"])}">{esc(a["title"])}</a></li>' for a in arts) + f'</ul><p><a href="{LIST}">Все статьи</a></p>')
+    o.append('<ul>' + ''.join(f'<li><a href="{SPEC(s)}">{esc(s["short"])}</a></li>' for s in SEO['specs']) + '</ul>')
     return '<div id="rk-static">' + ''.join(o) + '</div>\n'
 
 
@@ -170,6 +174,17 @@ def home_ld():
     return jsonld(org, {'@type': 'FAQPage', 'mainEntity': faq})
 
 
+def patch_home(t, sc):
+    assert "get('spec')" in sc      # /?spec=korchagina#zapis — запись сразу к этому специалисту
+    n = '<nav aria-label="Статьи" style="display:flex; flex-direction:column; gap:4px">'
+    assert t.count(n) == 1
+    link = 'style="color:#FBF1E1; font-size:16px; text-decoration:none; min-height:36px; display:flex; align-items:center" style-hover="text-decoration:underline"'
+    col = ('<nav aria-label="Специалисты" style="display:flex; flex-direction:column; gap:4px">\n<p style="margin:0 0 6px; font-size:14px; color:#E8D9BF">Специалисты</p>\n'
+           + '\n'.join(f'<a href="{SPEC(s)}" {link}>{esc(s["short"])}</a>' for s in SEO['specs']) + '\n</nav>\n')
+    return t.replace(n, col + n), sc
+
+
+t, sc = patch_home(t, sc)
 _ps = read('statya.html')
 arts, _ = json.JSONDecoder().raw_decode(_ps, _ps.index('const ARTICLES = ') + len('const ARTICLES = '))
 write('home.txt', block(h, absolutize(t), absolutize(sc), home_static(arts), home_ld()))
@@ -239,6 +254,108 @@ for a in arts:
     write(fn, block(ph, absolutize(tp), absolutize(s), plain(a), jsonld(ld, crumbs(('Главная', '/'), ('Статьи', LIST), (a['title'], ART(a['slug']))))))
     pages.append(dict(file=fn, alias=ART(a['slug']).strip('/'), name='Статья: ' + a.get('short', a['title']),
                       title=a['title'] + ' — «Рыжий кот», Раменское', descr=a['card']))
+
+# ---------- Каждый специалист — отдельная страница ----------
+def fio(s):
+    p = s['name'].split()
+    return ' '.join(p[1:] + p[:1])                      # «Мария Евгеньевна Корчагина»
+
+
+def job(s):
+    """Чем занимается — для заголовка: без «руководитель центра», «супервизор» и т. п."""
+    keep = [x.strip().lower() for x in s['role'].split(',')]
+    keep = [x for x in keep if x.endswith(('психолог', 'гештальт-терапевт'))]
+    return ', '.join(keep[:2])
+
+
+def dative(s):
+    n = s['short'].split()[0]
+    return n + 'у' if n == 'Александр' else re.sub('а$', 'е', re.sub('я$', 'и', n))
+
+
+HEAD = lt[:lt.index('</header>') + 9]
+HEAD = HEAD.replace('<a href="stati.html" aria-current="page" style="font-size:16px; font-weight:500; color:#1F3A2A; padding:10px 0; text-underline-offset:6px; text-decoration:underline"',
+                    '<a href="stati.html" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px"').replace(' aria-current="page"', '')
+FOOT = lt[lt.index('</main>'):]
+ul = lambda xs: '<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; font-size:16px">' + ''.join(f'<li style="text-wrap:pretty">{esc(x)}</li>' for x in xs) + '</ul>'
+box = lambda h_, body: f'<div style="display:flex; flex-direction:column; gap:10px">\n<h2 style="margin:0; font-size:20px; line-height:1.2; font-weight:500">{esc(h_)}</h2>\n{body}\n</div>\n'
+
+
+def spec_page(s, i):
+    pr = [v['price'] for v in s['services']]
+    price = ('от ' if len(pr) > 1 else '') + NB(min(pr)) + ' ₽'
+    online = any('Онлайн' in v['formats'] for v in s['services'])
+    book = f'/?spec={s["id"]}#zapis'
+    facts = [('С кем', s['who']), ('Формат', 'Очно и онлайн' if online else 'Очно')] + ([('Опыт', s['experience'])] if s.get('experience') else []) + [('Стоимость', price)]
+    photo = f'assets/photos/spec-{s["id"]}.jpg'
+    btn = 'display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:14px 22px; border-radius:16px; font-size:17px; font-weight:500; text-decoration:none; color:#1F3A2A;'
+    hero = f"""<main id="rc-main" style="flex:1; padding-bottom:clamp(56px,8vw,112px)">
+<div style="max-width:1280px; margin:0 auto; padding:clamp(24px,4vw,48px) clamp(16px,4vw,40px) 0; display:flex; flex-direction:column; gap:clamp(28px,4vw,48px)">
+<nav aria-label="Хлебные крошки">
+<ol style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; font-size:15px; color:#635A45">
+<li><a href="index.html" style="color:#635A45; text-underline-offset:3px">Главная</a></li>
+<li aria-hidden="true">/</li>
+<li><a href="index.html#specialisty" style="color:#635A45; text-underline-offset:3px">Специалисты</a></li>
+<li aria-hidden="true">/</li>
+<li aria-current="page">{esc(s['short'])}</li>
+</ol>
+</nav>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(24px,4vw,64px); align-items:center">
+<div style="border-radius:28px; overflow:hidden; background:{'#E3EDC2' if i % 2 else '#FFE0C2'}">
+<img src="{photo}" alt="{esc(s['short'])} — {esc(job(s))} в Раменском" width="900" height="720" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:5 / 4; object-fit:cover">
+</div>
+<div style="display:flex; flex-direction:column; gap:20px; min-width:0">
+<div style="display:flex; flex-direction:column; gap:10px">
+<p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">{esc(s['role'])} · Раменское</p>
+<h1 style="margin:0; font-size:clamp(34px,4.2vw,56px); line-height:1.06; font-weight:500; letter-spacing:-0.02em; text-wrap:balance">{esc(fio(s))}</h1>
+</div>
+<ul aria-label="Направления" style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px">{''.join(f'<li style="padding:5px 12px; border-radius:999px; background:#E3EDC2; font-size:14px; font-weight:500">{esc(x)}</li>' for x in s['tags'])}</ul>
+<p style="margin:0; max-width:34em; font-size:clamp(17px,1.4vw,20px); line-height:1.5; text-wrap:pretty">{esc(s['lead'])}</p>
+<dl style="margin:0; display:flex; flex-direction:column; font-size:16px">
+{''.join(f'<div style="display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid #E8D9BF"><dt style="flex:none; color:#635A45">{k}</dt><dd style="margin:0; text-align:right; font-weight:500; text-wrap:pretty">{esc(v)}</dd></div>' for k, v in facts)}
+</dl>
+<div style="display:flex; flex-wrap:wrap; gap:12px">
+<a href="{book}" style="{btn} background:#FF8A3D; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться к {dative(s)} <span aria-hidden="true">↗</span></a>
+<a href="index.html#specialisty" style="{btn} border:1.5px solid #1F3A2A" style-hover="background:#E3EDC2">Все специалисты</a>
+</div>
+</div>
+</div>
+"""
+    left = box('Образование', ul(s['education'])) + (box('Подход и методы', ul(s['methods'])) if s['methods'] else '') + (box('Специализации', ul(s['specializations'])) if s['specializations'] else '')
+    if s.get('about'):
+        left += box('О себе', '\n'.join(f'<p style="margin:0; font-size:16px; line-height:1.55; text-wrap:pretty">{esc(x)}</p>' for x in s['about']))
+    right = box(s['topicsTitle'], ul(s['topics']))
+    if s.get('notWith'):
+        right += f'<div style="display:flex; flex-direction:column; gap:6px; padding:14px 16px; border-radius:14px; background:#FBF1E1"><h2 style="margin:0; font-size:16px; font-weight:500">Не работает с</h2><p style="margin:0; font-size:15px; color:#635A45; text-wrap:pretty">{esc(s["notWith"])}</p></div>\n'
+    rows = ''.join(f'<div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; padding:10px 0; border-bottom:1px solid #E8D9BF"><span style="display:flex; flex-direction:column"><span style="font-size:16px; font-weight:500">{esc(v["name"])}</span><span style="font-size:14px; color:#635A45">{esc(" и ".join(v["formats"]).capitalize())} · {v["duration"]} минут</span></span><span style="font-size:18px; font-weight:600; white-space:nowrap">{NB(v["price"])} ₽</span></div>' for v in s['services'])
+    notes = ''.join(f'<p style="margin:8px 0 0; font-size:14px; color:#635A45; text-wrap:pretty">{esc(s[k])}</p>' for k in ('location', 'rules', 'prepay') if s.get(k))
+    right += f'<div style="display:flex; flex-direction:column; padding:18px 20px; border-radius:18px; background:#FFFDF8"><h2 style="margin:0 0 4px; font-size:20px; font-weight:500">Услуги и стоимость</h2>{rows}{notes}</div>\n'
+    col = 'style="display:flex; flex-direction:column; gap:28px; min-width:0"'
+    detail = f'<section style="background:#E3EDC2; border-radius:28px; padding:clamp(20px,3.5vw,48px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:32px clamp(28px,4vw,64px)">\n<div {col}>\n{left}</div>\n<div {col}>\n{right}</div>\n</section>\n'
+    others = ''.join(f'<li style="display:flex"><a href="{SPEC(o)}" style="flex:1; display:flex; align-items:center; gap:14px; padding:12px; border-radius:20px; background:#FFFDF8; border:1px solid #E8D9BF; color:#1F3A2A; text-decoration:none; transition:border-color 200ms ease" style-hover="border-color:#1F3A2A"><img src="assets/photos/spec-{o["id"]}.jpg" alt="" width="900" height="720" loading="lazy" style="flex:none; width:88px; height:72px; object-fit:cover; border-radius:12px"><span style="display:flex; flex-direction:column; gap:2px; min-width:0"><span style="font-size:17px; line-height:1.2; font-weight:500">{esc(o["short"])}</span><span style="font-size:14px; line-height:1.3; color:#635A45">{esc(o["role"])}</span></span></a></li>\n' for o in SEO['specs'] if o is not s)
+    more = f'<section aria-labelledby="h-more" style="display:flex; flex-direction:column; gap:20px">\n<h2 id="h-more" style="margin:0; font-size:clamp(24px,2.6vw,34px); line-height:1.15; font-weight:500; letter-spacing:-0.015em">Другие специалисты центра</h2>\n<ul style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:14px">\n{others}</ul>\n</section>\n</div>\n'
+    return HEAD + '\n\n' + hero + detail + more + FOOT
+
+
+# у страницы специалиста нет своей логики, нужно только меню: берём класс списка статей без статей
+ls3 = re.sub(r'const ARTICLES = \[.*?\];\n', 'const ARTICLES = [];\n', ls, count=1, flags=re.S).replace("const ARTICLE_URL = 'statya.html';", "const ARTICLE_URL = '';")
+assert 'const ARTICLES = [];' in ls3
+for i, s in enumerate(SEO['specs']):
+    mins = [v['price'] for v in s['services']]
+    title = f'{s["short"]} — {job(s)} в Раменском, «Рыжий кот»'
+    descr = f'{s["role"]}. {s["who"]}. ' + ('Очно в Раменском и онлайн' if any('Онлайн' in v['formats'] for v in s['services']) else 'Очно в Раменском') + f', {"от " if len(mins) > 1 else ""}{NB(min(mins))} ₽. Темы, образование, запись.'
+    ld = {'@type': 'Person', 'name': fio(s), 'jobTitle': s['role'], 'description': s['lead'], 'knowsAbout': s['tags'],
+          'image': BASE + f'assets/photos/spec-{s["id"]}.jpg',
+          'worksFor': {'@type': 'ProfessionalService', 'name': 'Психологический центр «Рыжий кот», Раменское',
+                       'address': {'@type': 'PostalAddress', 'addressLocality': 'Раменское', 'addressRegion': 'Московская область', 'addressCountry': 'RU'}}}
+    if SITE_URL:
+        ld['url'] = SITE_URL + SPEC(s)
+    static = ('<div id="rk-static">' + spec_html(s).replace(f'<h3>{esc(s["name"])}</h3>', f'<h1>{esc(fio(s))}</h1>', 1).replace('h4>', 'h2>')
+              + f'<p><a href="/?spec={s["id"]}#zapis">Записаться к {dative(s)}</a></p><h2>Другие специалисты центра</h2><ul>'
+              + ''.join(f'<li><a href="{SPEC(o)}">{esc(o["short"])}</a></li>' for o in SEO['specs'] if o is not s) + '</ul></div>\n')
+    fn = f'sp-{s["id"]}.txt'
+    write(fn, block(lh, absolutize(spec_page(s, i)), absolutize(ls3), static, jsonld(ld, crumbs(('Главная', '/'), ('Специалисты', '/#specialisty'), (s['short'], SPEC(s))))))
+    pages.append(dict(file=fn, alias=SPEC(s).strip('/'), name='Специалист: ' + s['short'], title=title, descr=descr))
 
 open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8').write(json.dumps(pages, ensure_ascii=False, indent=1))
 for p in pages:
