@@ -182,7 +182,7 @@ body.only-urgent .sec + .sec { border-top: 1px solid var(--rule); }
 .contacts li { padding: 8px 0; border-bottom: 1px solid var(--rule); display: flex; }
 .contacts a { word-break: break-word; overflow-wrap: anywhere; }
 .contacts .mono { width: 100px; flex: none; color: var(--ink-3); padding-top: 3px; }
-@media (max-width: 480px) { .contacts .mono { width: 80px; } }
+@media (max-width: 480px) { .contacts .mono { width: 80px; } .contacts a { font-size: 15px; } }
 .fallback { margin: 6px 0 22px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule-2); color: var(--ink-2); font-size: 15px; }
 .next { margin: 40px 0 0; }
 .next ol { margin: 0; padding: 0 0 0 22px; color: var(--ink-2); }

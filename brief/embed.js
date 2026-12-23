@@ -66,12 +66,13 @@
     var who = f.querySelector('input[type="text"]');
     if (who) who.value = p.title.replace(/[^А-Яа-яЁёA-Za-z ]/g, ''); // поле «Имя» в Тильде принимает только буквы
     area.value = p.summary;
+    // имена полей только латиницей: поля с русскими именами Тильда молча отбрасывает
     p.sections.forEach(function (s) {
       var h = document.createElement('input');
       h.type = 'hidden';
       h.className = 'dgc-extra';
-      h.name = s.name;
-      h.value = s.text;
+      h.name = 'Blok_' + parseInt(s.name, 10);
+      h.value = s.name.toUpperCase() + '\n\n' + s.text;
       f.appendChild(h);
     });
     btn.click();
