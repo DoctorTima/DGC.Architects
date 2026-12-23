@@ -12,6 +12,7 @@
   if (!B || !root) return;
 
   var DEFER = B.defer || 'Решите вы';
+  var SEND = typeof window.DGC_BRIEF_SEND === 'function' ? window.DGC_BRIEF_SEND : null; // страница Тильды: ответы уходят заявкой
   var KEY = 'dgc-brief:' + B.id + ':v' + (B.version || 1);
   var doc = document;
   var state = { a: {}, view: '', sentAt: 0 };
@@ -357,7 +358,7 @@
   var sendWrap = el('div', 'wrap');
   sendWrap.appendChild(el('p', 'sec-num mono', 'Финал'));
   sendWrap.appendChild(el('h2', '', 'Отправка ответов'));
-  sendWrap.appendChild(el('p', 'sec-lead', 'Приложите картинки, если есть, и отправьте нам ответы одним файлом. Можно частями: позже допишете и отправите ещё раз.'));
+  sendWrap.appendChild(el('p', 'sec-lead', SEND ? 'Нажмите «Отправить», и ответы сразу придут нам. Можно частями: позже допишете и отправите ещё раз.' : 'Приложите картинки, если есть, и отправьте нам ответы одним файлом. Можно частями: позже допишете и отправите ещё раз.'));
   var summary = el('div', 'summary');
   var missing = el('div', 'missing');
   sendWrap.appendChild(summary);
@@ -365,7 +366,7 @@
 
   var picsBox = el('div', 'pics');
   picsBox.appendChild(el('h3', '', 'Картинки'));
-  picsBox.appendChild(el('p', '', B.picsText || 'Интерьеры, которые нравятся и не нравятся. Подпишите под каждой, что в ней главное. Картинки никуда не загружаются: они уйдут вместе с ответами, когда вы нажмёте «Отправить».'));
+  picsBox.appendChild(el('p', '', (SEND && B.picsTextChat) || B.picsText || 'Интерьеры, которые нравятся и не нравятся. Подпишите под каждой, что в ней главное. Картинки никуда не загружаются: они уйдут вместе с ответами, когда вы нажмёте «Отправить».'));
   var fileBtn = el('label', 'btn file-btn');
   fileBtn.appendChild(doc.createTextNode('Добавить картинки'));
   var fileInput = el('input');
@@ -373,7 +374,7 @@
   fileInput.accept = 'image/*';
   fileInput.multiple = true;
   fileBtn.appendChild(fileInput);
-  picsBox.appendChild(fileBtn);
+  if (!SEND) picsBox.appendChild(fileBtn);
   var thumbs = el('div', 'thumbs');
   picsBox.appendChild(thumbs);
   sendWrap.appendChild(picsBox);
@@ -417,7 +418,7 @@
   sendBox.appendChild(el('h3', '', 'Отправить'));
   var sentNote = el('p', '');
   sendBox.appendChild(sentNote);
-  sendBox.appendChild(el('p', '', 'На телефоне кнопка «Отправить» откроет меню «Поделиться»: выберите Telegram, WhatsApp или почту и чат с нами. На компьютере файл с ответами скачается — пришлите его нам любым удобным способом.'));
+  sendBox.appendChild(el('p', '', SEND ? 'Ответы нужны нам только для вашего проекта. Если отправка не сработает, скачайте файл и пришлите его в Telegram.' : 'На телефоне кнопка «Отправить» откроет меню «Поделиться»: выберите Telegram, WhatsApp или почту и чат с нами. На компьютере файл с ответами скачается — пришлите его нам любым удобным способом.'));
   var act = el('div', 'actions');
   function actBtn(label, cls, fn) {
     var b = el('button', 'btn ' + (cls || ''), label);
@@ -426,7 +427,7 @@
     act.appendChild(b);
     return b;
   }
-  actBtn('Отправить', 'primary', share);
+  var sendBtn = actBtn('Отправить', 'primary', SEND ? sendForm : share);
   actBtn('Скопировать текст', '', function () { copy(buildText()); });
   actBtn('Скачать файл', '', function () { download(makeFile(buildText())); toast('Файл с ответами скачан'); });
   actBtn('Сохранить PDF', 'quiet', printAnswers);
@@ -668,6 +669,40 @@
     download(file);
     copy(text, true);
     showFallback();
+  }
+  function sectionText(s) {
+    var L = [];
+    s.qs.forEach(function (q) {
+      var lines = answerLines(q);
+      if (lines.length) L.push(q.id + ' ' + q.q + '\n→ ' + lines.join('\n→ '));
+    });
+    return L.join('\n\n');
+  }
+  function sendForm() {
+    var c = counts();
+    if (!c.done) { toast('Пока нет ни одного ответа'); return; }
+    var secs = [];
+    B.sections.forEach(function (s) { var t = sectionText(s); if (t) secs.push({ name: s.n + ' ' + s.title, text: t }); });
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Отправляем…';
+    SEND({
+      title: 'Опросный лист, ' + lcFirst(B.object),
+      summary: 'Отвечено ' + c.done + ' из ' + allQs.length + ' · ' + ddmm(new Date()) + ' в ' + hhmm(new Date()),
+      sections: secs
+    }, function (ok) {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Отправить';
+      if (ok) {
+        markSent();
+        fallbackBox.hidden = false;
+        fallbackBox.textContent = 'Ответы у нас, спасибо! Если захотите что-то дополнить, допишите и отправьте ещё раз.';
+        return;
+      }
+      download(makeFile(buildText()));
+      copy(buildText(), true);
+      fallbackBox.hidden = false;
+      fallbackBox.textContent = 'Отправить не получилось. Мы скачали файл с ответами и скопировали текст: пришлите что-то одно нам в Telegram. Ответы сохранены, можно попробовать ещё раз.';
+    });
   }
   function printAnswers() {
     var c = counts();
