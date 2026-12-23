@@ -11,6 +11,7 @@
   var root = document.getElementById('app');
   if (!B || !root) return;
 
+  var DEFER = B.defer || 'Решите вы';
   var KEY = 'dgc-brief:' + B.id + ':v' + (B.version || 1);
   var doc = document;
   var state = { a: {}, view: '', sentAt: 0 };
@@ -180,7 +181,7 @@
     w.appendChild(h);
     var dim = el('div', 'dim mono');
     dim.appendChild(el('i'));
-    dim.appendChild(el('span', '', allQs.length + ' ' + plural(allQs.length, 'вопрос', 'вопроса', 'вопросов') + ' · 30–40 минут'));
+    dim.appendChild(el('span', '', allQs.length + ' ' + plural(allQs.length, 'вопрос', 'вопроса', 'вопросов') + (B.time ? ' · ' + B.time : '')));
     dim.appendChild(el('i'));
     w.appendChild(dim);
     var intro = el('div', 'intro');
@@ -188,20 +189,20 @@
     w.appendChild(intro);
 
     var facts = el('div', 'facts');
-    B.facts.forEach(function (f) {
+    (B.facts || []).forEach(function (f) {
       var d = el('div', 'fact');
       d.appendChild(el('span', 'mono', f[0]));
       d.appendChild(doc.createTextNode(f[1]));
       facts.appendChild(d);
     });
-    w.appendChild(facts);
+    if (facts.firstChild) w.appendChild(facts);
 
     var bring = el('div', 'bring');
     bring.appendChild(el('h2', '', 'Что пригодится'));
     var ul = el('ul');
-    B.bring.forEach(function (b) { ul.appendChild(el('li', '', b)); });
+    (B.bring || []).forEach(function (b) { ul.appendChild(el('li', '', b)); });
     bring.appendChild(ul);
-    w.appendChild(bring);
+    if (ul.firstChild) w.appendChild(bring);
 
     var act = el('div', 'actions');
     var start = el('button', 'btn primary');
@@ -216,9 +217,9 @@
     urg.appendChild(el('b', '', String(urgentQs.length)));
     urg.addEventListener('click', function () { go('urgent'); });
     act.appendChild(start);
-    act.appendChild(urg);
+    if (B.urgentStart) act.appendChild(urg);
     w.appendChild(act);
-    w.appendChild(el('p', 'small', 'Срочные — вопросы про сливы, трубы, окна и проводку. Их нужно решить до стройки.'));
+    if (B.urgentStart) w.appendChild(el('p', 'small', 'Срочные — вопросы про сливы, трубы, окна и проводку. Их нужно решить до стройки.'));
     v.appendChild(w);
     views.start = v;
     main.appendChild(v);
@@ -277,7 +278,7 @@
     if (q.urgent) hd.appendChild(el('span', 'q-flag mono', 'До стройки'));
     var defer = el('button', 'q-defer');
     defer.type = 'button';
-    defer.textContent = 'Решите вы';
+    defer.textContent = DEFER;
     defer.setAttribute('aria-pressed', r && r.d ? 'true' : 'false');
     defer.addEventListener('click', function () {
       var x = rec(q.id);
@@ -356,7 +357,7 @@
   var sendWrap = el('div', 'wrap');
   sendWrap.appendChild(el('p', 'sec-num mono', 'Финал'));
   sendWrap.appendChild(el('h2', '', 'Отправка ответов'));
-  sendWrap.appendChild(el('p', 'sec-lead', 'Проверьте, всё ли заполнено, приложите картинки и отправьте нам ответы одним файлом. Отправлять можно частями: всё сохранится, позже допишете и отправите ещё раз.'));
+  sendWrap.appendChild(el('p', 'sec-lead', 'Приложите картинки, если есть, и отправьте нам ответы одним файлом. Можно частями: позже допишете и отправите ещё раз.'));
   var summary = el('div', 'summary');
   var missing = el('div', 'missing');
   sendWrap.appendChild(summary);
@@ -364,7 +365,7 @@
 
   var picsBox = el('div', 'pics');
   picsBox.appendChild(el('h3', '', 'Картинки'));
-  picsBox.appendChild(el('p', '', 'Интерьеры, которые нравятся и не нравятся, фото вещей, которые переезжают, вид из окон. Подпишите под каждой, что в ней главное. Картинки никуда не загружаются: они уйдут вместе с ответами, когда вы нажмёте «Отправить».'));
+  picsBox.appendChild(el('p', '', B.picsText || 'Интерьеры, которые нравятся и не нравятся. Подпишите под каждой, что в ней главное. Картинки никуда не загружаются: они уйдут вместе с ответами, когда вы нажмёте «Отправить».'));
   var fileBtn = el('label', 'btn file-btn');
   fileBtn.appendChild(doc.createTextNode('Добавить картинки'));
   var fileInput = el('input');
@@ -536,7 +537,7 @@
     missing.innerHTML = '';
     missing.hidden = !miss.length;
     if (miss.length) {
-      missing.appendChild(el('p', '', 'Срочные вопросы без ответа: ' + miss.length + ' из ' + urgentQs.length + '. Их лучше закрыть до стройки, можно ответом «Решите вы».'));
+      missing.appendChild(el('p', '', 'Срочные вопросы без ответа: ' + miss.length + ' из ' + urgentQs.length + '. Их лучше решить до стройки.'));
       miss.forEach(function (q) {
         var a = el('a', 'mono', q.id);
         a.href = '#' + q.sec.view + '/' + q.id;
@@ -558,7 +559,7 @@
       if (sel && sel.length) out.push((g.label ? g.label + ': ' : '') + sel.join('; '));
     });
     if (r.t && r.t.replace(/\s+/g, '')) out.push(r.t.trim());
-    if (r.d) out.push('Решите вы');
+    if (r.d) out.push(DEFER);
     return out;
   }
   function buildText() {

@@ -103,6 +103,7 @@ h1 em { font-style: normal; color: var(--ink-3); }
 .bring li::before { content: ""; position: absolute; left: 0; top: 18px; width: 14px; height: 1px; background: var(--ink); }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; }
+.intro + .actions { margin-top: 32px; }
 .actions > * { margin: 0 12px 12px 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; font: 500 13px/1.2 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); background: transparent; color: var(--ink); transition: background-color .18s var(--ease), color .18s var(--ease); }
 .btn:hover { background: var(--ink); color: var(--paper); }
@@ -181,6 +182,7 @@ body.only-urgent .sec + .sec { border-top: 1px solid var(--rule); }
 .contacts li { padding: 8px 0; border-bottom: 1px solid var(--rule); display: flex; }
 .contacts a { word-break: break-word; overflow-wrap: anywhere; }
 .contacts .mono { width: 100px; flex: none; color: var(--ink-3); padding-top: 3px; }
+@media (max-width: 480px) { .contacts .mono { width: 80px; } }
 .fallback { margin: 6px 0 22px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule-2); color: var(--ink-2); font-size: 15px; }
 .next { margin: 40px 0 0; }
 .next ol { margin: 0; padding: 0 0 0 22px; color: var(--ink-2); }
