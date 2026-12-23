@@ -64,7 +64,7 @@
     var old = f.querySelectorAll('.dgc-extra');
     for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
     var who = f.querySelector('input[type="text"]');
-    if (who) who.value = p.title;
+    if (who) who.value = p.title.replace(/[^А-Яа-яЁёA-Za-z ]/g, ''); // поле «Имя» в Тильде принимает только буквы
     area.value = p.summary;
     p.sections.forEach(function (s) {
       var h = document.createElement('input');
