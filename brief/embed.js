@@ -49,7 +49,7 @@
     function end(ok) {
       if (finished) return;
       finished = true;
-      clearTimeout(timer);
+      clearInterval(timer);
       f.removeEventListener('tildaform:aftersuccess', yes);
       f.removeEventListener('tildaform:aftererror', no);
       done(ok);
@@ -58,7 +58,13 @@
     function no() { end(false); }
     f.addEventListener('tildaform:aftersuccess', yes);
     f.addEventListener('tildaform:aftererror', no);
-    var timer = setTimeout(no, 25000);
+    // ждём 25 секунд; пока открыто окно «Я не робот», время не идёт
+    var left = 25;
+    var timer = setInterval(function () {
+      if (document.getElementById('tildaformcaptchabox')) { left = 25; return; }
+      left -= 1;
+      if (left <= 0) end(false);
+    }, 1000);
 
     // Все ответы идут одним текстом в большое поле формы.
     // Добавить свои поля скриптом нельзя: Тильда молча отбрасывает поля, которых нет в блоке формы.
