@@ -291,6 +291,15 @@
     qt.id = a.id + '-t';
     a.appendChild(qt);
     if (q.hint) a.appendChild(el('p', 'q-hint', q.hint));
+    if (q.link) {
+      var lp = el('p', 'q-link');
+      var la = el('a', '', q.link[0]);
+      la.href = q.link[1];
+      la.target = '_blank';
+      la.rel = 'noopener';
+      lp.appendChild(la);
+      a.appendChild(lp);
+    }
 
     q.groups.forEach(function (g, gi) {
       var box = el('div', 'g');
@@ -546,7 +555,7 @@
     if (!r) return out;
     q.groups.forEach(function (g, gi) {
       var sel = r.g[gi];
-      if (sel && sel.length) out.push((g.label ? g.label + ': ' : '') + sel.join(', '));
+      if (sel && sel.length) out.push((g.label ? g.label + ': ' : '') + sel.join('; '));
     });
     if (r.t && r.t.replace(/\s+/g, '')) out.push(r.t.trim());
     if (r.d) out.push('Решите вы');
