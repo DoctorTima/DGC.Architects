@@ -60,21 +60,13 @@
     f.addEventListener('tildaform:aftererror', no);
     var timer = setTimeout(no, 25000);
 
-    // одна тема — одно поле заявки: так ответы легче читать
-    var old = f.querySelectorAll('.dgc-extra');
-    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    // Все ответы идут одним текстом в большое поле формы.
+    // Добавить свои поля скриптом нельзя: Тильда молча отбрасывает поля, которых нет в блоке формы.
     var who = f.querySelector('input[type="text"]');
     if (who) who.value = p.title.replace(/[^А-Яа-яЁёA-Za-z ]/g, ''); // поле «Имя» в Тильде принимает только буквы
-    area.value = p.summary;
-    // имена полей только латиницей: поля с русскими именами Тильда молча отбрасывает
-    p.sections.forEach(function (s) {
-      var h = document.createElement('input');
-      h.type = 'hidden';
-      h.className = 'dgc-extra';
-      h.name = 'Blok_' + parseInt(s.name, 10);
-      h.value = s.name.toUpperCase() + '\n\n' + s.text;
-      f.appendChild(h);
-    });
+    area.value = p.summary + '\n\n' + p.sections.map(function (x) {
+      return '==== ' + x.name.toUpperCase() + ' ====\n\n' + x.text;
+    }).join('\n\n');
     btn.click();
   };
 
