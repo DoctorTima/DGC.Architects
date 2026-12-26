@@ -1,5 +1,5 @@
 // POSAD: страница. 3D — отдельный модуль; если он не запустился, визуализации и планы остаются.
-const V = '202612261310';
+const V = '202612261312';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches, COARSE = matchMedia('(pointer: coarse)').matches;
 
