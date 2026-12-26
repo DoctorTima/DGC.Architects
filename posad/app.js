@@ -1,5 +1,5 @@
 // POSAD: страница. 3D — отдельный модуль; если он не запустился, визуализации и планы остаются.
-const V = '202612261305';
+const V = '202612261310';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches, COARSE = matchMedia('(pointer: coarse)').matches;
 
@@ -60,14 +60,16 @@ $$('.pl').forEach((p) => { const on = (k) => $$('[data-k]', p).forEach((e) => e.
   };
   const place = (A) => { if (A.mode !== 'orbit') return; const W = stage.clientWidth, used = [];
     const pts = [...tags.children].map((d) => [d, A.project(d._p[0], d._p[1], d._p[2])]);
-    if (layer === 't-obj') for (const [, p] of pts) used.push([p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9]);
+    if (layer === 't-obj') for (const [, p] of pts) used.push([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]);
     pts.forEach(([d, p], i) => {
       if (d.className[0] === 'h') { // the label goes to the free side of its point; with no free side only the point stays
         const w = d._w || (d._w = d.firstChild.offsetWidth + 16), h = d._h || (d._h = d.firstChild.offsetHeight / 2 + 1), first = d._l === undefined ? !!d._left : d._l;
-        const box = (l) => l ? [p[0] - w, p[1] - h, p[0] - 10, p[1] + h] : [p[0] + 10, p[1] - h, p[0] + w, p[1] + h];
-        const bad = (l) => { const q = box(l); return q[0] < 4 || q[2] > W - 4 || used.some((u, k) => k !== i && q[0] < u[2] && q[2] > u[0] && q[1] < u[3] && q[3] > u[1]); };
-        let l = first, off = false; if (bad(l)) { if (!bad(!l)) l = !l; else off = !d.classList.contains('on'); }
-        if (l !== d._l) { d._l = l; d.classList.toggle('l', l); } if (off !== d._o) { d._o = off; d.classList.toggle('nt', off); } if (!off && p[2]) used.push(box(l)); }
+        const box = (l, y) => l ? [p[0] - w, p[1] + y - h, p[0] - 10, p[1] + y + h] : [p[0] + 10, p[1] + y - h, p[0] + w, p[1] + y + h];
+        const bad = (l, y) => { const q = box(l, y); return q[0] < 4 || q[2] > W - 4 || used.some((u, k) => k !== i && q[0] < u[2] && q[2] > u[0] && q[1] < u[3] && q[3] > u[1]); };
+        const y0 = d._y || 0, hit = [[first, y0], [first, 0], [!first, 0], [first, 13], [first, -13], [!first, 13], [!first, -13]].find((q) => !bad(q[0], q[1]));
+        const off = !hit && !d.classList.contains('on'), l = hit ? hit[0] : first, y = hit ? hit[1] : 0;
+        if (y !== y0) { d._y = y; d.firstChild.style.marginTop = y + 'px'; }
+        if (l !== d._l) { d._l = l; d.classList.toggle('l', l); } if (off !== d._o) { d._o = off; d.classList.toggle('nt', off); } if (!off && p[2]) used.push(box(l, y)); }
       d.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)'; d.style.visibility = p[2] ? 'visible' : 'hidden'; });
     for (const l of dims.querySelectorAll('line')) { const a = A.project(l._q[0][0], l._q[0][1], .5), b = A.project(l._q[1][0], l._q[1][1], .5); l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]); l._q[2].setAttribute('cx', a[0]); l._q[2].setAttribute('cy', a[1]); l._q[3].setAttribute('cx', b[0]); l._q[3].setAttribute('cy', b[1]); } };
   const start = async (force) => { if (started) return; started = true; if (!env.gl2) return fail(); if (env.lite && !force) { started = false; say('Включить макет', () => { ld.innerHTML = '<span>Макет загружается</span><i><b></b></i>'; start(true); }); return; }
