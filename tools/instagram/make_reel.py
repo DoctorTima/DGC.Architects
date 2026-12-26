@@ -9,6 +9,8 @@ JSON: {"hook": "...", "outro": "...", "series": "Ваби-саби",
 тогда "hook_full"/"hook_until" — до какой секунды крючок виден полностью и когда он ушёл,
 "outro_from" — с какой секунды выходит финальная надпись, "xfade" — [до удара, после удара] для растворения.
 Звук подкладывается отдельно (beat_cuts.py --mux).
+"still": true — по правилам монтажа 25.12: без наезда, прямые склейки, титр стоит и меняется со склейкой,
+бегущие слова неподвижны, сверху лёгкое зерно. У сцены можно задать "box" [x0, y0, x1, y1] — крупный план.
 """
 import argparse, io, json, subprocess, tempfile
 from pathlib import Path
@@ -77,11 +79,18 @@ def main():
     spec = json.load(open(a.spec, encoding='utf-8'))
     sec, fade = spec.get('sec', 1.9), spec.get('fade', 0.35)
     src = Path(a.src)
-    # кадры с запасом 8 % под наезд
+    still = bool(spec.get('still'))
+    k_m = 1.0 if still else 1.08   # запас 8 % под наезд, в still не нужен
     bases = []
     for sc in spec['scenes']:
-        im = fit_cover(Image.open(src / sc['src']).convert('RGB'), int(W * 1.08), int(H * 1.08), tuple(sc.get('focus', (0.5, 0.5))))
+        im = Image.open(src / sc['src']).convert('RGB')
+        if 'box' in sc:
+            im = im.crop(tuple(sc['box']))
+        im = fit_cover(im, int(W * k_m), int(H * k_m), tuple(sc.get('focus', (0.5, 0.5))))
         bases.append(cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR))
+    rng = np.random.default_rng(7)
+    grain = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.7) for _ in range(6)]
+    grain = [g / g.std() * float(spec.get('grain', 2.2)) for g in grain]
     from playwright.sync_api import sync_playwright
     with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
         br = p.chromium.launch(executable_path=a.chrome, args=['--allow-file-access-from-files'])
@@ -108,6 +117,8 @@ def main():
 
         def frame_of(i, t):  # t — 0..1 внутри сцены, плавный наезд 1.0 → 1.07
             base = bases[i]
+            if still:
+                return base
             t = min(1.0, max(0.0, t))
             s = 1.0 / 1.08 * (1.0 + 0.07 * t)
             M = np.float32([[s * 1.0, 0, 0], [0, s * 1.0, 0]])
@@ -125,6 +136,8 @@ def main():
             return frame_of(i, (tf - bounds[i]) / (bounds[i + 1] - bounds[i]))
 
         def label_alpha(i, tf):
+            if still:
+                return 0.0 if (i == 0 and tf < hook_until) else 1.0
             if i == 0:
                 return 0.0 if tf < hook_until else min(1.0, (tf - hook_until) / 0.2)
             return min(1.0, max(0.0, (tf - bounds[i]) / 0.3))
@@ -141,13 +154,17 @@ def main():
                     pa = comp(scene_img(j - 1, tf), labels[j - 1], label_alpha(j - 1, min(tf, bounds[j] - 1e-6)))
                     pb = comp(scene_img(j, tf), labels[j], label_alpha(j, tf))
                     img = cv2.addWeighted(pa, 1 - k, pb, k, 0)
-            off = int(f * 2.2) % H  # бегущие слова: медленно вверх
+            off = 0 if still else int(f * 2.2) % H  # бегущие слова: медленно вверх
             eb, ea = edge_full
             img = comp(img, (eb[off:off + H], ea[off:off + H]))
             if tf < hook_until:  # крючок в начале
-                img = comp(img, hook, 1.0 if tf < hook_full else 1 - (tf - hook_full) / (hook_until - hook_full))
+                img = comp(img, hook, 1.0 if (still or tf < hook_full) else 1 - (tf - hook_full) / (hook_until - hook_full))
             if tf >= outro_from:
-                img = comp(img, outro, min(1.0, (tf - outro_from) / 0.27))
+                img = comp(img, outro, 1.0 if still else min(1.0, (tf - outro_from) / 0.27))
+            if still:  # лёгкое живое зерно, сильнее в средних тонах
+                g = grain[f % 6]
+                lum = img.astype(np.float32).mean(axis=2, keepdims=True) / 255.0
+                img = np.clip(img.astype(np.float32) + g[..., None] * (0.35 + 2.6 * lum * (1 - lum)), 0, 255).astype(np.uint8)
             ff.stdin.write(img.tobytes())
         ff.stdin.close(); ff.wait()
     print(a.out)
