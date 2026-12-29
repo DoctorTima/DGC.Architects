@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMBRA. Задание в картинках</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EFEEEA">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="UMBRA. Задание в картинках">
+<meta property="og:description" content="DGC.Architects · план дома, мебель, материалы и свет по ответам из опросного листа">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--bg:#EFEEEA;--ink:#1D1C1A;--mut:#69655E;--line:#CFCCC4;--card:#F8F7F4;--wine:#8C2D3E;--glow:#F0B566;--night:#1B1815}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%}
+h1{font-weight:300;font-size:clamp(44px,8vw,84px);line-height:.95;letter-spacing:-.02em}
+h2{font-weight:300;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h3{font-weight:500;font-size:16px;line-height:1.3}
+.w{max-width:1280px;margin:auto;padding-inline:max(4vw,16px)}.mono{font:400 13px/1.45 "IBM Plex Mono",ui-monospace,monospace;color:var(--mut)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--ink);border-radius:0;min-height:44px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}a{color:inherit;text-underline-offset:3px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.nss{vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}.top a{text-decoration:none}.top nav a{text-decoration:underline;text-decoration-color:var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,44px);align-items:end;padding-bottom:clamp(28px,4vw,56px)}
+.hero p.l{font-size:clamp(18px,2.1vw,22px);line-height:1.4;font-weight:300;margin:18px 0 20px;max-width:32em}
+.seg{display:flex;flex-wrap:wrap;gap:0}.seg button{margin:0 -1px -1px 0}
+.hero .mono{margin-top:14px;max-width:44ch}
+#plan .r{cursor:pointer}#plan .r .hov{opacity:0;transition:opacity .15s}#plan .r:hover .hov,#plan .r:focus-visible .hov{opacity:1}#plan .r:focus{outline:none}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<div class="w top"><a href="https://dgcarh.com">DGC.Architects</a><nav><a href="#room">Комнаты</a><a href="#mat">Материалы</a><a href="#light">Свет</a><a href="#ask">Вопросы</a></nav></div>
+<header class="w hero" id="plan-top">
+ <div>
+  <h1>UMBRA</h1>
+  <p class="l">Дом Евгения и Марии, 92 м². Живут вдвоём, постоянно. Светлые стены, тёмная кухня, тёплая тёмная спальня. Уютно, без лишних деталей и без единого точечного светильника.</p>
+  <div class="seg" id="modes" role="group" aria-label="Что показать на плане"><button data-m="pics" aria-pressed="true">Картинки</button><button data-m="furn" aria-pressed="false">Мебель</button><button data-m="ask" aria-pressed="false">Вопросы</button></div>
+  <p class="mono" id="hint">Нажмите на комнату: откроются примеры, мебель и задача.</p>
+ </div>
+ <div id="plan"></div>
+</header>
+
+<style>
+#room{background:var(--card);padding-block:clamp(28px,4vw,56px)}
+.chips{display:flex;gap:0;overflow-x:auto;margin-bottom:26px;padding-bottom:6px}.chips button{flex:none;margin-right:-1px;padding:8px 13px;font-size:15px}
+.rh{display:flex;justify-content:space-between;align-items:end;gap:10px 32px;flex-wrap:wrap;margin-bottom:22px}.rh p{font-size:19px;font-weight:300;line-height:1.4;max-width:40em;margin-top:10px}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.pic{position:relative}.pic img{width:100%}
+.dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:500 14px/1 "IBM Plex Sans",sans-serif;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.dot.n,.k.n{background:var(--wine);color:#fff}.dot.q,.k.q{background:var(--glow);color:var(--ink)}
+.keys li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.k{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;background:#fff;box-shadow:0 0 0 1px var(--ink)}
+.keys small{display:block;font-size:13px;color:var(--mut)}.keys .n small{color:var(--wine)}
+.th{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding:2px 2px 6px}.th button{flex:none;width:64px;height:78px;padding:0;border:1px solid transparent;position:relative;background:none}
+.th img{width:100%;height:100%;object-fit:cover}.th button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}.th .off img{opacity:.38}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.mini img{width:100%;height:clamp(70px,10vw,130px);object-fit:cover}
+.none{border:1px dashed var(--mut);padding:22px;font-size:17px;line-height:1.45}
+.pl .seg{margin-bottom:12px}#fit{background:var(--bg);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#fit .p{cursor:grab;touch-action:none}#fit .p.lock{cursor:default;touch-action:auto}#fit .p:focus{outline:none}
+.bar{border-top:1px solid var(--wine);margin-top:12px;font-size:13px;line-height:1.5;text-align:center;position:relative}.bar::before,.bar::after{content:'';position:absolute;top:-5px;height:9px;border-left:1px solid var(--wine);left:0}.bar::after{left:auto;right:0}
+#fl{margin-top:26px}#fl:empty{display:none}#fl ol{margin-top:8px;columns:2 250px;column-gap:28px}#fl li{break-inside:avoid}#fl button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);padding:9px 0;font-size:15px;line-height:1.35}#fl b{color:var(--wine);font-weight:500}#fl button[aria-pressed=true]{background:#E4DDCF;color:var(--ink)}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px}.fb #pn{flex:1 1 220px;font-size:15px;line-height:1.35}.fb button{font-size:15px;padding:6px 14px}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px clamp(18px,3vw,40px);margin-top:34px}
+.todo h3{padding-bottom:9px;border-bottom:1px solid var(--ink)}.todo li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.38}.todo .bad h3{color:var(--wine);border-color:var(--wine)}
+@media(max-width:1000px){.rg{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="room"><div class="w">
+ <div class="chips" id="chips" role="group" aria-label="Комнаты"></div>
+ <div class="rh"><div><h2 id="rn"></h2><p id="rg"></p></div><span class="mono" id="rs"></span></div>
+ <div class="rg"><div><div id="pics"></div><div id="fl"></div></div><div class="pl" id="pl"></div></div>
+ <div class="todo" id="todo"></div>
+</div></section>
+
+<style>
+#mat{padding-block:clamp(36px,5vw,72px)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;margin:22px 0 34px}.sw img{width:100%;aspect-ratio:3/4;object-fit:cover}
+#sw2 img{aspect-ratio:3/2}.sw figcaption{padding:10px 10px 0 0;font-size:15px;line-height:1.35}.sw small{display:block;color:var(--mut);font-size:13px}
+.no{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:14px}.no li{font-weight:300;font-size:clamp(22px,3.4vw,34px);line-height:1.2;color:var(--wine);text-decoration:line-through;text-decoration-thickness:1px}
+</style>
+<section id="mat"><div class="w">
+ <h2>Матовое, тёплое, природное</h2>
+ <h3 style="margin-top:26px">Кухня-гостиная и весь дом</h3><div class="sw" id="sw1"></div>
+ <h3>Спальня: сочетание от Марии, 27 декабря</h3><div class="sw" id="sw2"></div>
+ <h3>Не нравится</h3><ul class="no"><li>глянец</li><li>много декора</li><li>яркие цвета</li><li>явное золото</li><li>серый «офисный» вид</li><li>точечный свет</li></ul>
+</div></section>
+
+<style>
+#light{background:var(--night);color:#F3EDE3;padding-block:clamp(36px,5vw,72px)}#light .mono{color:#B9AFA1}
+.lg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,44px);align-items:start}
+.lg ul{margin-top:20px}.lg li{padding:10px 0;border-top:1px solid #453E36;line-height:1.4}.lg b{font-weight:500;color:var(--glow)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:#D9CFC1}.leg span{display:flex;align-items:center;gap:8px}.leg svg{width:26px;height:18px}
+@media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="light"><div class="w lg">
+ <div><h2>Свет спрятан или висит. Точек в потолке нет</h2>
+  <ul><li><b>Кухня-гостиная.</b> Подвесы над островом и столом, люстра, скрытые линии.</li><li><b>Спальня.</b> Подвесы у кровати, люстра, скрытые линии. Ночью подсвечен путь в санузел.</li><li><b>Санузлы.</b> Подсветка зеркала и ниш.</li><li><b>Тамбур и холл.</b> Только скрытый свет.</li><li><b>Выключатели.</b> Тумблеры или безрамочные клавиши, включать из двух мест.</li><li><b>Розетки.</b> Низкие для уборки в каждой комнате, выдвижной блок в острове, у окон и ёлки под гирлянды, линия для электромобиля.</li><li><b>Климат и шторы.</b> Настенные кондиционеры в спальне и кухне-гостиной. Там же плотные шторы и лён на электроприводе.</li></ul></div>
+ <div><div id="lp"></div><div class="leg" id="leg"></div><p class="mono" style="margin-top:12px">Места светильников и кондиционеров черновые, розетки показаны по ответам.</p></div>
+</div></section>
+
+<style>
+#ask{padding-block:clamp(36px,5vw,72px)}.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:34px clamp(20px,4vw,56px);margin-top:26px}
+.qg h3{padding-bottom:10px;border-bottom:1px solid var(--ink)}.qg li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.42}
+.qn{width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:500}.qn.c{background:var(--ink)}
+details{margin-top:44px;border-block:1px solid var(--ink)}summary{cursor:pointer;padding:16px 0;font-size:18px}
+.ans{columns:2 340px;column-gap:44px;padding-bottom:20px}.ans div{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.ans b{display:block;font-weight:500}
+footer{padding-block:20px 40px}
+</style>
+<section id="ask"><div class="w">
+ <h2>План обещан заказчикам до 31 декабря. Что для него нужно узнать</h2>
+ <div class="qg"><div><h3>У Human House, архитектор Альберт</h3><ol id="q1"></ol></div><div><h3>У Евгения и Марии</h3><ol id="q2"></ol></div></div>
+ <details><summary>Все ответы из опросника, 34 из 35</summary><div class="ans" id="ans"></div></details>
+</div></section>
+<footer class="w mono">Ответы от 27.12.2026, 13:01. Примеры Мария прислала в группу 21–27 декабря. Размеры — по эскизу Human House от 21.11.2026, чистовые. Страница внутренняя, заказчикам не отправляем.</footer>
+
+<script>{
+const GEO={"w380":[[[13240,2433],[13620,2433],[13620,-380],[11895,-380],[11895,0],[13240,0]],[[13240,7615],[12370,7615],[12370,7995],[13620,7995],[13620,5183],[13240,5183]],[[10145,0],[10145,-380],[7320,-380],[7320,0]],[[9620,7995],[9620,7615],[8120,7615],[8120,7995]],[[4870,-380],[4870,295],[4370,295],[4370,675],[5250,675],[5250,0],[6495,0],[6495,-380]],[[6370,7995],[6370,7615],[4870,7615],[4870,7995]],[[2495,7995],[3995,7995],[3995,7615],[2495,7615]],[[1745,0],[2615,0],[2615,675],[3370,675],[3370,295],[2995,295],[2995,-380],[1745,-380]],[[-380,-380],[-380,7995],[745,7995],[745,7615],[0,7615],[0,0],[870,0],[870,-380]]],"w120":[[[8660,4615],[8660,7615],[8780,7615],[8780,4495],[6630,4495],[6630,4615]],[[5130,3115],[4710,3115],[4710,3235],[6270,3235],[6270,3115],[5250,3115],[5250,1775],[8660,1775],[8660,1795],[8780,1795],[8780,0],[8660,0],[8660,1655],[5250,1655],[5250,1565],[5130,1565]],[[7930,3115],[7070,3115],[7070,3235],[8780,3235],[8780,3115],[8050,3115],[8050,1775],[7930,1775]],[[3230,4715],[3350,4715],[3350,4615],[5590,4615],[5590,7615],[5710,7615],[5710,4615],[5830,4615],[5830,4495],[3350,4495],[3350,4265],[3230,4265]],[[5250,765],[5250,675],[5130,675],[5130,765]],[[1720,3115],[1720,3235],[3230,3235],[3230,3465],[3350,3465],[3350,3115],[2735,3115],[2735,675],[2615,675],[2615,3115]],[[3230,7615],[3350,7615],[3350,5515],[3230,5515]],[[920,3115],[0,3115],[0,3235],[920,3235]],[[8710,2040],[8780,2040],[8780,1795],[8710,1795]],[[8780,3115],[8780,2740],[8710,2740],[8710,3115]]]};
+const $=i=>document.getElementById(i);
+/* ---------- комнаты: x0,y0,x1,y1 в мм, ось Y вверх ---------- */
+const RM={
+r10:{num:10,n:'Кухня-гостиная',r:[8800,20,13220,7595],a:'33,48',g:'Готовят каждый день, принимают редко. Главное здесь остров, стол и большой диван перед телевизором.',
+ want:['Скруглённый остров: столешница и ящики, без мойки и плиты','Фасады без ручек: серо-бежевые матовые или графит с деревом','Верхних шкафов нет, только открытые полки с подсветкой для бокалов','Большой двухдверный встроенный холодильник, духовой шкаф, СВЧ, кофемашина, винный шкаф, индукция, посудомойка 45 см','Телевизор и большой диван. Музыка и кинотеатр не нужны'],
+ idea:['Открыть нишу кладовой под холодильник: 1300 мм как раз на две секции по 600','Духовой шкаф, СВЧ, кофемашину и винный шкаф собрать в две колонны слева от окна','Балки оставить деревянными, свет пустить вдоль них'],
+ no:['Споты с фото потолка','Камин: в эскизе его нет','Полированный пол'],
+ chk:['Окно над мойкой начинается на 0,85 м, столешница его перекроет','«Дерево внизу, светлый верх» спорит с отказом от верхних шкафов','Кабель к острову заложить до стяжки']},
+r6:{num:6,n:'Спальня',r:[20,3255,3210,7595],a:'13,84',g:'Тёплая и тёмная, с одной сильной стеной за изголовьем.',
+ want:['Кровать 200','Телевизор и туалетный столик','Подвесы у кровати, люстра, скрытый свет','Полная темнота: плотные шторы и лён, электропривод','Ночная подсветка пути в санузел, выключатель всего света у кровати','Настенный кондиционер'],
+ idea:['Тёмная только стена за кроватью, остальные три светлые и фактурные','Изголовье из тёплой коричневой кожи, кровать низкая и мягкая','Бордовый бархат оставить для подушек или пуфа'],
+ no:['Споты, они есть почти на всех фото','Золотые прожилки и пятна','Глянцевый пол'],
+ chk:['Для телевизора остаётся глухая стена 2080 мм, он встанет не по центру кровати','От кровати до стены с телевизором около 940 мм']},
+r7:{num:7,n:'Санузел хозяев',r:[3370,4635,5570,7595],a:'6,51',g:'Планировка утверждена: ванна под окном, отдельный душ, одна раковина. Меняются детали.',
+ want:['Рифлёная стена, ниши и зеркало с подсветкой','Скамья в душе','Каменная столешница, тумба подвесная','Ванна и унитаз белые, раковину можно под камень','Напольный смеситель у ванны','Полотенцесушитель, тёплый пол. Хранить полотенца, косметику и бытовую химию'],
+ idea:['Один камень на весь санузел, рифлёная только стена душа','Светильники и смесители в матовой латуни'],
+ no:['Окно в потолке','Споты','Тёмная ванна с первой картинки'],
+ chk:['Трубы под напольный смеситель заложить до стяжки','Стеклоблоки утверждены, но на новых фото везде стекло','Скамья в душе 900 × 900: проверить, сколько останется места']},
+r4:{num:4,n:'Санузел у входа',r:[5270,1795,7910,3095],a:'3,43',g:'Гостевой и рабочий: помыться после сада, принять родственников.',
+ want:['Душ нужен','Раковина и унитаз','Подсветка зеркала и ниш'],idea:['Те же материалы, что в санузле хозяев, но проще'],no:['Точечный свет'],chk:['Ширина всего 1300 мм','Примеров нет, попросить у Марии']},
+r2:{num:2,n:'Тамбур',r:[2755,695,5110,3095],a:'5,65',g:'Шкаф слева, банкетка и зеркало справа, ключи у двери. Так написали сами.',
+ want:['Один шкаф по левой стене, не на всю длину','Слева от входной двери место для ключей и мелочей','Справа банкетка и зеркало','Верхняя одежда, зонты, сумки','Входную дверь подобрать под интерьер','Только скрытый свет'],
+ idea:['Шкаф 1800 мм вровень с проёмом в холл'],no:['Шкафы вдоль двух стен, как в эскизе'],chk:['Дверь котельной открывается в тамбур: под банкетку остаётся 1530 мм','Примеров нет']},
+r9:{num:9,n:'Холл',r:[3370,3255,8800,4475],a:'6,62',g:'Проход между всеми комнатами. Мебели нет, работают стены и свет.',
+ want:['Только скрытый свет','Включать из двух мест','Низкая розетка для уборки'],idea:['Одна световая линия во всю длину, 5,4 м'],no:['Споты и бра'],chk:['В потолке люк на чердак 1200 × 600 мм, его нужно спрятать','Примеров нет']},
+r5:{num:5,n:'Гардеробная',r:[20,20,2595,3095],a:'7,92',g:'«Много вещей». Хранение по двум стенам и зеркало в рост на двери.',
+ want:['Зеркало в рост на двери','Место для гладильной доски, чемоданов и пылесоса','Много одежды'],idea:['Две линии шкафов по 3 м, проход около 1,4 м'],no:['Точечный свет'],chk:['Окно в торце: ткани нужна защита от солнца','Примеров нет']},
+r8:{num:8,n:'Комната 8',r:[5730,4635,8640,7595],a:'8,61',g:'Гости приезжают редко, поэтому в остальное время это спортзал.',
+ want:['Диван-кровать','Место для спорта','Гости: родственники, 2–4 человека'],idea:['Складной или настенный тренажёр, чтобы диван раскладывался'],no:['Точечный свет'],chk:['Какие тренажёры и какого размера','Рабочее место: из дома работают, а стол нигде не назван','Примеров нет']},
+r3:{num:3,n:'Котельная',r:[5270,20,8640,1635],a:'5,44',g:'Котёл, стирка и сушка в одной комнате.',
+ want:['Стиральная машина','Место сушить бельё'],idea:['Сушка на потолке: стены заняты окном и дверью'],no:[],chk:['Размеры котла и бойлера узнать у инженера','Сушильную машину не просили, уточнить']},
+r12:{num:12,n:'Кладовая',r:[8070,1795,8710,3095],a:'0,83',g:'Просили место для запасов еды, но 0,8 м² для этого мало.',
+ want:['Запасы еды'],idea:['Отдать нишу кухне, а запасы убрать в выдвижные секции колонн'],no:[],chk:['Согласны ли заказчики убрать кладовую']},
+rt:{num:0,n:'Терраса',r:[8660,7995,13620,10495],a:'12,4',g:'Только зона отдыха. Стол, гриль и уличную кухню не отметили.',
+ want:['Зона отдыха','Розетки и свет'],idea:['Низкий диван и два кресла, стол небольшой'],no:['Гриль и уличная кухня'],chk:['Вывод на розетки и свет до отделки фасада']}
+};
+const ORDER=['r10','r6','r7','r2','r5','r8','r4','r9','r3','r12','rt'];
+/* ---------- картинки: точки [x%, y%, y|n|q, текст, пояснение] ---------- */
+const IM={
+k6:['Полки вместо верхних шкафов',[[65,37,'y','Открытые полки с подсветкой','для бокалов и стаканов'],[22,34,'y','Графит с деревом, без ручек'],[62,48,'y','Ниша с подсветкой'],[56,61,'n','Деревянная стойка у острова','не отметили']]],
+k7:['Серо-бежевая матовая кухня',[[11,40,'y','Матовые фасады без ручек'],[31,41,'y','Ниша с подсветкой'],[79,38,'y','Высокие полки с подсветкой'],[51,31,'y','Подвесы над островом'],[38,87,'n','Подсветка острова снизу','не отметили']]],
+k1:['Остров со скруглённым углом',[[38,84,'y','Скруглённый остров'],[71,83,'y','Винный шкаф','просили, но в острове хотят только ящики'],[44,36,'q','Подвесы над островом','нужны, хрусталь спорит с «без лишних деталей»']]],
+k3:['Длинный остров из камня',[[60,66,'y','Серо-бежевые матовые фасады'],[36,45,'y','Подвесы над островом'],[14,68,'n','Весь остров под камень','не отметили']]],
+k2:['Дерево внизу, светлый верх',[[30,38,'q','Светлые верхние шкафы','фасады отметили, но верхних шкафов не хотят'],[47,30,'y','Подвесы над островом'],[68,70,'n','Каменный остров целиком','не отметили']]],
+k4:['Тёмная кухня с островом-столом',[[34,50,'y','Ниша с подсветкой'],[84,60,'n','Остров переходит в стол','не отметили']]],
+k5:['Минимализм, картинка нейросети',[[71,43,'y','Подсветка рабочей зоны'],[42,31,'y','Подвесы над островом'],[74,68,'n','Весь остров под камень','не отметили']]],
+c3:['Потолок с балками',[[71,9,'y','Свет вдоль балок'],[52,76,'y','Большой мягкий диван'],[36,10,'n','Споты'],[52,65,'n','Камин','в эскизе нет']]],
+c1:['Светлые скаты, дубовые балки',[[66,18,'y','Балки по светлому потолку'],[78,62,'y','Большой диван'],[56,8,'n','Споты'],[30,40,'q','Скат круче нашего','у нас 12°']]],
+s1:['Микроцемент и кожа',[[33,33,'y','Подвесы у кровати'],[78,47,'y','Кожаное изголовье'],[52,41,'y','Свет над изголовьем'],[56,22,'y','Тёплая фактурная стена']]],
+s2:['Камень и орех',[[55,32,'y','Рваный камень с подсветкой'],[76,40,'y','Деревянные панели'],[44,80,'y','Низкая мягкая кровать'],[88,7,'n','Споты']]],
+s3:['Штукатурка и шары',[[30,9,'y','Скрытый свет под потолком'],[61,37,'y','Подвесы у кровати'],[85,30,'y','Плотные шторы в пол'],[28,34,'q','Большая картина','одна, если останется место']]],
+s4:['Светящаяся плита',[[49,33,'y','Стена с подсветкой','но камень матовый'],[50,76,'y','Парящая кровать'],[19,40,'y','Тонкие подвесы'],[23,90,'n','Глянцевый пол'],[62,9,'n','Споты']]],
+s5:['Панели под бронзу',[[34,62,'y','Бархатное изголовье'],[60,38,'q','Патина на панелях','без золотых пятен'],[41,4,'n','Споты']]],
+b3:['Рельефный камень, белая ванна',[[78,22,'y','Стена из рельефного камня'],[60,63,'y','Белая ванна'],[67,49,'y','Напольный смеситель'],[17,34,'y','Зеркало с подсветкой'],[20,56,'y','Каменная столешница'],[51,10,'n','Споты']],1],
+b4:['Ванна и душ за одним стеклом',[[70,58,'y','Ванна рядом с душем'],[60,36,'q','Одно стекло','в утверждённом плане стеклоблоки'],[84,62,'y','Каменная раковина и столешница'],[17,71,'y','Белый унитаз']],1],
+b2:['Душ со скамьёй',[[28,66,'y','Скамья в душе'],[20,34,'y','Рифлёная стена'],[56,17,'y','Матовая латунь']],1],
+b8:['Рифлёная панель с подсветкой',[[50,42,'y','Рифлёная панель'],[36,25,'y','Свет по контуру']],1],
+b7:['Коричневый мрамор, бронза',[[44,38,'y','Тёплый коричневый камень'],[70,48,'y','Ниши с подсветкой']],1],
+b1:['Тёмная ванна, круглое зеркало',[[56,74,'n','Тёмная ванна','нужна белая'],[18,38,'y','Зеркало с подсветкой'],[54,59,'y','Ниша с подсветкой']],0],
+b6:['Светлый душ с каменной нишей',[[80,48,'y','Ниши с подсветкой','саму картинку не отметили']],0],
+b5:['Тёмный душ, серый унитаз',[[78,88,'n','Серый унитаз','нужен белый']],0]
+};
+const PIC={r10:['k6','k7','k1','c3','k3','k2','k4','k5','c1'],r6:['s1','s2','s3','s4','s5'],r7:['b3','b4','b2','b8','b7','b1','b6','b5']};
+/* ---------- мебель: id, название, вид, ширина, глубина, центр x, y, поворот спинки (0 — к верху плана) ---------- */
+const F={
+r6:[['bed','Кровать 200 × 200, низкая, мягкое изголовье','bed',2160,2220,1130,5960,270],['n1','Тумба 450, над ней подвес','box',450,400,220,4655,270],['n2','Тумба 450, над ней подвес','box',450,400,220,7265,270],['tv','Телевизор 55″, на стене','tv',1250,80,3170,6500,90],['dt','Туалетный столик 1000 × 450, зеркало с подсветкой','desk',1000,450,245,3830,270],['pf','Пуф Ø 400','round',400,400,720,3830,0]],
+r7:[['tub','Ванна 1600 × 730, белая. Утверждена','tub',1600,730,4470,7130,0,1],['sh','Душ 900 × 900. Утверждён','shower',900,900,5120,6245,90,1],['gb','Стеклоблоки 800 × 80. Утверждены','wall',800,80,5170,5755,0,1],['va','Тумба подвесная 800 × 600, камень','sink',800,600,3670,6225,270,1],['wc','Унитаз белый, инсталляция','wc',360,720,5210,5165,90,1],['bn','Скамья в душе 900 × 300: примерка','bench',900,300,5420,6245,90]],
+r5:[['c1','Шкафы 3075 × 600','ward',3075,600,320,1557,270],['c2','Шкафы 3075 × 600','ward',3075,600,2295,1557,90]],
+r2:[['wd','Шкаф 1800 × 600: одежда, зонты','ward',1800,600,3055,2195,270],['ky','Полка для ключей 600 × 250','box',600,250,3055,820,180],['bq','Банкетка 900 × 400','bench',900,400,4910,2640,90],['mr','Зеркало в рост 600','tv',600,40,5090,1885,90]],
+r8:[['sb','Диван-кровать 2000 × 950, раскладывается на 1500','sofa',2000,950,8165,6400,90],['gy','Складной тренажёр у стены 1000 × 250','ward',1000,250,5855,6400,270],['mt','Коврик 1800 × 600','mat',1800,600,6350,6500,270]],
+r4:[['sh','Душ 900 × 1300','shower',1300,900,5720,2445,270],['sk','Раковина 600 × 420','sink',600,420,6630,2005,180],['wc','Унитаз, инсталляция','wc',360,720,7550,2445,90]],
+r3:[['wm','Стиральная машина 600 × 600','wm',600,600,7700,1335,0],['bo','Котёл: габарит уточнить','box',600,450,8415,500,90],['dr','Сушка на потолке 1800 × 600','mat',1800,600,6500,700,0]],
+r9:[],r12:[['sh','Полки 1300 × 300','ward',1300,300,8220,2445,270]],
+rt:[['so','Уличный диван 2000 × 850','sofa',2000,850,9385,9100,270],['a1','Кресло 800 × 800','sofa',800,800,11800,9560,90],['a2','Кресло 800 × 800','sofa',800,800,11800,8660,90],['ct','Столик Ø 800','round',800,800,10700,9100,0]],
+open:[['run','Рабочая линия 3220 × 650: мойка под окном, посудомойка 45, индукция','run',3220,650,11610,345,180],['fr','Холодильник, две секции по 600 в нише кладовой','ward',1200,600,8480,2445,270],['c1','Колонна: духовой шкаф и СВЧ','col',600,650,9700,345,180],['c2','Колонна: кофемашина и винный шкаф','col',600,650,9100,345,180],['is','Остров 2000 × 900, скруглённый, ящики','isl',2000,900,11300,2170,0],['tb','Стол 1800 × 900 на шесть мест','dine',1800,900,11700,3950,0],['so','Большой диван 2800 × 1000','sofa',2800,1000,9350,6150,270],['tv','Телевизор 75″ и тумба 2000 × 400','tvu',2000,400,13020,6400,90],['ct','Журнальный стол Ø 800','round',800,800,10700,6050,0]],
+keep:[['fr','Холодильник 600, как в эскизе','col',620,600,9110,320,180],['run','Рабочая линия 3780 × 600: мойка, посудомойка, индукция, духовой шкаф','run',3780,600,11320,320,180],['is','Остров 1800 × 1000','isl',1800,1000,11000,2130,0],['tb','Стол 1800 × 900 на шесть мест','dine',1800,900,11700,3950,0],['so','Большой диван 2800 × 1000','sofa',2800,1000,9350,6150,270],['tv','Телевизор 75″ и тумба 2000 × 400','tvu',2000,400,13020,6400,90],['ct','Журнальный стол Ø 800','round',800,800,10700,6050,0]]
+};
+/* двери: петля, край открытого полотна, край проёма */
+const DR=[[3350,4743,4094,4743,3350,5487,'r7'],[3230,3493,2486,3493,3230,4237,'r6'],[5858,4615,5858,5359,6602,4615,'r8'],[1692,3115,1692,2371,948,3115,'r5'],[7042,3235,7042,3979,6298,3235,'r9'],[5130,1537,4386,1537,5130,793,'r2'],[3398,295,3398,-649,4342,295,''],[11460,7595,11460,6675,10540,7595,'r10']];
+const WN=[[745,2495,0],[3995,4870,0],[6370,8120,0],[9620,12370,0],[870,1745,1],[6495,7320,1],[10145,11895,1]];
+let kv='open',mode='pics',cur='r10',shot='k6',sel=null;
+const KEY='umbra-fit-2';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const fk=r=>r==='r10'?kv:r, list=r=>F[fk(r)]||[];
+const pos=(r,p)=>saved[fk(r)+'.'+p[0]]||[p[5],p[6],p[7]];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const bx=(p,q)=>{const s=q[2]%180;const w=s?p[4]:p[3],d=s?p[3]:p[4];return[q[0]-w/2,q[1]-d/2,q[0]+w/2,q[1]+d/2]};
+const hit=(a,b,t=6)=>a[0]<b[2]-t&&a[2]>b[0]+t&&a[1]<b[3]-t&&a[3]>b[1]+t;
+const swing=r=>DR.filter(d=>d[6]===r).map(d=>[Math.min(d[0],d[2],d[4]),Math.min(d[1],d[3],d[5]),Math.max(d[0],d[2],d[4]),Math.max(d[1],d[3],d[5])]);
+function bad(r,p){const b=bx(p,pos(r,p)),R=RM[r].r,o=[];
+ const inR=b[0]>=R[0]-6&&b[1]>=R[1]-6&&b[2]<=R[2]+6&&b[3]<=R[3]+6, inN=r==='r10'&&kv==='open'&&b[0]>=8064&&b[1]>=1789&&b[3]<=3101&&b[2]<=R[2]+6;
+ if(!inR&&!inN)o.push('выходит за стену');
+ if(swing(r).some(s=>hit(b,s))&&p[2]!=='mat')o.push('мешает двери');
+ const soft=k=>k==='mat'||k==='bench'&&r==='r7'||k==='shower';
+ for(const q of list(r))if(q!==p&&!soft(q[2])&&!soft(p[2])&&hit(b,bx(q,pos(r,q))))o.push('пересекается: '+q[1].split(/[,:]/)[0].toLowerCase());
+ return o}
+window.__fit=()=>Object.fromEntries(['r6','r7','r5','r2','r8','r4','r3','r12','rt','r10'].flatMap(r=>(r==='r10'?['open','keep']:[0]).map(v=>{if(v)kv=v;return[r+(v||''),list(r).map(p=>[p[0],bad(r,p)]).filter(x=>x[1].length)]})));
+/* ---------- рисунок ---------- */
+const L=(a,b,c,d,s='')=>`<line x1="${a}" y1="${-b}" x2="${c}" y2="${-d}" ${s}/>`;
+const RC=(x0,y0,x1,y1,s='')=>`<rect x="${x0}" y="${-y1}" width="${x1-x0}" height="${y1-y0}" ${s}/>`;
+function shape(k,w,d){const x=-w/2,y=-d/2,s='class="nss"';const r=(a,b,c,e,q=0,t='')=>`<rect x="${a}" y="${b}" width="${c}" height="${e}" rx="${q}" ${s} ${t}/>`;const ln=(a,b,c,e)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" ${s}/>`;const el=(a,b,c,e)=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${e}" ${s}/>`;
+ switch(k){
+ case'bed':return r(x,y,w,d,60)+r(x,y,w,150,40)+r(x+110,y+210,w/2-150,420,90)+r(40,y+210,w/2-150,420,90)+r(x+60,y+820,w-120,d-880,70);
+ case'sofa':{const a=Math.min(220,w*.16);return r(x,y,w,d,120)+r(x+a,y+260,w-2*a,d-280,70)+(w>1500?ln(0,y+260,0,-y-20):'')}
+ case'ward':return r(x,y,w,d)+ln(x,y,-x,-y)+ln(-x,y,x,-y);
+ case'col':return r(x,y,w,d)+ln(x,y,-x,-y);
+ case'tv':return r(x,y,w,d,0,'style="fill:var(--ink)"');
+ case'tvu':return r(x,y,w,d)+r(x+170,y+30,w-340,70,0,'style="fill:var(--ink)"');
+ case'desk':return r(x,y,w,d,30)+r(x+w*.25,y+30,w*.5,40,0,'style="fill:var(--ink)"');
+ case'round':return el(0,0,w/2,d/2);
+ case'tub':return r(x,y,w,d,d/2)+r(x+70,y+70,w-140,d-140,d/2)+el(0,0,30,30);
+ case'shower':return r(x,y,w,d)+el(0,-60,130,130)+el(0,-60,24,24);
+ case'wall':return r(x,y,w,d,0,'style="fill:var(--mut)"');
+ case'sink':return r(x,y,w,d)+el(0,30,Math.min(w*.32,250),d*.3)+ln(0,y+20,0,y+d*.3);
+ case'wc':return r(x-60,y,w+120,190)+r(x,y+190,w,d-190,170)+r(x+50,y+260,w-100,d-320,130);
+ case'wm':return r(x,y,w,d,20)+el(0,30,190,190);
+ case'isl':return r(x,y,w,d,d*.36)+r(x+60,y+60,w-120,d-120,d*.3);
+ case'run':{const[c,h,m]=w<3400?[590,-890,1240]:[300,-1080,820];return r(x,y,w,d)+r(c-280,y+110,560,400,40)+el(c,y+300,24,24)+ln(m-225,y,m-225,-y)+ln(m+225,y,m+225,-y)+r(h-290,y+60,580,480,20)+[[-140,190],[140,190],[-140,410],[140,410]].map(q=>el(h+q[0],y+q[1],85,85)).join('')}
+ case'dine':return[-600,0,600].map(c=>r(c-220,y-270,440,420,90)+r(c-220,-y-150,440,420,90)).join('')+r(x,y,w,d,60);
+ case'mat':return r(x,y,w,d,20,'stroke-dasharray="5 4" style="fill:none"');
+ case'bench':return r(x,y,w,d,40)+ln(x+40,0,-x-40,0);
+ default:return r(x,y,w,d,20)}}
+const piece=(r,p,act)=>{const q=pos(r,p),b=act?bad(r,p):[];return`<g class="p${p[8]?' lock':''}" ${act?`data-p="${p[0]}" tabindex="0" role="button" aria-label="${p[1]}"`:''} transform="translate(${q[0]} ${-q[1]}) rotate(${q[2]})" fill="${b.length?'#E9CDD2':sel===p[0]&&act?'#E4DDCF':'#fff'}" stroke="${b.length?'#8C2D3E':'#1D1C1A'}" stroke-width="${sel===p[0]&&act?1.8:1}">${shape(p[2],p[3],p[4])}</g>`};
+function walls(c='#1D1C1A',op){let s='';const P=(q,x='')=>`<path d="M${q.map(p=>p[0]+' '+-p[1]).join('L')}Z" ${x}/>`;
+ s+=`<g fill="${c}">`+GEO.w380.map(q=>P(q)).join('')+GEO.w120.slice(0,-2).map(q=>P(q)).join('')+(op?'':GEO.w120.slice(-2).map(q=>P(q)).join(''))+'</g>';
+ if(op)s+=`<g fill="none" stroke="${c}" stroke-dasharray="4 4">`+RC(8710,1795,8780,3115,'class="nss"')+'</g>';
+ s+=`<g fill="none" stroke="${c}" stroke-width="1">`;
+ for(const[a,b,t]of WN){const y=t?-380:7615;s+=[0,150,230,380].map(k=>L(a,y+k,b,y+k,'class="nss"')).join('')}
+ s+=[0,150,230,380].map(k=>L(13240+k,2433,13240+k,5183,'class="nss"')).join('');
+ for(const d of DR){const r=Math.hypot(d[2]-d[0],d[3]-d[1]);const cr=(d[2]-d[0])*(d[5]-d[1])-(d[3]-d[1])*(d[4]-d[0]);s+=`<path class="nss" d="M${d[2]} ${-d[3]}A${r} ${r} 0 0 ${cr>0?0:1} ${d[4]} ${-d[5]}"/>`+L(d[0],d[1],d[2],d[3],'stroke-width="45"')}
+ if(!op)s+=L(8805,1340,8805,2040,'stroke-width="40"');
+ s+=RC(8660,7995,13620,10495,'class="nss"')+[8660,11040,13420].map(x=>RC(x,10295,x+200,10495,`fill="${c}"`)).join('')+RC(2595,-1180,5270,-380,'class="nss"');
+ return s+'</g>'}
+const VB=[-640,-10760,14520,12180];
+function lab(k,fs,col,sh){const R=RM[k],w=R.r[2]-R.r[0],h=R.r[3]-R.r[1],cx=(R.r[0]+R.r[2])/2;let cy=(R.r[1]+R.r[3])/2;
+ if(k==='r10')cy=5500;if(k==='r9')cy=3865;const n=R.n.replace('Санузел хозяев','Санузел').replace('Санузел у входа','Санузел');const fit=n.length*fs*.56<w*.97;const t=k==='r12'?'':fit?n:R.num||'';
+ return`<text x="${cx}" y="${-cy+fs*.2}" text-anchor="middle" font-size="${fs}" fill="${col}" ${sh?'style="paint-order:stroke" stroke="rgba(20,16,12,.55)" stroke-width="'+fs*.28+'" stroke-linejoin="round"':''}>${t}</text>`+(fit&&h>fs*3.4&&k!=='r12'?`<text x="${cx}" y="${-cy+fs*1.35}" text-anchor="middle" font-size="${fs*.86}" fill="${col}" ${sh?'style="paint-order:stroke" stroke="rgba(20,16,12,.55)" stroke-width="'+fs*.26+'"':''}>${mode==='ask'?'':R.a+' м²'}</text>`:'')}
+const PINS=[[8720,5900,1],[1620,7805,2],[4430,7805,2],[7245,7805,2],[13430,3808,2],[11020,-190,3],[12500,4505,4],[12500,3105,4],[5750,420,5],[6300,-900,6],[3820,6950,7]];
+const PINC=[[8200,5000,'А'],[8390,2445,'Б'],[5150,6950,'В'],[12450,560,'Г'],[9050,1300,'Д'],[6200,7050,'Е'],[470,450,'Ж'],[3150,1080,'Ж'],[8300,3860,'Ж'],[7480,2050,'Ж']];
+function hero(){const el=$('plan'),px=el.clientWidth||700,u=VB[2]/px,fs=Math.max(13,Math.min(17,px/46))*u;let s=`<svg viewBox="${VB.join(' ')}" role="group" aria-label="План дома"><defs><pattern id="ht" width="240" height="240" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="240" height="240" fill="#E3E0D8"/><path d="M0 0V240" stroke="#BDB8AD" stroke-width="26"/></pattern>`;
+ const img={r6:'s1',r7:'b3'};
+ const cl=[['q1',[8800,20,13220,3990]],['q2',[8800,3990,13220,7595]],['r6',RM.r6.r],['r7',RM.r7.r]];
+ s+=cl.map(([i,r])=>`<clipPath id="c-${i}">${RC(...r)}</clipPath>`).join('')+'</defs>';
+ s+=RC(0,0,13240,7615,`fill="${mode==='pics'?'#E3E0D8':'#F8F7F4'}"`)+RC(2995,-10,4870,295,'fill="#EFEEEA"');
+ for(const k of ORDER){const R=RM[k].r;s+=`<g class="r" data-r="${k}" tabindex="0" role="button" aria-label="${RM[k].n}">`;
+  const im=(n,r,al)=>`<image href="img/${n}.jpg" x="${r[0]}" y="${-r[3]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" preserveAspectRatio="${al||'xMidYMid'} slice"/>`;
+  if(mode==='pics'){if(k==='r10')s+=im('k7',cl[0][1],'xMidYMax')+im('c3',cl[1][1],'xMidYMax');else if(img[k])s+=im(img[k],R);else s+=RC(...R,'fill="url(#ht)"')}
+  else s+=RC(...R,`fill="${k===cur&&mode==='furn'?'#fff':'#F8F7F4'}"`);
+  if(mode==='furn')s+=`<g stroke-width="1">`+list(k).map(p=>piece(k,p)).join('')+'</g>';
+  s+=RC(...R,`class="hov nss" fill="rgba(140,45,62,.16)" stroke="#8C2D3E" stroke-width="3"`);
+  const pic=mode==='pics'&&(k==='r10'||img[k]);
+  if(mode!=='furn')s+=lab(k,fs,pic?'#fff':'#1D1C1A',pic);
+  s+='</g>'}
+ s+=`<g style="pointer-events:none">${walls('#1D1C1A',mode==='furn'&&kv==='open')}</g>`;
+ if(mode==='ask'){const p=(x,y,t,c)=>`<g style="pointer-events:none"><circle cx="${x}" cy="${-y}" r="${fs*.92}" fill="${c}"/><text x="${x}" y="${-y+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="500" fill="#fff">${t}</text></g>`;s+=PINS.map(a=>p(...a,'#8C2D3E')).join('')+PINC.map(a=>p(...a,'#1D1C1A')).join('')}
+ el.innerHTML=s+'</svg>';
+ $('hint').textContent={pics:'Нажмите на комнату: откроются примеры, мебель и задача. Штриховкой отмечены комнаты, по которым примеров не прислали.',furn:'Черновая расстановка по ответам. Ниже, в каждой комнате, мебель можно двигать.',ask:'Цифры — вопросы к Human House, буквы — к Евгению и Марии. Список в конце страницы.'}[mode]}
+function chips(){$('chips').innerHTML=ORDER.map(k=>`<button data-r="${k}" aria-pressed="${k===cur}">${RM[k].n}</button>`).join('')}
+function pics(){const P=PIC[cur];if(!P){const t={r3:'Техническая комната, примеры не нужны.',r12:'Примеры не нужны. Главное решить, остаётся ли кладовая.',rt:'По террасе примеров не присылали.'}[cur]||'Примеров по этой комнате не присылали. 23 декабря Мария обещала предпочтения по остальным помещениям, пока пришла только спальня. До них держимся гаммы дома:';
+ $('pics').innerHTML=`<div class="none">${t}</div>`+(['r3','r12'].includes(cur)?'':`<div class="mini">${['oak','travertine','olive','ivory','brass'].map(k=>`<img src="img/m-${k}.jpg" alt="">`).join('')}</div>`);return}
+ const I=IM[shot];const T={y:'берём',n:'не берём',q:'решить'};
+ $('pics').innerHTML=`<div class="stage"><div class="pic"><img src="img/${shot}.jpg" alt="${I[0]}">${I[1].map((h,i)=>`<span class="dot ${h[2]}" style="left:${h[0]}%;top:${h[1]}%">${i+1}</span>`).join('')}</div><div><h3>${I[0]}</h3><p class="mono" style="margin:4px 0 12px">${I[2]===1?'Отметили среди близких':I[2]===0?'Среди близких не отметили':cur==='r6'?'Прислали 24 декабря':'Прислали 22 декабря'}</p><ul class="keys">${I[1].map((h,i)=>`<li class="${h[2]}"><span class="k ${h[2]}">${i+1}</span><span>${h[3]}<small>${T[h[2]]}${h[4]?': '+h[4]:''}</small></span></li>`).join('')}</ul></div></div>
+ <div class="th" role="group" aria-label="Все примеры">${P.map(k=>`<button data-i="${k}" class="${IM[k][2]===0?'off':''}" aria-pressed="${k===shot}" aria-label="${IM[k][0]}"><img src="img/${k}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`}
+function fit(){const R=RM[cur].r,m=cur==='rt'?420:560;let x0=R[0]-m,x1=R[2]+m*.7,y0=R[1]-m*.7,y1=R[3]+m;if(cur==='r10')x0=7900;const w=x1-x0,h=y1-y0,el=$('fit');
+ el.setAttribute('viewBox',`${x0} ${-y1} ${w} ${h}`);el.style.overflow='hidden';const H=Math.min(640,innerHeight*.78),cw=el.parentNode.clientWidth||500,px=Math.min(cw,H*w/h);el.style.width=px+'px';const u=w/px,fs=13*u;
+ const op=cur==='r10'&&kv==='open'||cur!=='r10'&&cur!=='r12'&&kv==='open';
+ let s=RC(...R,'fill="#fff"')+(cur==='r10'&&op?RC(8070,1795,8800,3095,'fill="#fff"'):'')+walls('#1D1C1A',cur==='r12'?false:op);
+ if(cur==='r9')s+=RC(3371,3570,4594,4175,'fill="none" stroke="#69655E" stroke-dasharray="5 4" class="nss"')+`<text x="3982" y="${-3820}" text-anchor="middle" font-size="${fs}" fill="#69655E">люк</text>`;
+ s+=list(cur).map(p=>piece(cur,p,1)).join('');
+ s+='<g style="pointer-events:none">'+list(cur).map((p,i)=>{const q=pos(cur,p),dk=['tv','wall'].includes(p[2])||p[4]<110;const o=dk?fs*1.1:0,a=q[2]*Math.PI/180;return`<text x="${q[0]-o*Math.sin(a)}" y="${-q[1]+o*Math.cos(a)+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="500" fill="#8C2D3E" style="paint-order:stroke" stroke="#fff" stroke-width="${fs*.45}">${i+1}</text>`}).join('')+'</g>';
+ $('bar').style.width=1000/u+'px';
+ $('fl').innerHTML=list(cur).length?`<h3>Что ставим</h3><ol>${list(cur).map((p,i)=>`<li><button data-s="${p[0]}" aria-pressed="${p[0]===sel}"><b>${i+1}</b><span>${p[1]}</span></button></li>`).join('')}</ol>`:'';
+ el.innerHTML=s;const p=list(cur).find(q=>q[0]===sel);const e=p?bad(cur,p):[];const al=list(cur).filter(q=>bad(cur,q).length).length;
+ $('pn').innerHTML=p?`<b style="font-weight:500">${p[1]}</b>${e.length?`<br><span style="color:var(--wine)">${e.join(', ')}</span>`:''}`:list(cur).length?'Перетащите предмет пальцем или мышью. Красным он станет там, где не помещается.':'Мебели здесь нет.';
+ $('rot').disabled=!p||!!p[8];$('rot').style.opacity=$('rot').disabled?.35:1}
+function plan2(){$('pl').innerHTML=(cur==='r10'?`<div class="seg" id="kv" role="group" aria-label="Вариант кухни"><button data-v="open" aria-pressed="${kv==='open'}">Без кладовой</button><button data-v="keep" aria-pressed="${kv==='keep'}">Как в эскизе</button></div>`:'')+`<svg id="fit" role="group" aria-label="Мебель в комнате"></svg><div class="bar" id="bar">1 м</div><div class="fb"><span id="pn"></span><button id="rot">Повернуть</button><button id="rst">Вернуть</button></div>`+(cur==='r10'?`<p class="mono" style="margin-top:10px">${kv==='open'?'Вся техника из списка встаёт, рабочая линия остаётся 3,2 м. Запасы еды уходят в ящики и колонны.':'Кладовая остаётся, её дверь ездит по стене. Большому холодильнику и колоннам места нет.'}</p>`:cur==='r7'?`<p class="mono" style="margin-top:10px">Сантехника закреплена: вариант А утверждён 16 декабря. Двигается только скамья.</p>`:list(cur).length?`<p class="mono" style="margin-top:10px">Черновик по ответам. Перестановка сохраняется только на вашем устройстве.</p>`:'');fit()}
+function todo(){const R=RM[cur];$('todo').innerHTML=[['Просили',R.want],['Предлагаем',R.idea],['Не делаем',R.no,'bad'],['Проверить',R.chk]].filter(x=>x[1].length).map(x=>`<div class="${x[2]||''}"><h3>${x[0]}</h3><ul>${x[1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')}
+function open_(k,go){cur=k;sel=null;shot=(PIC[k]||[''])[0];const R=RM[k];$('rn').textContent=R.n;$('rg').textContent=R.g;$('rs').textContent=`${(R.r[2]-R.r[0]).toLocaleString('ru')} × ${(R.r[3]-R.r[1]).toLocaleString('ru')} мм · ${R.a} м²`;chips();pics();plan2();todo();if(go){$('room').scrollIntoView();const b=document.querySelector(`#chips [data-r=${k}]`);b&&($('chips').scrollLeft=b.offsetLeft-$('chips').offsetLeft-40)}}
+/* ---------- свет ---------- */
+function light(){const el=$('lp'),px=el.clientWidth||600,u=VB[2]/px,fs=Math.max(13,px/52)*u,G='#F0B566',B='#8FB4E8';
+ const halo=(x,y,r)=>`<circle cx="${x}" cy="${-y}" r="${r}" fill="url(#gl)"/>`,st=(a,b,c,d)=>L(a,b,c,d,`stroke="${G}" stroke-width="430" opacity=".13" stroke-linecap="round"`)+L(a,b,c,d,`stroke="${G}" stroke-width="190" opacity=".2" stroke-linecap="round"`)+L(a,b,c,d,`stroke="#FFE3B0" stroke-width="3" class="nss"`);
+ const pe=(x,y)=>halo(x,y,900)+`<circle cx="${x}" cy="${-y}" r="105" fill="#FFE3B0"/>`,ch=(x,y)=>halo(x,y,1700)+`<circle cx="${x}" cy="${-y}" r="300" fill="none" stroke="#FFE3B0" stroke-width="2" class="nss"/>`+[0,60,120,180,240,300].map(a=>`<circle cx="${x+300*Math.cos(a*Math.PI/180)}" cy="${-y+300*Math.sin(a*Math.PI/180)}" r="62" fill="#FFE3B0"/>`).join('');
+ const so=(x,y)=>`<circle cx="${x}" cy="${-y}" r="${fs*.3}" fill="${B}"/>`,ac=(x,y,r)=>`<g transform="translate(${x} ${-y}) rotate(${r})"><rect x="-450" y="-110" width="900" height="220" rx="60" fill="none" stroke="${B}" stroke-width="1.6" class="nss"/><path d="M-250 40H250" stroke="${B}" class="nss"/></g>`;
+ let s=`<svg viewBox="${VB.join(' ')}" role="img" aria-label="Схема света и розеток"><defs><radialGradient id="gl"><stop offset="0" stop-color="${G}" stop-opacity=".62"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient>${ORDER.map(k=>`<clipPath id="l-${k}">${RC(...RM[k].r)}</clipPath>`).join('')}</defs>`;
+ const g=(k,t)=>`<g clip-path="url(#l-${k})">${t}</g>`;
+ s+=ORDER.map(k=>RC(...RM[k].r,'fill="#28231E"')).join('');
+ s+=g('r10',ch(10700,6050)+st(8900,3105,13150,3105)+st(8900,4505,13150,4505)+st(10100,60,13150,60)+[10600,11300,12000].map(x=>pe(x,2170)).join('')+[11250,12150].map(x=>pe(x,3900)).join(''));
+ s+=g('r6',ch(1750,5900)+st(60,4880,60,7040)+pe(220,4655)+pe(220,7265)+st(3190,4300,3190,4680));
+ s+=g('r7',st(3400,5880,3400,6570)+st(5540,5860,5540,6640))+g('r4',st(6340,1825,6920,1825)+st(5300,1900,5300,3000));
+ s+=g('r2',st(5080,1650,5080,3050)+st(2790,1300,2790,3050))+g('r9',st(3420,4445,8760,4445))+g('rt',st(8900,8040,13380,8040)+pe(11100,9200));
+ s+=walls('#8B8174',true);
+ s+=[[10420,2500],[12180,2500],[8840,4680],[8840,7540],[12650,3950],[50,4330],[50,7520],[50,3380],[3410,5700],[6980,1840],[11020,70],[13180,3808],[9560,7560],[13050,7450],[2500,60],[7400,3300],[8600,5200],[8600,90],[4780,730],[9000,8120],[5900,-900]].map(a=>so(...a)).join('')+ac(3090,5120,90)+ac(8900,4300,90);
+ s+=`<text x="${5900+fs*.7}" y="${900+fs*.33}" font-size="${fs}" fill="#B9AFA1">электромобиль</text>`;
+ el.innerHTML=s+'</svg>'}
+$('leg').innerHTML=[['<circle cx="13" cy="9" r="4" fill="#FFE3B0"/>','подвес'],['<circle cx="13" cy="9" r="7" fill="none" stroke="#FFE3B0" stroke-width="2"/>','люстра'],['<path d="M1 9H25" stroke="#FFE3B0" stroke-width="3"/>','скрытая линия'],['<circle cx="13" cy="9" r="4" fill="#8FB4E8"/>','розетка'],['<rect x="2" y="5" width="22" height="8" rx="3" fill="none" stroke="#8FB4E8" stroke-width="1.6"/>','кондиционер']].map(x=>`<span><svg viewBox="0 0 26 18" aria-hidden="true">${x[0]}</svg>${x[1]}</span>`).join('');
+/* ---------- материалы, вопросы, ответы ---------- */
+const sw=a=>a.map(([i,n,t])=>`<figure><img src="img/m-${i}.jpg" alt=""><figcaption>${n}<small>${t}</small></figcaption></figure>`).join('');
+$('sw1').innerHTML=sw([['olive','Оливковая штукатурка','отметили'],['travertine','Травертин','отметили'],['oak','Дымчатый дуб','отметили'],['flute','Рифлёные панели','отметили'],['brass','Матовая латунь','металл только матовый'],['taupe','Серо-бежевый матовый','фасады кухни'],['ivory','Тёплый айвори','с их палитры, стены']]);
+$('sw2').innerHTML=sw([['leather','Тёплая коричневая кожа','изголовье'],['plaster','Светлая фактурная штукатурка','три стены'],['graphite','Графит','шторы, ковёр'],['velvet','Бордовый бархат','подушки, пуф']]);
+$('q1').innerHTML=['Над балкой между гостиной и холлом нет стены, комната открыта на чердак. Нужна утеплённая перегородка.','Створки четырёх окон в пол начинаются чуть ниже чистого пола. Внутрь они не откроются.','Окно кухни начинается на 0,85 м. Поднять до 1,05–1,10 м, иначе столешница перекроет створку.','Две балки в гостиной видны ниже потолка на 10–15 см. Они чистые, на вид, или под обшивку?','Чем отапливаем: радиаторы, тёплый пол или конвекторы у окон? Хватит ли пола толщиной 180 мм?','Хватит ли мощности на индукцию, два кондиционера, тёплые полы и зарядку электромобиля?','Где проходят каналы вытяжки и вентиляции санузлов?'].map((t,i)=>`<li><span class="qn">${i+1}</span><span>${t}</span></li>`).join('');
+$('q2').innerHTML=['Где рабочее место? Работа из дома отмечена, стола в ответах нет.','Кладовая остаётся или отдаём нишу под холодильник?','Душ: стеклоблоки, как утвердили, или стекло, как на новых фото?','Вытяжка: в списке техники её нет. Подойдёт встроенная в столешницу?','Холодильник: какая модель или ширина?','Какие тренажёры ставим в комнату 8?','Примеры для тамбура, холла, гардеробной, комнаты 8 и санузла у входа.','Вилка бюджета на отделку и мебель.'].map((t,i)=>`<li><span class="qn c">${'АБВГДЕЖЗ'[i]}</span><span>${t}</span></li>`).join('');
+$('ans').innerHTML=[['Кто живёт','Двое, постоянно, круглый год. Животных нет'],['Гости','Редко, ужин за столом. Родственники, 2–4 человека'],['Занятия','Работа из дома, готовка, спорт, кино, сад и огород'],['Общий тон','Светлые стены, тёмная кухня. Уютно, спокойно, без лишних деталей'],['Спальня и прихожая','«Покажу картинками»'],['Не нравится','Глянец, много декора, яркие цвета, явное золото, серый «офисный» вид'],['Материалы','Оливковая штукатурка, дымчатый дуб, травертин, рифлёные панели. Латунь, «если о металле, то только матовый». Растений немного'],['Санузел, ближе всего','Душ со скамьёй; ванна и душ за одним стеклом; рифлёная панель с подсветкой; рельефный камень и белая ванна; коричневый мрамор и бронза'],['Санузел, берём','Ниши и зеркало с подсветкой, каменная столешница, скамья в душе, рифлёная стена'],['Окно санузла','Снаружи не видно. Жалюзи или штора. Окно в потолке не нужно'],['Смеситель ванны','Напольная стойка'],['Тумба санузла','Подвесная. Полотенца, косметика, бытовая химия. Полотенцесушитель, тёплый пол. Ванна и унитаз белые, раковину можно под камень'],['Спальня','Кровать 200, телевизор, туалетный столик. Полная темнота, выключатель всего света у кровати, ночная подсветка'],['Гардеробная','Зеркало в рост на двери, гладильная доска, чемоданы, пылесос. Много вещей'],['Кухня: остров','Скруглённый. Только столешница и ящики'],['Кухня: фасады','Серо-бежевые матовые; графит с деревом; дерево внизу, светлый верх; без ручек'],['Кухня: детали','Ниша с подсветкой, винный шкаф, подвесы над островом, открытые полки с подсветкой. Верхних шкафов не будет'],['Готовят','Каждый день'],['Техника','Индукция, большой двухдверный холодильник, духовой шкаф, СВЧ, кофемашина, винный шкаф, посудомойка 45 см'],['Гостиная','Телевизор, разговоры, большой диван. Музыка и кинотеатр не нужны'],['Терраса','Зона отдыха, розетки и свет'],['Вход','Одежда, зонты, сумки и ключи, банкетка. Шкаф один по левой стене, справа банкетка и зеркало. Дверь подобрать под интерьер'],['Комната 8','Гостевая и спорт, диван-кровать'],['Санузел у входа','Душ нужен'],['Стирка','Машина в котельной, место сушить бельё'],['Светильники','Кухня-гостиная: подвесы, люстра, скрытая подсветка. Спальня: подвесы, люстра, скрытая. Санузлы: зеркало и ниши. Прихожая и коридор: скрытая. «Точечного света нигде не будет»'],['Выключатели','Тумблеры либо безрамочные клавиши, включать из двух мест'],['Розетки','Остров, выдвижной блок, мелкая техника, диван, стол, обе стороны кровати, столик, зеркало, низкие в каждой комнате, электромобиль, гирлянды на окнах и на ёлке в гостиной'],['Кондиционеры','Кухня-гостиная и спальня, обычные настенные'],['Шторы','Плотные и лён, электропривод. Спальня и кухня-гостиная'],['Хранить','Запасы еды. Хозблока и гаража нет'],['Бюджет','«Решим по ходу проекта», оба вопроса'],['Не экономим','Кухня, санузел, свет'],['Можно проще','Техника, камень и дерево, мебель, текстиль и декор']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+/* ---------- события ---------- */
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const x of $('modes').children)x.setAttribute('aria-pressed',x===b);hero()};
+const pick=e=>{const g=e.target.closest('[data-r]');if(g)open_(g.dataset.r,1)};
+$('plan').onclick=pick;$('plan').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){const l=$('chips').scrollLeft;open_(b.dataset.r);$('chips').scrollLeft=l}};
+$('pics').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const l=document.querySelector('.th').scrollLeft;shot=b.dataset.i;pics();document.querySelector('.th').scrollLeft=l}};
+$('fl').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sel=b.dataset.s;fit()}};
+let dg=null;
+const pt=e=>{const s=$('fit'),m=s.getScreenCTM().inverse();const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[p.x,-p.y]};
+const put=(p,q)=>{saved[fk(cur)+'.'+p[0]]=q.map(Math.round)};
+$('pl').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-p]');if(!g)return;const p=list(cur).find(q=>q[0]===g.dataset.p);sel=p[0];if(p[8]){fit();return}e.preventDefault();const a=pt(e),q=pos(cur,p);dg={p,o:[q[0]-a[0],q[1]-a[1]],id:e.pointerId};$('pl').setPointerCapture(e.pointerId);fit()});
+$('pl').addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const a=pt(e),q=pos(cur,dg.p);const sn=v=>Math.round(v/10)*10;let x=sn(a[0]+dg.o[0]),y=sn(a[1]+dg.o[1]);const b=bx(dg.p,[x,y,q[2]]),R=RM[cur].r;
+ for(const[i,w]of[[0,R[0]],[2,R[2]]])if(Math.abs(b[i]-w)<70)x+=w-b[i];for(const[i,w]of[[1,R[1]],[3,R[3]]])if(Math.abs(b[i]-w)<70)y+=w-b[i];put(dg.p,[x,y,q[2]]);fit()});
+const end=()=>{if(dg){dg=null;save();if(mode==='furn')hero()}};$('pl').addEventListener('pointerup',end);$('pl').addEventListener('pointercancel',end);
+const turn=()=>{const p=list(cur).find(q=>q[0]===sel);if(p&&!p[8]){const q=pos(cur,p);put(p,[q[0],q[1],(q[2]+90)%360]);save();fit();if(mode==='furn')hero()}};
+$('pl').addEventListener('click',e=>{if(e.target.id==='rot')turn();if(e.target.id==='rst'){for(const p of list(cur))delete saved[fk(cur)+'.'+p[0]];sel=null;save();fit();if(mode==='furn')hero()}const v=e.target.closest('[data-v]');if(v){kv=v.dataset.v;sel=null;plan2();if(mode==='furn')hero()}});
+$('pl').addEventListener('keydown',e=>{const g=e.target.closest('[data-p]');if(!g)return;const D={ArrowLeft:[-50,0],ArrowRight:[50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key],p=list(cur).find(q=>q[0]===g.dataset.p);sel=p[0];if(D&&!p[8]){e.preventDefault();const q=pos(cur,p);put(p,[q[0]+D[0],q[1]+D[1],q[2]]);save();fit()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}else return;const n=document.querySelector(`#fit [data-p=${sel}]`);n&&n.focus()});
+let lw=0;const ro=new ResizeObserver(()=>{const w=innerWidth;if(w!==lw){lw=w;hero();light();fit()}});
+open_('r10');hero();light();lw=innerWidth;ro.observe(document.body);
+document.fonts&&document.fonts.ready.then(()=>{hero();light()});
+}</script></body></html>
