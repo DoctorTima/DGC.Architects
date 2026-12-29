@@ -64,7 +64,7 @@ html = f'''<!doctype html>
 <div class="strip" id="strip" aria-label="Все точки">{strip}</div></section>
 {body}
 </main>
-<footer class="wrap ft"><span class="lg"><i>DGC.</i>Architects</span><span>Интерьер: Владислав Изотов</span><span>Визуализация: DGC.Architects, 2026</span><a href="https://dgcarh.com">dgcarh.com</a></footer>
+<footer class="wrap ft"><span class="lg"><i>DGC.</i>Architects</span><span>Интерьер: Владислав Изотов, Тимофей Мельниченко</span><span>Визуализация: DGC.Architects, 2026</span><a href="https://dgcarh.com">dgcarh.com</a></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Визуализация крупно" hidden><img alt=""><p></p><button class="x" aria-label="Закрыть">✕</button><button class="pv" aria-label="Предыдущая">←</button><button class="nx" aria-label="Следующая">→</button></div>
 <script type="module" src="app.js?v={V}"></script></body></html>'''
 open('site/index.html', 'w', encoding='utf8').write(html)
