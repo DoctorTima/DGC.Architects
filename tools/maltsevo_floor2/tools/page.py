@@ -25,7 +25,7 @@ for s in st: s['n'] = N[s['id']]; s['t'] = T[s['id']]; s['r'] = room[s['id'].spl
 json.dump(st, open('site/models/stops.json', 'w'), ensure_ascii=False)
 strip = ''.join(f'<button data-view="{k}"><img src="img/{N[k]:02d}_s.webp" alt="" loading="lazy" decoding="async"><span>{N[k]}</span><em>{T[k]}</em></button>' for k in ids)
 css += '''
-.meta{padding-top:16px}.big{font-size:12.7vw;top:42px;letter-spacing:-.03em}.hero{margin-top:9vw;height:auto}.cover::after{display:none}
+.meta{padding-top:16px}.big{font-size:12.7vw;top:42px;letter-spacing:-.03em}.hero{margin-top:calc(11.6vw - 9px);height:auto}.cover::after{display:none}
 .cut .sh img{height:auto;aspect-ratio:3/2;object-fit:cover}.fg.full{margin-bottom:clamp(30px,4vw,64px)}figcaption{padding-top:14px}
 .rw{display:flex;gap:8px;margin-bottom:clamp(30px,4vw,64px)}.rw .fg+.fg figcaption{padding-left:14px}.rw figcaption{gap:14px}
 .stage{background:#E6E3DC}.stage canvas{cursor:grab}.stage::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:#E6E3DC;opacity:0;pointer-events:none;transition:opacity .2s;z-index:1}.stage.dip::after{opacity:1}
@@ -38,7 +38,7 @@ css += '''
 .hint{position:absolute;left:var(--pad);top:18px;z-index:2;font:400 13px/1.4 var(--m);color:var(--mut);pointer-events:none;transition:opacity .5s}.stage[data-mode=in] .hint{background:var(--bg);color:var(--ink);padding:7px 10px}
 .stage .poster{object-fit:cover}.stage.live .poster{visibility:hidden;transition:opacity .6s,visibility 0s .6s}.strip{align-items:flex-start}
 @media(max-width:800px){.rw{flex-direction:column;gap:22px}.rw .fg{flex:none!important}.rw .fg+.fg figcaption{padding-left:var(--pad)}.rw.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px 6px}.rw.pair .fg+.fg figcaption{padding-left:12px}.rw.pair .to3d{display:none}.rw.pair .sh img{object-fit:cover;aspect-ratio:.89}.rw.four .sh img{aspect-ratio:.55}.rw.pair figcaption{padding-left:12px;padding-right:8px}.cut .sh img{aspect-ratio:auto}.mini{display:none}.hint{display:none}.card{left:0;bottom:0;right:0;gap:12px;padding:10px 12px 10px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.card .pic{width:112px}.card .pic img{height:96px}.card h3{font-size:19px;margin-top:4px}.card p{font-size:14px}.card .bt{margin-top:8px}.card .bt button{margin-right:6px;padding:0 12px}.stage[data-mode=in] .ctl{display:none}.nm b{left:-11px;top:-11px;width:22px;height:22px;font-size:12px;line-height:22px}.nm i::after{top:-19px;left:-5px;border-width:0 5px 7px}}
-@media(max-width:700px){.big{font-size:12.9vw;top:44px;letter-spacing:-.035em}.hero{width:100%;margin:10vw 0 0;height:112vw;object-fit:cover;object-position:38% 60%}.meta span:nth-child(2){display:inline}}
+@media(max-width:700px){.big{font-size:12.9vw;top:44px;letter-spacing:-.035em}.hero{width:100%;margin:calc(11.5vw - 2px) 0 0;height:112vw;object-fit:cover;object-position:38% 60%}.meta span:nth-child(2){display:inline}}
 @media(pointer:coarse){.stage:not(.fs) .nm,.stage:not(.fs) .hs{pointer-events:auto}.stage.fs .mini{display:none}}
 @media(max-height:500px) and (min-width:560px){.card .pic{width:110px}.card .pic img{height:84px}}
 '''

@@ -18,7 +18,7 @@ img{display:block;position:absolute}h2{font-weight:300;font-size:66px;line-heigh
 .c{position:absolute;top:0;bottom:0;padding:38px 44px 36px 48px;display:flex;flex-direction:column}.c .g{flex:1}.m{font:400 14px/1.4 "IBM Plex Mono";color:#55544E}.m b{font-weight:400;color:#8C2D3E}.lg{font-size:19px}.lg i{font-style:normal;font-weight:500;color:#44596E}
 .c h2+p{margin-top:20px}.c h3+p{margin-top:8px}.r{border-top:1px solid #1B1B19;padding-top:12px;display:flex;justify-content:space-between}
 .s{position:absolute;left:48px;right:48px;bottom:0;display:flex}.s>div{padding-top:20px}
-.big{position:absolute;left:0;right:0;top:46px;text-align:center;font:400 203px/1 "Dela Gothic One";letter-spacing:-.03em;white-space:nowrap}'''
+.big{position:absolute;left:0;right:0;top:36px;text-align:center;font:400 203px/1 "Dela Gothic One";letter-spacing:-.03em;white-space:nowrap}'''
 N = [0]; out = []
 def foot(sec): return f'<div class="r m"><span>{sec}</span><b>{N[0]:02d}</b></div>'
 def solo(k, sec, h='', t='', title=None, side='r', txt=None):
@@ -36,8 +36,8 @@ def row(ks, sec, caps, gap=8, title=None, txt=None, maxh=900):
         else: s = ''.join(f'<div style="position:absolute;left:{x + (48 if i == 0 else 14):.0f}px;top:{H + 14:.0f}px;width:{w - 60:.0f}px"><h3>{c[0]}</h3><p style="margin-top:2px">{c[1]}</p></div>' for i, ((x, w), c) in enumerate(zip(xs, caps))) + f'<div style="position:absolute;left:48px;right:48px;bottom:20px">{foot(sec)}</div>'
     out.append(f'<section class="p">{html}{s}</section>')
 # ---- cover
-N[0] += 1; p, a = im('bed_1', 708, (0, .302, 1, .831)); print('cover', a)
-out.append(f'<section class="p"><div class="big">ВАБИ-САБИ</div><img src="{p}" style="left:0;top:192px;width:1600px;height:708px;object-fit:cover"><div class="m" style="position:absolute;left:48px;right:48px;top:18px;display:flex;justify-content:space-between"><span style="font:400 19px/1 \'IBM Plex Sans\';color:#1B1B19" class="lg"><i>DGC.</i>Architects</span><span>Мальцево · второй этаж</span></div></section>')
+N[0] += 1; p, a = im('bed_1', 681, (0, .315, 1, .824)); print('cover', a)
+out.append(f'<section class="p"><div class="big">ВАБИ-САБИ</div><img src="{p}" style="left:0;top:219px;width:1600px;height:681px;object-fit:cover"><div class="m" style="position:absolute;left:48px;right:48px;top:18px;display:flex;justify-content:space-between"><span style="font:400 19px/1 \'IBM Plex Sans\';color:#1B1B19" class="lg"><i>DGC.</i>Architects</span><span>Мальцево · второй этаж</span></div></section>')
 S = 'Лестница и холл'
 solo('hall_1', S, 'Холл', 'Двери в тон стен, на лестнице высокое окно.', title='Лестница<br>и холл')
 row(['hall_2', 'hall_3'], S, [('С лестницы', 'Верхний марш и перегородка кабинета.'), ('Стеклянная перегородка', 'Шторы закрывают кабинет от холла.')])
