@@ -1,5 +1,5 @@
 // Мальцево, второй этаж: страница. Макет лежит отдельным модулем; если он не запустился, визуализации остаются.
-const V = '202612292235';
+const V = '202612292300';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches, COARSE = matchMedia('(pointer: coarse)').matches;
 
