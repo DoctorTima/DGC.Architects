@@ -1,0 +1,2 @@
+{"gain":{"lamp":1.0,"bath":1.0,"ward":1.0,"spot_study":0.5,"spot_bed":0.5,"spot_hall":0.8,"spot_stair":0.8,"spot_ward":1.6,"spot_bath":1.4},
+ "spot":14,"warm":[1,0.76,0.52],"soft":[1,0.80,0.58],"sun":5.5,"el":36,"az":-10,"sky":3.0,"skycol":[0.86,0.93,1.0]}

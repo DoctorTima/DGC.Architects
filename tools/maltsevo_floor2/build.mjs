@@ -1,0 +1,2 @@
+import { build } from 'esbuild'; import fs from 'fs';
+await build({ entryPoints: ['../web/src/viewer.js'], bundle: true, minify: true, format: 'esm', target: ['safari15'], outfile: process.argv[2] === 'prod' ? '../site/viewer.js' : '../web/out/viewer.js', nodePaths: ['./node_modules'], alias: { 'three/addons': './node_modules/three/examples/jsm' }, legalComments: 'none', define: { DEV: process.argv[2] === 'prod' ? 'false' : 'true' } }); console.log('viewer', (fs.statSync(process.argv[2] === 'prod' ? '../site/viewer.js' : '../web/out/viewer.js').size / 1024) | 0, 'KB');

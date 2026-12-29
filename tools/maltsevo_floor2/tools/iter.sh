@@ -1,0 +1,1 @@
+cd /home/claude/f2; python3 tools/export.py f1 2>&1 | grep -E "raw|Error"; (cd node && node pack.mjs | cut -c1-110 && node build.mjs); python3 tools/light.py f1 2>&1 | grep -E "max|Error"; python3 tools/shot.py $(cat m/all.txt) /tmp/s 640x480
