@@ -23,6 +23,11 @@ ART = lambda slug: '/stati/' + slug          # адрес отдельной с�
 SPEC_SLUG = {'korchagina': 'mariya-korchagina', 'khokhryakova': 'yuliya-khokhryakova', 'tuvaykina': 'olga-tuvaykina',
              'zyatchenkov': 'aleksandr-zyatchenkov', 'molchanova': 'elena-molchanova', 'novikova': 'mariya-novikova', 'rogover': 'yuliya-rogover'}
 SPEC = lambda s: '/specialisty/' + SPEC_SLUG[s['id']]
+POLICY, CONSENT = '/politika', '/soglasie'      # политика и согласие — отдельные страницы (152-ФЗ, ст. 9: согласие отдельно от других документов)
+OWNER = 'Корчагина Мария Евгеньевна'
+INN = '772396727530'
+PHONE, TEL = '+7 926 044-33-43', '+79260443343'
+ADDRESS = {'@type': 'PostalAddress', 'streetAddress': 'Северное шоссе, д. 10, бизнес-центр «Плаза Рамстарс»', 'addressLocality': 'Раменское', 'addressRegion': 'Московская область', 'addressCountry': 'RU'}
 
 
 def read(name):
@@ -49,6 +54,8 @@ def absolutize(s):
     s = re.sub(r'(assets/cats/[a-z]+)\.png', r'\1.webp', s)          # 0,33 МБ вместо 2,5 МБ
     for photo, alt in ALTS.items():
         s = s.replace(photo + '" alt=""', photo + '" alt="' + alt + '"')
+    s = re.sub(r'(?:index\.html)?#privacy(?=")', POLICY, s)
+    s = re.sub(r'(?:index\.html)?#soglasie(?=")', CONSENT, s)
     s = re.sub(r'index\.html#', '/#', s)
     s = s.replace('href="index.html"', 'href="%s"' % HOME)
     s = s.replace('stati.html?t=', LIST + '?t=')
@@ -159,7 +166,7 @@ def home_ld():
     prices = [v['price'] for s in SEO['specs'] for v in s['services']]
     org = {'@type': 'ProfessionalService', 'name': 'Психологический центр «Рыжий кот», Раменское',
            'description': re.search(r'name="description" content="(.*?)"', h).group(1),
-           'address': {'@type': 'PostalAddress', 'addressLocality': 'Раменское', 'addressRegion': 'Московская область', 'addressCountry': 'RU'},
+           'address': ADDRESS, 'telephone': TEL,
            'areaServed': 'Раменское', 'priceRange': f'{NB(min(prices))}–{NB(max(prices))} ₽',
            'image': BASE + 'assets/photos/hero-warm.jpg', 'logo': BASE + 'assets/cat_clean.svg',
            'employee': [{'@type': 'Person', 'name': s['short'], 'jobTitle': s['role']} for s in SEO['specs']]}
@@ -347,7 +354,7 @@ for i, s in enumerate(SEO['specs']):
     ld = {'@type': 'Person', 'name': fio(s), 'jobTitle': s['role'], 'description': s['lead'], 'knowsAbout': s['tags'],
           'image': BASE + f'assets/photos/spec-{s["id"]}.jpg',
           'worksFor': {'@type': 'ProfessionalService', 'name': 'Психологический центр «Рыжий кот», Раменское',
-                       'address': {'@type': 'PostalAddress', 'addressLocality': 'Раменское', 'addressRegion': 'Московская область', 'addressCountry': 'RU'}}}
+                       'address': ADDRESS, 'telephone': TEL}}
     if SITE_URL:
         ld['url'] = SITE_URL + SPEC(s)
     static = ('<div id="rk-static">' + spec_html(s).replace(f'<h3>{esc(s["name"])}</h3>', f'<h1>{esc(fio(s))}</h1>', 1).replace('h4>', 'h2>')
@@ -356,6 +363,86 @@ for i, s in enumerate(SEO['specs']):
     fn = f'sp-{s["id"]}.txt'
     write(fn, block(lh, absolutize(spec_page(s, i)), absolutize(ls3), static, jsonld(ld, crumbs(('Главная', '/'), ('Специалисты', '/#specialisty'), (s['short'], SPEC(s))))))
     pages.append(dict(file=fn, alias=SPEC(s).strip('/'), name='Специалист: ' + s['short'], title=title, descr=descr))
+
+# ---------- Политика и согласие ----------
+SITE_NAME = (SITE_URL or 'https://ram.redcat.pro').split('//')[1]
+WHO = f'{OWNER}, самозанятая (плательщик налога на профессиональный доход), ИНН {INN}'
+WHERE = 'Московская область, г. Раменское, Северное шоссе, д. 10, бизнес-центр «Плаза Рамстарс»'
+DATA = ['имя — так, как вы его указали', 'номер телефона', 'комментарий, если вы его оставили', 'выбранные специалист, услуга, формат, дата и время встречи', 'дата и время отправки заявки, отметка о согласии']
+LEGAL = [
+    ('politika', 'Политика обработки персональных данных', 'Как центр «Рыжий кот» в Раменском собирает, хранит и удаляет данные из заявок на консультацию.', [
+        ('p', f'Здесь описано, какие данные мы получаем, когда вы оставляете заявку на сайте {SITE_NAME}, зачем они нужны, где хранятся и как попросить их удалить. Политика составлена по Федеральному закону от 27.07.2006 № 152-ФЗ «О персональных данных».'),
+        ('h', 'Кто отвечает за данные'),
+        ('p', f'Оператор персональных данных — {WHO}. Адрес: {WHERE}. Телефон: {PHONE}.'),
+        ('h', 'Какие данные мы получаем'),
+        ('ul', DATA),
+        ('p', 'Мы не просим указывать диагнозы и сведения о здоровье. Пожалуйста, не пишите их в комментарии: подробности лучше обсудить на встрече.'),
+        ('h', 'Зачем они нужны'),
+        ('p', 'Чтобы связаться с вами по заявке, подтвердить, перенести или отменить встречу и передать заявку специалисту, которого вы выбрали. Для рассылок и рекламы мы данные не используем.'),
+        ('h', 'На каком основании'),
+        ('p', f'Мы обрабатываем данные, потому что вы дали на это <a href="{CONSENT}">согласие</a>, когда отправляли заявку.'),
+        ('h', 'Что мы делаем с данными'),
+        ('p', 'Собираем, записываем, систематизируем, накапливаем, храним, уточняем, извлекаем, используем, передаём выбранному специалисту центра, блокируем, удаляем и уничтожаем. Обработка смешанная: в электронном виде и вручную.'),
+        ('h', 'Где хранятся и кто их видит'),
+        ('p', 'Заявки хранятся в базе данных в облаке Yandex Cloud, на серверах в России. Их видят руководитель центра и специалист, к которому вы записываетесь. Другим людям и компаниям мы заявки не передаём, кроме случаев, когда этого требует закон.'),
+        ('h', 'Сколько храним'),
+        ('p', 'Не дольше одного года со дня заявки. Если вы отзовёте согласие раньше, мы прекратим обработку и удалим данные в сроки, которые установлены законом.'),
+        ('h', 'Какие у вас права'),
+        ('ul', ['узнать, какие ваши данные у нас есть и как мы их используем', 'попросить исправить неточные данные', 'попросить удалить данные или отозвать согласие', 'пожаловаться в Роскомнадзор или обратиться в суд']),
+        ('p', f'Для этого позвоните по номеру {PHONE} или напишите по адресу: {WHERE}.'),
+        ('h', 'Как мы защищаем данные'),
+        ('p', 'Заявки передаются по защищённому соединению. Доступ к ним открывается только по личным ссылкам, которые можно отозвать.'),
+        ('h', 'Изменения'),
+        ('p', 'Если политика изменится, новая версия появится на этой странице. Действует с __DATE__.'),
+    ]),
+    ('soglasie', 'Согласие на обработку персональных данных', 'Согласие, которое вы даёте, когда отправляете заявку на сайте центра «Рыжий кот» в Раменском.', [
+        ('p', f'Ставя отметку «Даю согласие на обработку персональных данных» и отправляя заявку на сайте {SITE_NAME}, я свободно, своей волей и в своём интересе даю согласие оператору на обработку моих персональных данных.'),
+        ('h', 'Кому'),
+        ('p', f'{WHO}. Адрес: {WHERE}. Телефон: {PHONE}.'),
+        ('h', 'Какие данные'),
+        ('ul', DATA),
+        ('h', 'Для чего'),
+        ('p', 'Связаться со мной по заявке, подтвердить, перенести или отменить консультацию.'),
+        ('h', 'Какие действия разрешаю'),
+        ('p', 'Сбор, запись, систематизацию, накопление, хранение, уточнение, извлечение, использование, передачу выбранному мной специалисту центра, блокирование, удаление и уничтожение, с использованием средств автоматизации и без них. Данные хранятся в облаке Yandex Cloud на серверах в России.'),
+        ('h', 'На какой срок'),
+        ('p', 'На один год со дня отправки заявки или до отзыва согласия, если я отзову его раньше.'),
+        ('h', 'Как отозвать'),
+        ('p', f'Позвонить по номеру {PHONE} или написать по адресу: {WHERE}. После отзыва данные удалят в сроки, установленные законом.'),
+        ('p', f'Подробнее о том, как мы обращаемся с данными, — в <a href="{POLICY}">политике обработки персональных данных</a>.'),
+    ]),
+]
+_months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+_d = os.environ.get('RK_PUBDATE', '2026-12-30').split('-')
+DATE_RU = f'{int(_d[2])} {_months[int(_d[1]) - 1]} {_d[0]} года'
+
+
+def legal_page(title, body, plain_):
+    o = []
+    for k, x in body:
+        if k == 'ul':
+            o.append('<ul>' + ''.join(f'<li>{y}</li>' for y in x) + '</ul>' if plain_ else
+                     '<ul style="margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px; font-size:17px; line-height:1.5">' + ''.join(f'<li style="text-wrap:pretty">{y}</li>' for y in x) + '</ul>')
+            continue
+        x = x.replace('__DATE__', DATE_RU).replace(PHONE, f'<a href="tel:{TEL}">{PHONE.replace(" ", NBSP)}</a>')
+        if plain_:
+            o.append(f'<h2>{x}</h2>' if k == 'h' else f'<p>{x}</p>')
+            continue
+        x = x.replace('<a href', '<a style="color:#1F3A2A; text-underline-offset:3px" href')
+        o.append(f'<h2 style="margin:20px 0 0; font-size:clamp(20px,1.8vw,24px); line-height:1.2; font-weight:500">{x}</h2>' if k == 'h'
+                 else f'<p style="margin:0; font-size:17px; line-height:1.55; text-wrap:pretty">{x}</p>')
+    if plain_:
+        return f'<div id="rk-static"><h1>{title}</h1>{"".join(o)}</div>\n'
+    main = ('<main id="rc-main" style="flex:1; padding-bottom:clamp(56px,8vw,112px)">\n<article style="max-width:760px; margin:0 auto; padding:clamp(32px,5vw,72px) clamp(16px,4vw,40px) 0; display:flex; flex-direction:column; gap:14px">\n'
+            f'<h1 style="margin:0 0 12px; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.02em; text-wrap:balance">{title}</h1>\n' + '\n'.join(o) + '\n</article>\n')
+    return HEAD + '\n\n' + main + FOOT
+
+
+NBSP = '\u00a0'
+for slug, title, descr, body in LEGAL:
+    fn = f'{slug}.txt'
+    write(fn, block(lh, absolutize(legal_page(title, body, False)), absolutize(ls3), legal_page(title, body, True), jsonld(crumbs(('Главная', '/'), (title, '/' + slug)))))
+    pages.append(dict(file=fn, alias=slug, name=title, title=title + ' — «Рыжий кот», Раменское', descr=descr))
 
 open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8').write(json.dumps(pages, ensure_ascii=False, indent=1))
 for p in pages:

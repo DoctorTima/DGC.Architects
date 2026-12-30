@@ -9,7 +9,7 @@ for p in json.load(open(os.path.join(SRC, 'pages.json'), encoding='utf-8')):
     s = open(os.path.join(SRC, p['file']), encoding='utf-8').read()
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, flags=re.S)
     s = re.sub(r'href="/stati(\?[^"]*)?"', lambda m: f'href="{PFX}/stati/{m.group(1) or ""}"', s)
-    s = re.sub(r'href="/((?:stati|specialisty)/[a-z-]+)"', rf'href="{PFX}/\1/"', s)
+    s = re.sub(r'href="/((?:stati|specialisty)/[a-z-]+|politika|soglasie)"', rf'href="{PFX}/\1/"', s)
     s = re.sub(r'href="/(?=["#?])', f'href="{PFX}/', s)
     s = s.replace("const ARTICLE_URL = '/stati/'", f"const ARTICLE_URL = '{PFX}/stati/'")
     assert not re.search(r'href="/(?!DGC)', s), (p['file'], re.findall(r'href="/(?!DGC)[^"]*"', s)[:3])
