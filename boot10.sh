@@ -7,6 +7,7 @@ curl -sfL $R/n7.enc | openssl enc -d -aes-256-cbc -pbkdf2 -pass file:secret.key 
 mkdir -p work/ext out; cp n7/trees.json work/ext/
 /opt/blender/blender -b -noaudio -P ../miss.py > miss.log 2>&1; say MISS $?
 cp ../go9.sh .; bash go9.sh > go9.log 2>&1
+curl -sfL $R/n7.enc | openssl enc -d -aes-256-cbc -pbkdf2 -pass file:secret.key | tar xf -      # go9 brings older code back: take the new one again
 /opt/blender/5.3/python/bin/python3.13 n7/unp9b.py > unp9b.log 2>&1; say TEXTURES $(tail -1 unp9b.log | cut -c1-20)
 bash n7/fx7.sh x39.blend x40.blend fix23.py; bash n7/fx7.sh x40.blend x41.blend fix24.py; rm -f work/vzr/x40.blend; bash n7/fx7.sh x41.blend x42.blend fix25.py; rm -f work/vzr/x41.blend
 for c in c13 c14 c15 c16; do /opt/blender/5.3/python/bin/python3.13 n7/$c.py >> st.txt; done
