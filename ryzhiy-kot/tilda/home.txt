@@ -1527,4 +1527,4 @@ class Component extends DCLogic {
 <script>(function(d){var b=d.body,h=d.createElement('div'),s=d.getElementById('rk-static');h.innerHTML=d.getElementById('rk-tpl').textContent;b.insertBefore(h.firstElementChild,b.firstChild);if(s)s.remove();})(document);</script>
 <script src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/vendor/react.production.min.js"></script>
 <script src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/vendor/react-dom.production.min.js"></script>
-<script src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/support.js?v=1230"></script>
+<script src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/support.js?v=1231"></script>
