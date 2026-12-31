@@ -34,7 +34,7 @@ class Site:
     # ---------- картинки
     def scimg(s,k,suf,alt,sizes,lazy,cls=''):
         big={'rec':2000}.get(k,2400); n=f'img/{k}{suf}'; W=big; ar=S[k]['ar'] if k in S else REC['ar']
-        return f'<img{" class="+chr(34)+cls+chr(34) if cls else ""} src="{s.a(n)}-1400.webp" srcset="{s.a(n)}-1400.webp 1400w, {s.a(n)}-{big}.webp {big}w" sizes="{sizes}" width="{W}" height="{round(W/ar)}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+'>'
+        return f'<img{" class="+chr(34)+cls+chr(34) if cls else ""} src="{s.a(n)}-1400.webp" srcset="{s.a(n)}-900.webp 900w, {s.a(n)}-1400.webp 1400w, {s.a(n)}-{big}.webp {big}w" sizes="{sizes}" width="{W}" height="{round(W/ar)}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+'>'
     def gimg(s,n,alt,lazy=True,sizes='(max-width:860px) 100vw, 60vw',extra=''):
         w,h,w2,h2=GAL[n]; return f'<img src="{s.a("gal/"+n+"_s.webp")}" srcset="{s.a("gal/"+n+"_s.webp")} {w2}w, {s.a("gal/"+n+".webp")} {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else '')+f'{extra}>'
     # ---------- сцена
@@ -101,7 +101,7 @@ class Site:
             st=';'.join(f'--{a}:{b}' for a,b in v.items())+f';--ar:{r1(ar,4)};--ny:{r1((1-y)*100,2)}%;--k:{col}'
             if k=='rec': t,m,hr,alt,tg=s.t('Вторая жизнь пятиэтажки','A&nbsp;second life for a&nbsp;five-storey block'),s.t('Реконструкция, статья в&nbsp;журнале','Renewal, an article in the&nbsp;journal'),JOURNAL+'#rec-vtoraya-zhizn-pyatietazhki',s.t('Пятиэтажка после реконструкции','The five-storey block after renewal'),'pub'
             else: P=X.P[k]; t,m,hr,alt,tg=P['t'][s.l!='ru'],X.CARD[k][s.l!='ru'],None if k in('luk','block') else s.h(f'projects/{k}/'),P['alt'][s.l!='ru'],X.TAG[k]
-            wd=wide and (i%5==0 or (i==len(ks)-1 and i%5 in(1,3))); sz='(max-width:860px) 112vw, '+('100vw' if wd else '56vw'); lz=lazy or i>1
+            wd=wide and (i%5==0 or (i==len(ks)-1 and i%5 in(1,3))); sz='(max-width:860px) 74vw, '+('100vw' if wd else '56vw'); lz=lazy or i>1
             el='a' if hr else 'div'; o+=f'<{el} class="tl{" wd" if wd else ""}" data-k="{tg}" style="{st}"'+(f' href="{hr}"' if hr else '')+f'><span class="tw pic0"><span class="tb im">{s.scimg(k,"",alt,sz,lz)}<span class="tm0"><b>{n}</b></span>{s.scimg(k,"-f","",sz,True,"fr")}</span></span><span class="tc"><span>{t}</span>{f"<em>{s.t(chr(1057)+chr(1082)+chr(1086)+chr(1088)+chr(1086),chr(67)+'oming soon')}</em>" if not hr else ""}<small>{m}</small></span></{el}>'
         return f'<div class="ts w">{o}</div>\n'
     def himg(s,k): return f'<img src="{s.a(f"img/h-{k}-1500.webp")}" srcset="{s.a(f"img/h-{k}-1500.webp")} 1500w, {s.a(f"img/h-{k}-2400.webp")} 2400w" sizes="(max-width:860px) 170vw, 100vw" width="{TOP[k]["w"]}" height="{TOP[k]["h"]}" alt="" loading="lazy" decoding="async">'
