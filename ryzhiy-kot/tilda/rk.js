@@ -10,7 +10,8 @@
   (function () {
     var vp = d.querySelector('meta[name=viewport]') || d.head.appendChild(d.createElement('meta'));
     vp.name = 'viewport'; vp.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
-    var st = d.createElement('style'); st.textContent = 'html,body{touch-action:pan-x pan-y}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}';
+    var st = d.createElement('style'); st.textContent = 'html,body{touch-action:pan-x pan-y}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
+      '.t-tildalabel,#tildacopy{display:none!important}';   // надпись Тильды выключена в тарифе, но один из её серверов ещё отдаёт старую копию двух страниц
     d.head.appendChild(st);
     var no = function (e) { e.preventDefault(); }, hard = { passive: false };
     ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { d.addEventListener(n, no, hard); });   // Safari на айфоне и айпаде
