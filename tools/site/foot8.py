@@ -6,7 +6,7 @@ y0,y1,yb=int(H*.215),int(H*.60),int(H*.93); y=np.arange(H)[:,None]; t=np.clip((y
 # небо над лесом: светлое и ровное, его убираем совсем
 L=a.mean(2); sat=a.max(2)-a.min(2); hor=int(H*.34); sky=np.clip((L-150)/22,0,1)*np.clip((30-sat)/14,0,1); sky[hor:]=0; al=al*(1-sky)
 # лёгкая теплота дальнего плана
-fog=np.array([217,207,187],np.float32); k=(1-t)*.55; a=a*(1-k[...,None])+fog*k[...,None]
+fog=np.array([220,213,201],np.float32); k=(1-t)*.55; a=a*(1-k[...,None])+fog*k[...,None]
 o=np.dstack([a.clip(0,255),al*255]).round().astype(np.uint8)[y0:yb]; I=Image.fromarray(o,'RGBA')
 for w in (2400,1400): I.resize((w,round(I.height*w/2400)),Image.LANCZOS).save(O+f'foot-{w}.webp',quality=80,method=6)
 print(I.size)

@@ -27,8 +27,7 @@ EQN=('Часть списка проекта SCANDI. Цены на&nbsp;25&nbsp;
 ST=[('Эскиз','Эскизный проект: планировки, фасады и образ дома.','Concept','Concept design: plans, facades and the look of the house.','1&nbsp;000'),
 ('Архитектура','Эскиз и архитектурный раздел.','Architecture','Concept and architectural drawings.','2&nbsp;000'),
 ('Конструктив','Эскиз, архитектура и конструктивный раздел.','Structure','Concept, architecture and structure.','3&nbsp;000'),
-('Инженерия','Эскиз, архитектура, конструктив и инженерные разделы.','Engineering','Concept, architecture, structure and engineering.','4&nbsp;000'),
-('Полный проект','Полный проект дома, все разделы.','Full project','The full house project, all sections.','5&nbsp;000')]
+('Полный проект','Полный проект дома со\u00a0всеми разделами: архитектура, конструктив и\u00a0инженерия.','Full project','The full house project with all sections: architecture, structure and engineering.','4&nbsp;000')]
 DOCS=[('План полов первого этажа','Ground floor: floor finishes'),('План отделки стен первого этажа','Ground floor: wall finishes'),('План потолков первого этажа','Ground floor: ceilings'),('Кухня-гостиная, отделка стен','Kitchen and living room: wall finishes'),('Развёртки кухни','Kitchen elevations'),('Развёртки санузлов','Bathroom elevations')]
 FACTS={
 'posad':[('Дом','House','146,7&nbsp;м²','146.7&nbsp;m²'),('Баня','Banya','57,3&nbsp;м²','57.3&nbsp;m²'),('Навес и&nbsp;хозблок','Carport and storage','66,8&nbsp;м²','66.8&nbsp;m²'),('В&nbsp;доме','Inside','3&nbsp;спальни и&nbsp;кабинет','3&nbsp;bedrooms and a&nbsp;study')],

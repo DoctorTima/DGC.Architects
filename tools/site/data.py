@@ -26,7 +26,7 @@ HERO=[('kolos',(.31,0.47),0,33.8,'15.7% 33.2%,25.6% 33.4%,26.0% 32.0%,26.6% 32.0
 ('slavic',(.5,0.56),0,22.6,'56% 18.1%,100% 27%,100% 100%,0 100%,0 63%,8% 60.8%')]
 # имя на первом экране: (ширина, центр) на телефоне и на компьютере
 HN=dict(pine=((.72,.585),(.7,.5)),scandi=((.55,.32),(.38,.515)),wabi=((.86,.5),(.58,.5)))
-TONE=dict(slavic='#E2D8C4',posad='#D8D1C2',scandi='#E4D7BF',kolos='#E6DAC0',wabi='#DECFBE',pestovo='#D9DCCE',pine='#C9C9B8',cube='#E0CFB9',brick='#E3D3C2')
+TONE=dict(slavic='#e2dbcd',posad='#e2ded6',scandi='#e5dfd5',kolos='#e4ddcf',wabi='#e5dfd6',pestovo='#e2dfd6',pine='#e2ded6',cube='#e3ddd4',brick='#e4dcd7')
 # плитки «Все проекты»: ширина имени (доля плитки), сдвиг имени, приближение картинки, точка по горизонтали. rec: своя картинка
 TL=dict(slavic=(.86,0,1,.5),posad=(.8,0,1,.5),scandi=(.385,.035,1,.5),kolos=(.86,0,1,.5),wabi=(.66,0,1,.5),pestovo=(.88,0,1,.5),pine=(.9,0,1,.5),cube=(.8,0,1,.5),brick=(.9,0,1,.5),block=(.84,0,1.16,.56),luk=(.84,0,1,.5),rec=(.8,0,1,.5))
 REC=dict(n='REC.',ar=2000/1543,y=.405,k='#8C2D3E')
@@ -49,7 +49,12 @@ SN={
 # второе время суток: (что показано сразу, картинка второго, цвет имени на ней)
 DN=dict(kolos=('d','kolos-n','#F1E3C6'),pestovo=('d','pestovo-n','#E9E4D8'),brick=('d','brick-n','#F0DCC9'),cube=('n','cube-n','#8E4216'),posad=('n','sc-posad-n','#7A5A3A'))
 SF=dict(posad='sc-posad')
-# фон страницы проекта днём и вечером
-ZN=dict(kolos=('#eadfc6','#2A251C'),pestovo=('#e0e2d6','#23292A'),brick=('#e8ddd0','#2B241F'),cube=('#e6dccb','#241d15'),posad=('#dfddcf','#232622'),slavic=('#e7dfd0','#282A29'),scandi=('#ebe2d2','#2A2319'))
+# фон страницы проекта днём и вечером: чуть тёплый, в тон земле на кадре
+ZN=dict(kolos=('#e4ddcf','#282521'),pestovo=('#e2dfd6','#242928'),brick=('#e4dcd7','#282422'),cube=('#e3ddd4','#231f1a'),posad=('#e2ded6','#222523'),slavic=('#e2dbcd','#282a29'),scandi=('#e5dfd5','#28231d'),wabi=('#e5dfd6','#28231d'),pine=('#e2ded6','#232520'))
+CARDS='#e5dfd6'; PAPER='#e6e1d9'; FOOT='#dcd5c9'; NIGHT='#242421'; HB='#1c1b18'
+# продолжение кадра за край (доли ширины картинки, как в scene10.py) и где кадр начинает таять внизу (доля его высоты)
+ET,EB=.30,.34; XB=dict(posad=0,scandi=.03,wabi=.04,pine=.06)
+# цвет неба у верхнего края страницы: день, вечер
+SKYT=dict(slavic=('#bfc0c1',)*2,kolos=('#d0d3d4','#7c7e82'),pestovo=('#dbdde1','#6c7178'),brick=('#c6c9cc','#63666b'),cube=('#d3d2cf','#363c43'),posad=('#d2d4d2','#2a2e2f'),scandi=('#997f59',)*2,wabi=('#694731',)*2,pine=('#5d6468',)*2)
 # для этих проектов у телефона свой вырезанный передний слой (h-<имя>-pf.webp)
 PF=('cube',)
