@@ -24,7 +24,7 @@ function filesFor(level) {
   const L = [];
   const add = (p) => { const f = path.join(root, p); if (fs.existsSync(f)) L.push(f); };
   if (level === 'page') {
-    ['js/journal.js', 'js/story-frames.js', 'js/dolina.js', 'wabi-sabi/page.js', 'brief/brief.js'].forEach(add);
+    ['js/journal.js', 'js/story-frames.js', 'js/dolina.js', 'wabi-sabi/page.js', 'brief/brief.js', 'site/js/site.js', 'site/js/plot.js', 'site/js/interior.js'].forEach(add);
     // опросные листы клиентов: brief/<клиент>/questions.js
     const bd = path.join(root, 'brief');
     if (fs.existsSync(bd)) fs.readdirSync(bd, {withFileTypes: true}).forEach(e => { if (e.isDirectory()) add('brief/' + e.name + '/questions.js'); });
@@ -34,7 +34,7 @@ function filesFor(level) {
       const p = path.join(d, e.name); if (e.isDirectory()) rec(p); else if (p.endsWith('.js')) L.push(p);
     });
     rec(dir);
-    add('assets/dolina/review/viewer.js'); add('assets/dolina/review/drawings.js'); add('wabi-sabi/viewer.js');
+    add('assets/dolina/review/viewer.js'); add('assets/dolina/review/drawings.js'); add('wabi-sabi/viewer.js'); add('site/js/plot-viewer.js'); add('site/js/interior-viewer.js');
   }
   return L;
 }

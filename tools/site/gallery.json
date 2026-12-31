@@ -1,0 +1,312 @@
+{
+"slavic": [
+[
+"Улица посёлка",
+"A street in the settlement"
+],
+[
+"Дом с террасой на крыше",
+"House with a roof terrace"
+],
+[
+"Посёлок сверху",
+"The settlement from above"
+],
+[
+"Одноэтажный дом",
+"Single-storey house"
+],
+[
+"Павильон",
+"The pavilion"
+],
+[
+"Дом с открытой лестницей",
+"House with an outdoor staircase"
+],
+[
+"Дом, сад и амфитеатр",
+"House, garden and amphitheatre"
+],
+[
+"Въезд",
+"The entrance"
+]
+],
+"brick": [
+[
+"Дом с улицы",
+"From the street"
+],
+[
+"Дорожка к двери",
+"Path to the door"
+],
+[
+"Навес со стороны двора",
+"The canopy from the yard"
+],
+[
+"Гостиная и кухня",
+"Living room and kitchen"
+],
+[
+"Стол под навесом",
+"Table under the canopy"
+],
+[
+"Гостиная с видом на сад",
+"Living room facing the garden"
+],
+[
+"Спальня под крышей",
+"Bedroom under the roof"
+],
+[
+"Вечер",
+"Evening"
+]
+],
+"pestovo": [
+[
+"С улицы",
+"From the street"
+],
+[
+"Торец дома",
+"The gable end"
+],
+[
+"Терраса",
+"The terrace"
+],
+[
+"Из сада",
+"From the garden"
+],
+[
+"Вдоль забора",
+"Along the fence"
+],
+[
+"Навес вечером",
+"The carport in the evening"
+]
+],
+"kolos": [
+[
+"Главный фасад",
+"Main facade"
+],
+[
+"Подход к входу",
+"Approach to the entrance"
+],
+[
+"Холл",
+"The hall"
+],
+[
+"Рёбра из фанеры",
+"Plywood fins"
+],
+[
+"Бар",
+"The bar"
+],
+[
+"Лестница",
+"The staircase"
+],
+[
+"Второй этаж",
+"Upper floor"
+],
+[
+"Вечер",
+"Evening"
+]
+],
+"pine": [
+[
+"С дороги",
+"From the road"
+],
+[
+"Вход и навес",
+"Entrance and carport"
+],
+[
+"Дом и въезд",
+"House and driveway"
+],
+[
+"Дорожка в лесу",
+"Path in the forest"
+],
+[
+"Ворота",
+"The gate"
+],
+[
+"Терраса на крыше",
+"Roof terrace"
+]
+],
+"cube": [
+[
+"Осень",
+"Autumn"
+],
+[
+"Холл",
+"The hall"
+],
+[
+"Рядом с университетом",
+"Next to the university"
+],
+[
+"Диваны у стекла",
+"Sofas by the glass"
+],
+[
+"Второй этаж",
+"Upper floor"
+],
+[
+"Лекторий",
+"Lecture hall"
+],
+[
+"Ночь",
+"Night"
+]
+],
+"scandi": [
+[
+"Гостиная",
+"Living room"
+],
+[
+"Спальня",
+"Bedroom"
+],
+[
+"Кухня-гостиная",
+"Kitchen and living room"
+],
+[
+"Игровая",
+"Playroom"
+],
+[
+"Ванная",
+"Bathroom"
+],
+[
+"Комната с&nbsp;рабочим местом",
+"Room with a desk"
+],
+[
+"Детская под крышей",
+"Children’s room under the roof"
+],
+[
+"Гостевая",
+"Guest room"
+],
+[
+"Стол на кухне",
+"Kitchen table"
+],
+[
+"Коридор",
+"Hallway"
+]
+],
+"posad": [
+[
+"Участок сверху",
+"The plot from above"
+],
+[
+"Вход",
+"The entrance"
+],
+[
+"Баня у пруда",
+"The banya by the pond"
+],
+[
+"Терраса и костёр",
+"Terrace and fire pit"
+],
+[
+"Вдоль навеса к дому",
+"Along the carport to the house"
+],
+[
+"Южный фасад",
+"South facade"
+],
+[
+"Терраса бани",
+"Banya terrace"
+],
+[
+"У костра",
+"By the fire"
+]
+],
+"wabi": [
+[
+"Гостиная",
+"Living room"
+],
+[
+"Кухня",
+"Kitchen"
+],
+[
+"Кабинет",
+"Study"
+],
+[
+"Терраса",
+"Terrace"
+],
+[
+"Спальня",
+"Bedroom"
+],
+[
+"Гостиная, вид на кухню",
+"Living room towards the kitchen"
+],
+[
+"Ванная",
+"Bathroom"
+],
+[
+"Прихожая",
+"Hallway"
+]
+],
+"luk": [
+[
+"Библиотека",
+"The library"
+],
+[
+"Дом в лесу",
+"A house in the forest"
+]
+],
+"block": [
+[
+"Три дома в ряд",
+"Three houses in a row"
+]
+]
+}
