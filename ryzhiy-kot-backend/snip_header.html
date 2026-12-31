@@ -1,0 +1,34 @@
+<header class="rk-head">
+<div class="rk-bar">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
+<a href="__HOME__" aria-label="Рыжий кот, Раменское — на главную" style="display:flex; align-items:center; gap:12px; flex:none; text-decoration:none; color:#1F3A2A; min-height:44px">
+<img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px; display:block">
+<span style="display:flex; flex-direction:column; line-height:1.15; white-space:nowrap"><span style="font-size:18px; font-weight:500">Рыжий кот</span><span style="font-size:13px; color:#635A45">Раменское</span></span>
+</a>
+<nav class="rk-wide" aria-label="Основное меню" style="align-items:center; gap:clamp(16px,2vw,28px)">
+<a href="__HOME__#zaprosy" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">С чем помогаем</a>
+<a href="__HOME__#specialisty" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Специалисты и цены</a>
+<a href="__LIST__"__CUR__ style="font-size:16px; font-weight:500; color:#1F3A2A; padding:10px 0; text-underline-offset:6px; text-decoration:__CUR_DECO__" style-hover="text-decoration:underline">Статьи</a>
+<a href="__HOME__#kak-dobratsya" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Как добраться</a>
+<a href="__HOME__#zapis" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 18px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="rk-narrow" style="align-items:center; gap:8px">
+<a class="rk-cta-sm" href="__HOME__#zapis" style="align-items:center; min-height:44px; padding:10px 16px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap" style-hover="background:#F2742A">Записаться</a>
+<button class="rk-burger" type="button" aria-expanded="false" aria-controls="rk-menu" aria-label="Открыть меню" onClick="{{ toggleMenu }}" style="width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:14px; border:1px solid #E8D9BF; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent">
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px"></span>
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px"></span>
+</button>
+</div>
+</div>
+</div>
+<div class="rk-veil" aria-hidden="true" onClick="{{ closeMenu }}"></div>
+<nav id="rk-menu" class="rk-menu" aria-label="Основное меню">
+<div style="padding:8px clamp(16px,4vw,40px) 20px; display:flex; flex-direction:column">
+<a href="__HOME__#zaprosy" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">С чем помогаем</a>
+<a href="__HOME__#specialisty" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Специалисты и цены</a>
+<a href="__LIST__"__CUR__ onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Статьи</a>
+<a href="__HOME__#kak-dobratsya" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Как добраться</a>
+</div>
+</nav>
+</header>
+<div class="rk-head-space" aria-hidden="true"></div>

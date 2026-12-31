@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Статьи — психологический центр «Рыжий кот», Раменское</title>
+<meta name="description" content="Статьи психологического центра «Рыжий кот» в Раменском: о чувствах, отношениях и терапии простыми словами.">
+<link rel="icon" href="assets/cat_clean.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBF1E1;color:#1F3A2A;font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:#1F3A2A}
+a:hover{color:#1F3A2A}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #1F3A2A;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+.rk-wide{display:none}.rk-narrow{display:flex}.rk-cta-sm{display:inline-flex}.rk-only-sm{display:none}.rk-only-lg{display:block}
+@media (min-width:1000px){.rk-wide{display:flex}.rk-narrow{display:none}}
+@media (max-width:359px){.rk-cta-sm{display:none}}
+@media (max-width:699px){.rk-only-sm{display:block}.rk-only-lg{display:none}}
+__HEAD_CSS__
+</style>
+</helmet>
+<div style="min-height:100vh; display:flex; flex-direction:column">
+__HEADER__
+
+<main style="flex:1; padding-bottom:clamp(56px,8vw,112px)">
+<section style="overflow:hidden">
+<div style="max-width:1280px; margin:0 auto; padding:clamp(24px,4vw,48px) clamp(16px,4vw,40px) 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(16px,4vw,56px); align-items:end">
+<div style="display:flex; flex-direction:column; gap:18px; padding-bottom:clamp(20px,3vw,40px); min-width:0">
+<nav aria-label="Хлебные крошки">
+<ol style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; font-size:15px; color:#635A45">
+<li><a href="__HOME__" style="color:#635A45; text-underline-offset:3px">Главная</a></li>
+<li aria-hidden="true">/</li>
+<li aria-current="page">Статьи</li>
+</ol>
+</nav>
+<div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px">
+<h1 style="margin:0; font-size:clamp(40px,6vw,76px); line-height:1.02; font-weight:500; letter-spacing:-0.025em">Статьи</h1>
+<img class="rk-only-sm" aria-hidden="true" src="assets/cats-sm/book.webp" alt="" width="352" height="440" style="flex:none; width:auto; height:96px; margin:-24px 0 -2px">
+</div>
+<p style="margin:0; font-size:clamp(18px,1.6vw,22px); line-height:1.45; color:#635A45; max-width:30em; text-wrap:pretty">Простыми словами о чувствах, отношениях и терапии — от специалистов центра «Рыжий кот».</p>
+</div>
+<div class="rk-only-lg" aria-hidden="true">
+<div style="display:flex; justify-content:center; align-items:flex-end">
+<img src="assets/cats-sm/book.webp" alt="" width="352" height="440" style="display:block; width:auto; height:clamp(180px,22vw,300px); margin-bottom:-6px">
+</div>
+</div>
+</div>
+<div style="border-top:1px solid #E8D9BF"></div>
+</section>
+
+<div style="max-width:1280px; margin:0 auto; padding:clamp(24px,3vw,40px) clamp(16px,4vw,40px) 0; display:flex; flex-direction:column; gap:clamp(24px,3vw,36px)">
+<div role="group" aria-label="Темы статей" style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{ topics }}" as="t" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; border-radius:999px; border:1.5px solid #1F3A2A; background:{{ t.bg }}; color:{{ t.fg }}; font-size:16px; font-weight:500; cursor:pointer; transition:background-color 200ms ease, color 200ms ease">{{ t.name }} <span style="font-size:14px; opacity:0.7">{{ t.count }}</span></button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin:0; font-size:15px; color:#635A45">{{ shownText }}</p>
+<ul ref="{{ gridRef }}" style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:clamp(16px,2vw,24px)">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="7">
+<li data-reveal="" style="display:flex">
+<a href="{{ c.href }}" style="flex:1; display:flex; flex-direction:column; border-radius:28px; background:#FBF1E1; border:1px solid #E8D9BF; overflow:hidden; color:#1F3A2A; text-decoration:none; transition:transform 240ms cubic-bezier(0.22,0.61,0.36,1), border-color 240ms ease, box-shadow 240ms ease" style-hover="transform:translateY(-5px); border-color:#1F3A2A; box-shadow:0 14px 30px rgba(31,58,42,0.12)">
+<span aria-hidden="true" style="display:flex; justify-content:center; align-items:flex-end; height:190px; background:{{ c.bg }}; overflow:hidden">
+<img src="assets/cats-sm/{{ c.cat }}.webp" alt="" width="{{ c.catW }}" height="{{ c.catH }}" loading="lazy" style="display:block; width:auto; height:{{ c.catH2 }}px; margin-bottom:-4px">
+</span>
+<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:20px 22px 22px">
+<span style="display:flex; flex-wrap:wrap; gap:8px 12px; font-size:14px; color:#635A45"><span style="font-weight:600; color:#1F3A2A">{{ c.topicName }}</span><span>{{ c.minutes }} мин чтения</span></span>
+<span style="font-size:clamp(21px,1.8vw,25px); line-height:1.2; font-weight:500; text-wrap:balance">{{ c.title }}</span>
+<span style="font-size:16px; line-height:1.45; color:#635A45; text-wrap:pretty">{{ c.card }}</span>
+<span aria-hidden="true" style="margin-top:auto; padding-top:6px; font-size:16px; font-weight:500">Читать →</span>
+</span>
+</a>
+</li>
+</sc-for>
+</ul>
+<aside style="background:#CBE68C; border-radius:28px; padding:clamp(24px,4vw,48px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 40px; margin-top:clamp(16px,3vw,40px)">
+<div style="display:flex; flex-direction:column; gap:8px; max-width:34em">
+<p style="margin:0; font-size:clamp(24px,2.6vw,34px); line-height:1.15; font-weight:500">Можно начать с разговора</p>
+<p style="margin:0; font-size:17px">Выберите специалиста и удобное время — мы свяжемся, чтобы подтвердить запись.</p>
+</div>
+<a href="__HOME__#zapis" style="display:inline-flex; align-items:center; gap:14px; min-height:52px; padding:14px 22px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Записаться <span aria-hidden="true">↗</span></a>
+</aside>
+</div>
+</main>
+
+<footer style="background:#1F3A2A; color:#FBF1E1; padding:clamp(36px,5vw,56px) 0 calc(28px + env(safe-area-inset-bottom))">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px 32px; font-size:15px; color:#E8D9BF">
+<div style="display:flex; align-items:center; gap:12px">
+<img src="assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px">
+<span style="display:flex; flex-direction:column; line-height:1.15"><span style="font-size:17px; font-weight:500; color:#FBF1E1">Рыжий кот</span><span style="font-size:13px">Психологический центр · Раменское</span></span>
+</div>
+<nav aria-label="Ссылки в подвале" style="display:flex; flex-wrap:wrap; gap:8px 24px">
+<a href="__HOME__" style="color:#FBF1E1; min-height:36px; display:flex; align-items:center; text-underline-offset:3px">Главная</a>
+<a href="__HOME__#specialisty" style="color:#FBF1E1; min-height:36px; display:flex; align-items:center; text-underline-offset:3px">Специалисты и цены</a>
+<a href="__HOME__#zapis" style="color:#FBF1E1; min-height:36px; display:flex; align-items:center; text-underline-offset:3px">Запись</a>
+</nav>
+<div style="flex-basis:100%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; padding-top:16px; border-top:1px solid #3B5844; font-size:14px">
+<div style="display:flex; flex-wrap:wrap; gap:8px 24px">
+<a href="tel:+79260443343" style="color:#FBF1E1; text-decoration:none">+7 926 044-33-43</a>
+<span>Раменское, Северное шоссе, д. 10</span>
+<a href="__HOME__#privacy" style="color:#FBF1E1; text-underline-offset:3px">Политика обработки персональных данных</a>
+<span>© 2026 Рыжий кот · Раменское</span>
+</div>
+__CREDIT__
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ARTICLES = __LIST_JSON__;
+const TOPICS = __TOPIC_LIST_JSON__;
+const CAT_SIZE = { armchair: [330, 440], book: [352, 440], cheer: [330, 440], diploma: [330, 440], think: [440, 330], wave: [330, 440] };
+const ARTICLE_URL = '__ARTICLE__';
+const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return one; if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few; return many; };
+
+__RK_JS__
+class Component extends DCLogic {
+__NAV_METHODS__
+  gridRef = React.createRef();
+  state = { topic: 'all' };
+  componentDidMount() {
+    this.navMount();
+    requestAnimationFrame(() => { if (!this._dead) this._unreveal = rkReveal(this.gridRef.current); });
+    try { const t = new URLSearchParams(location.search).get('t'); if (t && TOPICS.some(x => x.id === t)) this.setState({ topic: t }); } catch (e) {}
+  }
+  pick(id) {
+    if (id === this.state.topic) return;
+    if (this._unreveal) { this._unreveal(); this._unreveal = null; }
+    this.setState({ topic: id }, () => {
+      const g = this.gridRef.current;
+      if (!g || rkReduce() || !Element.prototype.animate) return;
+      Array.from(g.children).slice(0, 8).forEach((el, i) => { try { el.animate([{ opacity: 0, transform: 'translate3d(0,10px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], { duration: 300, delay: i * 40, easing: RK_EASE, fill: 'backwards' }); } catch (e) {} });
+    });
+    try { const u = new URL(location.href); if (id === 'all') u.searchParams.delete('t'); else u.searchParams.set('t', id); history.replaceState(null, '', u.toString()); } catch (e) {}
+  }
+  componentWillUnmount() { this._dead = true; this.navUnmount(); if (this._unreveal) this._unreveal(); }
+  renderVals() {
+    const cur = this.state.topic;
+    const names = {}; TOPICS.forEach(t => { names[t.id] = t.name; });
+    const list = ARTICLES.filter(a => cur === 'all' || a.topic === cur);
+    return {
+      ...this.navVals(), gridRef: this.gridRef,
+      topics: TOPICS.map(t => { const on = t.id === cur; const count = t.id === 'all' ? ARTICLES.length : ARTICLES.filter(a => a.topic === t.id).length; return { name: t.name, count, pressed: on ? 'true' : 'false', bg: on ? '#1F3A2A' : 'transparent', fg: on ? '#FBF1E1' : '#1F3A2A', pick: () => this.pick(t.id) }; }),
+      shownText: (cur === 'all' ? 'Все статьи' : names[cur]) + ': ' + list.length + ' ' + plural(list.length, 'статья', 'статьи', 'статей'),
+      cards: list.map(a => { const cs = CAT_SIZE[a.cat] || [330, 440]; return { href: ARTICLE_URL + '?a=' + a.slug, title: a.title, card: a.card, bg: a.bg, cat: a.cat, catW: cs[0], catH: cs[1], catH2: cs[1] > cs[0] ? 176 : 150, minutes: a.minutes, topicName: names[a.topic] || '' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,21 @@ button{font-family:inherit}
 @media (min-width:1000px){.rk-wide{display:flex}.rk-narrow{display:none}}
 @media (max-width:359px){.rk-cta-sm{display:none}}
 @media (max-width:699px){.rk-only-sm{display:block}.rk-only-lg{display:none}}
+/* Шапка закреплена сверху. Telegram на айфоне рисует страницу и над верхним краем окна, под своими кнопками:
+   подложка того же цвета над шапкой закрывает там текст. Меню и затемнение — только прозрачность и сдвиг. */
+.rk-head{position:fixed;top:0;left:0;right:0;z-index:40;background:#FBF1E1}
+.rk-head::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:180px;background:#FBF1E1}
+.rk-head-space{flex:none;height:73px}
+.rk-bar{position:relative;z-index:2;background:#FBF1E1;border-bottom:1px solid #E8D9BF}
+.rk-menu{position:absolute;z-index:1;top:100%;left:0;right:0;max-height:calc(calc(100*var(--rkh,1vh)) - 73px);overflow-y:auto;overscroll-behavior:contain;background:#FBF1E1;border-bottom:1px solid #E8D9BF;border-radius:0 0 24px 24px;visibility:hidden;opacity:0;transform:translateY(-18px);transition:opacity 170ms ease,transform 200ms ease,visibility 0s linear 200ms}
+.rk-veil{position:fixed;z-index:0;top:0;left:0;right:0;bottom:-180px;background:rgba(31,58,42,0.32);cursor:pointer;-webkit-tap-highlight-color:transparent;visibility:hidden;opacity:0;transition:opacity 200ms ease,visibility 0s linear 200ms}
+.rk-open .rk-menu{visibility:visible;opacity:1;transform:none;transition:opacity 130ms ease,transform 300ms cubic-bezier(0.22,0.61,0.36,1),visibility 0s}
+.rk-open .rk-veil{visibility:visible;opacity:1;transition:opacity 260ms ease,visibility 0s}
+.rk-burger{-webkit-tap-highlight-color:transparent}
+.rk-burger span{transition:transform 240ms cubic-bezier(0.22,0.61,0.36,1)}
+.rk-open .rk-burger span:first-child{transform:translateY(4px) rotate(45deg)}
+.rk-open .rk-burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (min-width:1000px){.rk-menu,.rk-veil{display:none}}
 .rk-js x-dc,.rk-js #rk-static{display:none!important}
 html,body{height:auto!important}
 #dc-root,#dc-root>.sc-host{height:auto!important}
@@ -25,14 +40,15 @@ html,body{height:auto!important}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://ram.redcat.pro/"}, {"@type": "ListItem", "position": 2, "name": "Специалисты", "item": "https://ram.redcat.pro/#specialisty"}, {"@type": "ListItem", "position": 3, "name": "Юлия Хохрякова", "item": "https://ram.redcat.pro/specialisty/yuliya-khokhryakova"}]}</script>
 <div id="rk-static"><h1>Юлия Александровна Хохрякова</h1><p>Психолог. Взрослые и подростки. Частная практика 2 года.</p><p>Психолог с подготовкой в области педагогической психологии, психодиагностики и психологического консультирования. В работе — внимание к переживаниям, отношениям, личным границам и устойчивым жизненным сценариям.</p><h2>С чем работаю</h2><ul><li>Отношения: сложности в паре, конфликты, расставания, повторяющиеся сценарии, эмоциональная зависимость, трудности с близостью</li><li>Отношения с собой: самооценка и самоценность, внутренний критик, чувство вины и стыда, поиск внутренних опор</li><li>Личные границы: трудности с отказом, чрезмерная ответственность за других, отделение собственных желаний от чужих ожиданий</li><li>Эмоциональные состояния: тревога, напряжение, одиночество, чувство отвержения, эмоциональное истощение, трудности с проживанием сильных чувств</li><li>Кризисы и изменения: жизненные переходы, расставания, изменения в семье и отношениях, потеря привычных ориентиров</li><li>Травматический опыт: тяжёлые воспоминания и переживания прошлого; работа с ними в пределах профессиональной компетенции, в том числе с применением ДПДГ / EMDR</li><li>ВДА: последствия взросления в дисфункциональной семье, гиперответственность, сложности с доверием, близостью и собственными потребностями</li></ul><h2>Методы</h2><ul><li>Психологическое консультирование</li><li>ДПДГ / EMDR — в работе с травматическим опытом</li></ul><h2>Образование</h2><ul><li>2000–2006 — МПСИ, психолог</li><li>2006–2010 — ГУУ, менеджер</li><li>2021–2023 — МГУ им. М. В. Ломоносова, переподготовка по психоконсультированию и психодиагностике</li><li>2023–2024 — МГИ, 1 ступень</li><li>С 2025 — МАГ, 2 ступень, обучение продолжается</li></ul><h2>Стоимость</h2><ul><li>Консультация: 50 минут, 3 500 ₽</li></ul><p>Очно: Раменское или Москва — м. Полянка, Третьяковская, Павелецкая.</p><p>Перенос или отмена — не менее чем за 24 часа, иначе сессия оплачивается полностью.</p><p>Первая сессия — предоплата 1 000 ₽.</p><p><a href="/?spec=khokhryakova#zapis">Записаться к Юлии</a></p><h2>Другие специалисты центра</h2><ul><li><a href="/specialisty/mariya-korchagina">Мария Корчагина</a></li><li><a href="/specialisty/olga-tuvaykina">Ольга Тувайкина</a></li><li><a href="/specialisty/aleksandr-zyatchenkov">Александр Зятченков</a></li><li><a href="/specialisty/elena-molchanova">Елена Молчанова</a></li><li><a href="/specialisty/mariya-novikova">Мария Новикова</a></li><li><a href="/specialisty/yuliya-rogover">Юлия Роговер</a></li></ul></div>
 <script type="text/x-dc-template" id="rk-tpl"><x-dc>
-<div style="min-height:100vh; display:flex; flex-direction:column">
-<header style="position:sticky; top:0; z-index:40; background:#FBF1E1; border-bottom:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
+<div style="min-height:calc(100*var(--rkh,1vh)); display:flex; flex-direction:column">
+<header class="rk-head">
+<div class="rk-bar">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
 <a href="/" aria-label="Рыжий кот, Раменское — на главную" style="display:flex; align-items:center; gap:12px; flex:none; text-decoration:none; color:#1F3A2A; min-height:44px">
 <img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px; display:block">
 <span style="display:flex; flex-direction:column; line-height:1.15; white-space:nowrap"><span style="font-size:18px; font-weight:500">Рыжий кот</span><span style="font-size:13px; color:#635A45">Раменское</span></span>
 </a>
-<nav class="rk-wide" aria-label="Основное меню" style="align-items:center; gap:clamp(16px,2vw,28px)">
+<nav class="rk-wide" aria-label="Основное меню" style="align-items:center; gap:clamp(16px,calc(2*var(--rkw,1vw)),28px)">
 <a href="/#zaprosy" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">С чем помогаем</a>
 <a href="/#specialisty" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Специалисты и цены</a>
 <a href="/stati" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Статьи</a>
@@ -41,24 +57,27 @@ html,body{height:auto!important}
 </nav>
 <div class="rk-narrow" style="align-items:center; gap:8px">
 <a class="rk-cta-sm" href="/#zapis" style="align-items:center; min-height:44px; padding:10px 16px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap" style-hover="background:#F2742A">Записаться</a>
-<button ref="{{ burgerRef }}" type="button" aria-expanded="{{ menuExpanded }}" aria-controls="rk-menu" aria-label="{{ menuLabel }}" onClick="{{ toggleMenu }}" style="width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:14px; border:1px solid #E8D9BF; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent">
-<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1); transform:{{ bar1 }}"></span>
-<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1); transform:{{ bar2 }}"></span>
+<button class="rk-burger" type="button" aria-expanded="false" aria-controls="rk-menu" aria-label="Открыть меню" onClick="{{ toggleMenu }}" style="width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:14px; border:1px solid #E8D9BF; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent">
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px"></span>
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px"></span>
 </button>
 </div>
 </div>
-<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-<nav id="rk-menu" ref="{{ menuRef }}" aria-label="Основное меню" style="border-top:1px solid #E8D9BF; background:#FBF1E1; padding:8px clamp(16px,4vw,40px) 20px; display:flex; flex-direction:column">
+</div>
+<div class="rk-veil" aria-hidden="true" onClick="{{ closeMenu }}"></div>
+<nav id="rk-menu" class="rk-menu" aria-label="Основное меню">
+<div style="padding:8px clamp(16px,calc(4*var(--rkw,1vw)),40px) 20px; display:flex; flex-direction:column">
 <a href="/#zaprosy" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">С чем помогаем</a>
 <a href="/#specialisty" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Специалисты и цены</a>
 <a href="/stati" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Статьи</a>
 <a href="/#kak-dobratsya" onClick="{{ closeMenu }}" style="display:flex; align-items:center; min-height:56px; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Как добраться</a>
+</div>
 </nav>
-</sc-if>
 </header>
+<div class="rk-head-space" aria-hidden="true"></div>
 
-<main id="rc-main" style="flex:1; padding-bottom:clamp(56px,8vw,112px)">
-<div style="max-width:1280px; margin:0 auto; padding:clamp(24px,4vw,48px) clamp(16px,4vw,40px) 0; display:flex; flex-direction:column; gap:clamp(28px,4vw,48px)">
+<main id="rc-main" style="flex:1; padding-bottom:clamp(56px,calc(8*var(--rkw,1vw)),112px)">
+<div style="max-width:1280px; margin:0 auto; padding:clamp(24px,calc(4*var(--rkw,1vw)),48px) clamp(16px,calc(4*var(--rkw,1vw)),40px) 0; display:flex; flex-direction:column; gap:clamp(28px,calc(4*var(--rkw,1vw)),48px)">
 <nav aria-label="Хлебные крошки">
 <ol style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; font-size:15px; color:#635A45">
 <li><a href="/" style="color:#635A45; text-underline-offset:3px">Главная</a></li>
@@ -68,17 +87,17 @@ html,body{height:auto!important}
 <li aria-current="page">Юлия Хохрякова</li>
 </ol>
 </nav>
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(24px,4vw,64px); align-items:center">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(24px,calc(4*var(--rkw,1vw)),64px); align-items:center">
 <div style="border-radius:28px; overflow:hidden; background:#E3EDC2">
 <img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/spec-khokhryakova.jpg" alt="Юлия Хохрякова — психолог в Раменском" width="900" height="720" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:5 / 4; object-fit:cover">
 </div>
 <div style="display:flex; flex-direction:column; gap:20px; min-width:0">
 <div style="display:flex; flex-direction:column; gap:10px">
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Психолог · Раменское</p>
-<h1 style="margin:0; font-size:clamp(34px,4.2vw,56px); line-height:1.06; font-weight:500; letter-spacing:-0.02em; text-wrap:balance">Юлия Александровна Хохрякова</h1>
+<h1 style="margin:0; font-size:clamp(34px,calc(4.2*var(--rkw,1vw)),56px); line-height:1.06; font-weight:500; letter-spacing:-0.02em; text-wrap:balance">Юлия Александровна Хохрякова</h1>
 </div>
 <ul aria-label="Направления" style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px"><li style="padding:5px 12px; border-radius:999px; background:#E3EDC2; font-size:14px; font-weight:500">Отношения</li><li style="padding:5px 12px; border-radius:999px; background:#E3EDC2; font-size:14px; font-weight:500">Личные границы</li><li style="padding:5px 12px; border-radius:999px; background:#E3EDC2; font-size:14px; font-weight:500">ДПДГ / EMDR</li></ul>
-<p style="margin:0; max-width:34em; font-size:clamp(17px,1.4vw,20px); line-height:1.5; text-wrap:pretty">В работе — внимание к переживаниям, отношениям, личным границам и устойчивым жизненным сценариям.</p>
+<p style="margin:0; max-width:34em; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),20px); line-height:1.5; text-wrap:pretty">В работе — внимание к переживаниям, отношениям, личным границам и устойчивым жизненным сценариям.</p>
 <dl style="margin:0; display:flex; flex-direction:column; font-size:16px">
 <div style="display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid #E8D9BF"><dt style="flex:none; color:#635A45">С кем</dt><dd style="margin:0; text-align:right; font-weight:500; text-wrap:pretty">Взрослые и подростки</dd></div><div style="display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid #E8D9BF"><dt style="flex:none; color:#635A45">Формат</dt><dd style="margin:0; text-align:right; font-weight:500; text-wrap:pretty">Очно и онлайн</dd></div><div style="display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid #E8D9BF"><dt style="flex:none; color:#635A45">Опыт</dt><dd style="margin:0; text-align:right; font-weight:500; text-wrap:pretty">Частная практика 2 года</dd></div><div style="display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid #E8D9BF"><dt style="flex:none; color:#635A45">Стоимость</dt><dd style="margin:0; text-align:right; font-weight:500; text-wrap:pretty">3 500 ₽</dd></div>
 </dl>
@@ -88,7 +107,7 @@ html,body{height:auto!important}
 </div>
 </div>
 </div>
-<section style="background:#E3EDC2; border-radius:28px; padding:clamp(20px,3.5vw,48px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:32px clamp(28px,4vw,64px)">
+<section style="background:#E3EDC2; border-radius:28px; padding:clamp(20px,calc(3.5*var(--rkw,1vw)),48px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:32px clamp(28px,calc(4*var(--rkw,1vw)),64px)">
 <div style="display:flex; flex-direction:column; gap:28px; min-width:0">
 <div style="display:flex; flex-direction:column; gap:10px">
 <h2 style="margin:0; font-size:20px; line-height:1.2; font-weight:500">Образование</h2>
@@ -112,7 +131,7 @@ html,body{height:auto!important}
 </div>
 </section>
 <section aria-labelledby="h-more" style="display:flex; flex-direction:column; gap:20px">
-<h2 id="h-more" style="margin:0; font-size:clamp(24px,2.6vw,34px); line-height:1.15; font-weight:500; letter-spacing:-0.015em">Другие специалисты центра</h2>
+<h2 id="h-more" style="margin:0; font-size:clamp(24px,calc(2.6*var(--rkw,1vw)),34px); line-height:1.15; font-weight:500; letter-spacing:-0.015em">Другие специалисты центра</h2>
 <ul style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:14px">
 <li style="display:flex"><a href="/specialisty/mariya-korchagina" style="flex:1; display:flex; align-items:center; gap:14px; padding:12px; border-radius:20px; background:#FFFDF8; border:1px solid #E8D9BF; color:#1F3A2A; text-decoration:none; transition:border-color 200ms ease" style-hover="border-color:#1F3A2A"><img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/spec-korchagina.jpg" alt="" width="900" height="720" loading="lazy" style="flex:none; width:88px; height:72px; object-fit:cover; border-radius:12px"><span style="display:flex; flex-direction:column; gap:2px; min-width:0"><span style="font-size:17px; line-height:1.2; font-weight:500">Мария Корчагина</span><span style="font-size:14px; line-height:1.3; color:#635A45">Гештальт-терапевт, руководитель центра</span></span></a></li>
 <li style="display:flex"><a href="/specialisty/olga-tuvaykina" style="flex:1; display:flex; align-items:center; gap:14px; padding:12px; border-radius:20px; background:#FFFDF8; border:1px solid #E8D9BF; color:#1F3A2A; text-decoration:none; transition:border-color 200ms ease" style-hover="border-color:#1F3A2A"><img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/spec-tuvaykina.jpg" alt="" width="900" height="720" loading="lazy" style="flex:none; width:88px; height:72px; object-fit:cover; border-radius:12px"><span style="display:flex; flex-direction:column; gap:2px; min-width:0"><span style="font-size:17px; line-height:1.2; font-weight:500">Ольга Тувайкина</span><span style="font-size:14px; line-height:1.3; color:#635A45">Психолог, гештальт-терапевт, травма-терапевт, расстановщик</span></span></a></li>
@@ -125,8 +144,8 @@ html,body{height:auto!important}
 </div>
 </main>
 
-<footer style="background:#1F3A2A; color:#FBF1E1; padding:clamp(36px,5vw,56px) 0 calc(28px + env(safe-area-inset-bottom))">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px 32px; font-size:15px; color:#E8D9BF">
+<footer style="background:#1F3A2A; color:#FBF1E1; padding:clamp(36px,calc(5*var(--rkw,1vw)),56px) 0 calc(28px + env(safe-area-inset-bottom))">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px 32px; font-size:15px; color:#E8D9BF">
 <div style="display:flex; align-items:center; gap:12px">
 <img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px">
 <span style="display:flex; flex-direction:column; line-height:1.15"><span style="font-size:17px; font-weight:500; color:#FBF1E1">Рыжий кот</span><span style="font-size:13px">Психологический центр · Раменское</span></span>
@@ -159,91 +178,97 @@ const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; if (
 const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 // Плавное появление блоков при прокрутке.
-// Прячем только то, что ниже первого экрана, — без мигания уже видимого.
-// Перепрыгнутое по ссылке-якорю показываем сразу. Если наблюдатель не сработал, через 2,5 с показываем всё.
+// Прячем только то, что ниже первого экрана, — без мигания уже видимого. Начинаем чуть раньше, чем блок войдёт в экран.
+// Всё, что уже выше экрана (быстрая прокрутка, переход по ссылке), показываем сразу. Слушателя прокрутки нет: следит только браузер.
+// Если наблюдатель не сработал, через 2,5 с показываем всё.
 function rkReveal(root) {
   const none = function () {};
   if (!root || rkReduce() || !window.IntersectionObserver || !Element.prototype.animate) return none;
   const vh = window.innerHeight || document.documentElement.clientHeight;
-  const pending = new Set();
-  root.querySelectorAll('[data-reveal]').forEach(function (el) {
-    if (el.getBoundingClientRect().top < vh) return;
-    el.style.opacity = '0'; el.style.transform = 'translate3d(0,16px,0)';
-    pending.add(el);
-  });
-  if (!pending.size) return none;
-  const show = function (el) { pending.delete(el); el.style.opacity = ''; el.style.transform = ''; };
-  let queue = [], qT = 0, sT = 0, alive = false;
+  const pending = new Set(), below = [];
+  root.querySelectorAll('[data-reveal]').forEach(function (el) { if (el.getBoundingClientRect().top >= vh) below.push(el); });
+  if (!below.length) return none;
+  below.forEach(function (el) { el.style.opacity = '0'; pending.add(el); });
+  const show = function (el) { pending.delete(el); el.style.opacity = ''; };
+  let queue = [], qT = 0, alive = false;
   const flush = function () {
     qT = 0;
-    const list = queue.map(function (el) { const r = el.getBoundingClientRect(); return { el: el, t: r.top, l: r.left }; })
-      .sort(function (a, b) { return (a.t - b.t) || (a.l - b.l); });
-    queue = [];
-    list.forEach(function (x, i) {
+    const list = queue; queue = [];
+    list.sort(function (a, b) { return (a.t - b.t) || (a.l - b.l); });
+    let n = 0;
+    list.forEach(function (x) {
       if (!pending.has(x.el)) return;
-      pending.delete(x.el);
+      show(x.el);
+      if (x.b < 0) return;
       try {
-        x.el.animate([{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
-          { duration: 480, delay: Math.min(i * 70, 280), easing: RK_EASE, fill: 'backwards' });
+        x.el.animate([{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: 420, delay: Math.min(n++ * 50, 200), easing: RK_EASE, fill: 'backwards' });
       } catch (e) {}
-      x.el.style.opacity = ''; x.el.style.transform = '';
     });
   };
   const io = new IntersectionObserver(function (entries) {
     alive = true;
-    entries.forEach(function (en) { if (en.isIntersecting && pending.has(en.target)) { io.unobserve(en.target); queue.push(en.target); } });
-    if (queue.length && !qT) qT = requestAnimationFrame(flush);
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
-  pending.forEach(function (el) { io.observe(el); });
-  const onScroll = function () {
-    if (sT) return;
-    sT = requestAnimationFrame(function () {
-      sT = 0;
-      pending.forEach(function (el) { if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); show(el); } });
+    entries.forEach(function (en) {
+      if (!en.isIntersecting || !pending.has(en.target)) return;
+      const r = en.boundingClientRect;
+      io.unobserve(en.target); queue.push({ el: en.target, t: r.top, l: r.left, b: r.bottom });
     });
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
+    if (queue.length && !qT) qT = requestAnimationFrame(flush);
+  }, { rootMargin: '100000px 0px 8% 0px' });
+  pending.forEach(function (el) { io.observe(el); });
   const safety = setTimeout(function () { if (!alive) { io.disconnect(); Array.from(pending).forEach(show); } }, 2500);
   return function () {
     io.disconnect(); clearTimeout(safety);
-    window.removeEventListener('scroll', onScroll);
-    if (qT) cancelAnimationFrame(qT); if (sT) cancelAnimationFrame(sT);
+    if (qT) cancelAnimationFrame(qT);
     Array.from(pending).forEach(show);
   };
 }
-class Component extends DCLogic {
-  burgerRef = React.createRef();
-  menuRef = React.createRef();
-  toggleMenu = () => {
-    const open = !this.state.menuOpen;
-    this.setState({ menuOpen: open }, () => {
-      const el = this.menuRef.current;
-      if (open && el && el.animate && !rkReduce()) {
-        el.animate([{ opacity: 0, transform: 'translate3d(0,-8px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], { duration: 240, easing: RK_EASE });
-      }
-    });
+// Меню на телефоне. Шапка стоит на месте, список выезжает из-под неё поверх страницы. Состояние — класс на шапке:
+// страницу не перерисовываем, поэтому отклик мгновенный. Закрывается по фону, по ссылке, по Esc и при прокрутке.
+function rkMenu() {
+  let open = false, y0 = 0;
+  const onScroll = function () { if (Math.abs(window.pageYOffset - y0) > 48) set(false); };
+  const set = function (v, focus) {
+    const head = document.querySelector('.rk-head'), btn = head && head.querySelector('.rk-burger');
+    if (!head || v === open || (v && !btn)) return;
+    open = v; head.classList.toggle('rk-open', v);
+    if (btn) { btn.setAttribute('aria-expanded', v ? 'true' : 'false'); btn.setAttribute('aria-label', v ? 'Закрыть меню' : 'Открыть меню'); }
+    if (v) { y0 = window.pageYOffset; window.addEventListener('scroll', onScroll, { passive: true }); }
+    else { window.removeEventListener('scroll', onScroll); if (focus && btn) btn.focus(); }
   };
-  closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
+  return { toggle: function () { set(!open); }, close: function (focus) { set(false, focus === true); }, isOpen: function () { return open; } };
+}
+// Плавная смена высоты блока, который раскрывают или сворачивают. Повторное нажатие продолжает с текущей высоты.
+// done(free): если содержимое убирает React, высоту отпускаем (free) только после этого, иначе мелькнёт кадр полной высоты.
+function rkHeight(el, from, to, done) {
+  let a = null;
+  const free = function () { if (el._rkH === a) { el._rkH = null; el.style.overflow = ''; } if (a) a.cancel(); };
+  const end = function () { if (done && done.length) { done(free); return; } if (done) done(); free(); };
+  if (rkReduce() || !el.animate || Math.abs(from - to) < 2) { end(); return; }
+  el.style.overflow = 'hidden';
+  a = el.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: Math.round(Math.min(340, 200 + Math.abs(from - to) * 0.35)), easing: RK_EASE, fill: 'forwards' });
+  el._rkH = a;
+  a.onfinish = function () { if (el._rkH === a) end(); };
+}
+function rkStop(el) { const h = el.getBoundingClientRect().height, a = el._rkH; el._rkH = null; if (a) a.cancel(); return h; }
+class Component extends DCLogic {
+  menu = rkMenu();
+  toggleMenu = () => this.menu.toggle();
+  closeMenu = () => this.menu.close();
   navMount() {
-    this._navKey = (e) => { if (e.key === 'Escape' && this.state.menuOpen) { this.closeMenu(); if (this.burgerRef.current) this.burgerRef.current.focus(); } };
-    this._navResize = () => { if (window.innerWidth >= 1000 && this.state.menuOpen) this.closeMenu(); };
+    this._navKey = (e) => { if (e.key === 'Escape') this.menu.close(true); };
+    this._navResize = () => { if (window.innerWidth >= 1000) this.menu.close(); };
     document.addEventListener('keydown', this._navKey);
     window.addEventListener('resize', this._navResize);
   }
   navUnmount() {
+    this.menu.close();
     document.removeEventListener('keydown', this._navKey);
     window.removeEventListener('resize', this._navResize);
   }
-  navVals() {
-    const o = !!this.state.menuOpen;
-    return {
-      menuOpen: o, menuExpanded: o ? 'true' : 'false', menuLabel: o ? 'Закрыть меню' : 'Открыть меню',
-      bar1: o ? 'translateY(4px) rotate(45deg)' : 'none', bar2: o ? 'translateY(-4px) rotate(-45deg)' : 'none',
-      toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, burgerRef: this.burgerRef, menuRef: this.menuRef
-    };
-  }
+  navVals() { return { toggleMenu: this.toggleMenu, closeMenu: this.closeMenu }; }
   gridRef = React.createRef();
-  state = { topic: 'all', menuOpen: false };
+  state = { topic: 'all' };
   componentDidMount() {
     this.navMount();
     requestAnimationFrame(() => { if (!this._dead) this._unreveal = rkReveal(this.gridRef.current); });

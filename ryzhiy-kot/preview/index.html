@@ -26,6 +26,22 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+/* Шапка закреплена сверху. Telegram на айфоне рисует страницу и над верхним краем окна, под своими кнопками:
+   подложка того же цвета над шапкой закрывает там текст. Меню и затемнение — только прозрачность и сдвиг. */
+.rk-head{position:fixed;top:0;left:0;right:0;z-index:40;background:#FBF1E1}
+.rk-head::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:180px;background:#FBF1E1}
+.rk-head-space{flex:none;height:73px}
+.rk-bar{position:relative;z-index:2;background:#FBF1E1;border-bottom:1px solid #E8D9BF}
+.rk-menu{position:absolute;z-index:1;top:100%;left:0;right:0;max-height:calc(calc(100*var(--rkh,1vh)) - 73px);overflow-y:auto;overscroll-behavior:contain;background:#FBF1E1;border-bottom:1px solid #E8D9BF;border-radius:0 0 24px 24px;visibility:hidden;opacity:0;transform:translateY(-18px);transition:opacity 170ms ease,transform 200ms ease,visibility 0s linear 200ms}
+.rk-veil{position:fixed;z-index:0;top:0;left:0;right:0;bottom:-180px;background:rgba(31,58,42,0.32);cursor:pointer;-webkit-tap-highlight-color:transparent;visibility:hidden;opacity:0;transition:opacity 200ms ease,visibility 0s linear 200ms}
+.rk-open .rk-menu{visibility:visible;opacity:1;transform:none;transition:opacity 130ms ease,transform 300ms cubic-bezier(0.22,0.61,0.36,1),visibility 0s}
+.rk-open .rk-veil{visibility:visible;opacity:1;transition:opacity 260ms ease,visibility 0s}
+.rk-burger{-webkit-tap-highlight-color:transparent}
+.rk-burger span{transition:transform 240ms cubic-bezier(0.22,0.61,0.36,1)}
+.rk-open .rk-burger span:first-child{transform:translateY(4px) rotate(45deg)}
+.rk-open .rk-burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (min-width:1000px){.rk-menu,.rk-veil{display:none}}
+#zapis button,#specialisty button{transition:background-color 160ms ease,color 160ms ease}
 .rk-js x-dc,.rk-js #rk-static{display:none!important}
 html,body{height:auto!important}
 #dc-root,#dc-root>.sc-host{height:auto!important}
@@ -34,8 +50,8 @@ html,body{height:auto!important}
 <div id="rk-static"><h1>Психолог в Раменском — Место, где можно быть собой</h1><p>Здесь можно обсудить то, что волнует, и сделать первый шаг к пониманию себя.</p><h2>С чем можно обратиться</h2><p>Не обязательно знать точную формулировку. Достаточно того, что вас что-то беспокоит.</p><h3>Тревога и напряжение</h3><p>Когда трудно расслабиться, а мысли раз за разом возвращаются к одному и тому же.</p><h3>Сложности в отношениях</h3><p>Ссоры, отдаление, недопонимание с близкими, коллегами или друзьями.</p><h3>Самооценка</h3><p>Когда сложно опираться на себя, своё мнение и свои желания.</p><h3>Жизненные перемены</h3><p>Переезд, новая работа, расставание — время, когда привычное меняется.</p><h3>Эмоциональная усталость</h3><p>Сил становится меньше, а радость от привычных дел уходит.</p><h3>Трудно понять, что со мной</h3><p>Можно прийти и без чёткого запроса. Разобраться, что происходит, — уже часть работы.</p><h2>Специалисты и стоимость</h2><h3>Корчагина Мария Евгеньевна</h3><p>Гештальт-терапевт, руководитель центра. Взрослые, подростки, дети.</p><p>Меня зовут Мария, мне 32 года. У меня две дочки, и, возможно, именно поэтому я особенно ценю бережность, тепло и честность в отношениях. В терапии для меня важно не «чинить», а быть рядом: поддерживать, сопереживать, откликаться чувствами. Я делюсь своим прожитым опытом ровно настолько, насколько это помогает клиенту, и не боюсь задавать неудобные вопросы, если вижу, что они нужны и будут полезными.</p><p>Для меня терапевтические отношения — это пространство, где встречаются два человека: у одного раны уже затянулись, у другого ещё болят, но они очень похожи. И именно в этом сходстве рождается понимание.</p><p>Я иду за вашим процессом, прислушиваюсь к своему профессиональному любопытству.</p><h4>Основные темы</h4><ul><li>Поиск и укрепление собственных опор</li><li>Проживание тяжёлых чувств: стыд, вина, злость, страх</li><li>Работа с уязвимой частью личности</li><li>Созависимость</li><li>Работа с травматичным опытом</li></ul><h4>Методы</h4><ul><li>Гештальт-терапия (терапия контактом): бережная, но честная</li></ul><h4>Специализация</h4><ul><li>Работа со взрослыми детьми алкоголиков (ВДА)</li><li>Травма и работа с ней</li></ul><h4>Образование</h4><ul><li>2011–2015 — Финансовый университет при Правительстве РФ</li><li>2015–2017 — Московский психолого-педагогический университет</li><li>2024–2025 — Московский гештальт-институт</li><li>С 2025 — Московская академия гештальта, обучение продолжается</li></ul><h4>Стоимость</h4><ul><li>Консультация: 60 минут, 4 000 ₽</li></ul><p>Если отмена или перенос происходят в день сессии, она оплачивается.</p><h3>Хохрякова Юлия Александровна</h3><p>Психолог. Взрослые и подростки. Частная практика 2 года.</p><p>Психолог с подготовкой в области педагогической психологии, психодиагностики и психологического консультирования. В работе — внимание к переживаниям, отношениям, личным границам и устойчивым жизненным сценариям.</p><h4>С чем работаю</h4><ul><li>Отношения: сложности в паре, конфликты, расставания, повторяющиеся сценарии, эмоциональная зависимость, трудности с близостью</li><li>Отношения с собой: самооценка и самоценность, внутренний критик, чувство вины и стыда, поиск внутренних опор</li><li>Личные границы: трудности с отказом, чрезмерная ответственность за других, отделение собственных желаний от чужих ожиданий</li><li>Эмоциональные состояния: тревога, напряжение, одиночество, чувство отвержения, эмоциональное истощение, трудности с проживанием сильных чувств</li><li>Кризисы и изменения: жизненные переходы, расставания, изменения в семье и отношениях, потеря привычных ориентиров</li><li>Травматический опыт: тяжёлые воспоминания и переживания прошлого; работа с ними в пределах профессиональной компетенции, в том числе с применением ДПДГ / EMDR</li><li>ВДА: последствия взросления в дисфункциональной семье, гиперответственность, сложности с доверием, близостью и собственными потребностями</li></ul><h4>Методы</h4><ul><li>Психологическое консультирование</li><li>ДПДГ / EMDR — в работе с травматическим опытом</li></ul><h4>Образование</h4><ul><li>2000–2006 — МПСИ, психолог</li><li>2006–2010 — ГУУ, менеджер</li><li>2021–2023 — МГУ им. М. В. Ломоносова, переподготовка по психоконсультированию и психодиагностике</li><li>2023–2024 — МГИ, 1 ступень</li><li>С 2025 — МАГ, 2 ступень, обучение продолжается</li></ul><h4>Стоимость</h4><ul><li>Консультация: 50 минут, 3 500 ₽</li></ul><p>Очно: Раменское или Москва — м. Полянка, Третьяковская, Павелецкая.</p><p>Перенос или отмена — не менее чем за 24 часа, иначе сессия оплачивается полностью.</p><p>Первая сессия — предоплата 1 000 ₽.</p><h3>Тувайкина Ольга</h3><p>Психолог, гештальт-терапевт, травма-терапевт, расстановщик. Взрослые, подростки, дети старше 7 лет. Стаж 4 года.</p><p>Работаю с тревогой, травмой, потерями и психосоматикой — и с теми, кому хорошо, но хочется лучше.</p><h4>Ко мне обращаются</h4><ul><li>Если плохо — физически и/или душевно</li><li>Если хорошо, но хочется лучше, качественнее, приятнее</li><li>Если хочется повысить самооценку, избавиться от «недостаточности» и высокой самокритики</li><li>Если нужно справиться со сложными жизненными ситуациями</li><li>Если хочется найти собственный ответ на волнующие вопросы, новые смыслы</li><li>Проблемы в отношениях: с детьми, родителями, партнёром, друзьями, руководителями</li><li>Тревожное и/или депрессивное состояние, панические атаки</li><li>Страхи и фобии</li><li>Психосоматика, непонятные телесные симптомы</li><li>Желание целостного восприятия себя: когнитивно, эмоционально, телесно</li><li>Кризис или «застой»</li><li>БАР, ОКР, депрессивные и тревожные расстройства, ПРЛ, ПТСР, кПТСР, неврозы</li><li>Потери и утраты, развод и расставание</li><li>Детские и сексуализированные травмы; острые, хронические и шоковые травмы; травмы, связанные со здоровьем</li><li>Поддержка семей военных и участников СВО</li></ul><h4>Методы</h4><ul><li>Гештальт-терапия</li><li>Психоанализ</li><li>Арт-терапия</li><li>Психологические расстановки</li><li>Телесная терапия</li></ul><h4>Образование</h4><ul><li>Московский гештальт-институт, 2016–2021</li><li>Институт повышения квалификации и профессиональной переподготовки специалистов, психолог, 2022</li><li>Институт психологии и гештальт-терапии, психологическое консультирование, 2023</li><li>Институт «Life Practic», курс «Терапия травмы», 2026</li></ul><h4>Стоимость</h4><ul><li>Консультация: 60 минут, 4 000 ₽</li><li>Индивидуальная расстановка: 60 минут, 5 000 ₽</li></ul><p>Перенос или отмена — не менее чем за 24 часа, иначе сессия оплачивается полностью.</p><h3>Зятченков Александр Владимирович</h3><p>Психолог, гештальт-терапевт, супервизор. Взрослые, подростки, пары и семьи. Стаж более 15 лет.</p><p>Меня зовут Александр Зятченков, я практикующий психолог, сертифицированный гештальт-терапевт и супервизор. В практической психологии я более 15 лет. Мой профессиональный фундамент — сочетание медицинской базы и гештальт-подхода. По первому образованию я медик, долгое время работал в сфере психиатрии, наркологии и реабилитации зависимостей. Этот опыт научил меня глубокому пониманию работы нервной системы, физиологии аффектов и психосоматических связей, а также дал высокую эмоциональную устойчивость и способность выдерживать острые, сложные состояния клиентов без спасательства и иллюзий.</p><h4>С какими темами работаю</h4><ul><li>Зависимости и созависимости</li><li>Самооценка</li><li>Проживание острых и кризисных ситуаций</li><li>Расставания</li><li>Родительство</li><li>Мужская идентификация</li><li>Сексология</li><li>Парная и семейная терапия (в ко-терапии)</li><li>Терапия подростков</li></ul><h4>Методы</h4><ul><li>Гештальт-подход</li></ul><h4>Специализация</h4><ul><li>«Практические методы работы с травматичным опытом», 2023</li><li>«Основы практической работы с детьми и подростками в гештальт-подходе», 2024</li><li>«Гештальт-терапия с семьями», 2025</li></ul><h4>Образование</h4><ul><li>РГГУ, 2008 — психолог, преподаватель психологии</li><li>МГИ, 2024 — основы гештальт-терапии, гештальт-терапевт</li></ul><h4>Стоимость</h4><ul><li>Взрослые: 55 минут, 4 500 ₽</li><li>Подростки: 50 минут, 4 000 ₽</li><li>Пары и семьи: 85 минут, 9 000 ₽</li></ul><p>Перенос — по договорённости, не менее чем за сутки. Бесплатная отмена — не менее чем за сутки, иначе сессия оплачивается. Форс-мажор обсуждается отдельно.</p><h3>Молчанова Елена Павловна</h3><p>Интегративный психолог. Взрослые, дети от 12 лет, семейные пары. Практика с 2020 года.</p><p>Меня зовут Елена, мне 45 лет, я замужем, у меня трое детей и внук. Мне нравится работать с людьми: я открытый, внимательный и поддерживающий терапевт. Я не даю советов и рекомендаций, но точно буду рядом в самые сложные или очень хорошие периоды вашей жизни. Со мной можно быть самим собой и разделять любые чувства и переживания.</p><h4>С чем работаю</h4><ul><li>Сложные отношения с окружающими, неуверенность в себе, заниженная самооценка</li><li>Возрастные кризисы: подростковые, среднего возраста, кризисы в паре</li><li>Сложности на работе и в отношениях с деньгами</li><li>Выбор профессии, работы, предназначения; «не знаю, чего хочу»</li><li>Детско-родительские, партнёрские и созависимые отношения</li><li>Депрессивные, апатичные, тревожно-депрессивные состояния</li><li>Стресс и выгорание</li><li>Проживание горя и утраты</li><li>Травматический опыт: насилие, в том числе психологическое, разводы, смерть близких, потери</li><li>Психосоматические проявления и симптомы</li><li>Панические атаки, страхи, фобии, тревожные расстройства</li><li>Проблемы сексуального поведения</li></ul><h4>Методы</h4><ul><li>Гештальт-подход</li><li>Арт-терапия</li><li>Песочная терапия</li><li>Семейно-системные расстановки</li><li>Психодрама</li></ul><h4>Образование</h4><ul><li>Академия управления и производства, факультет психологии, 2023</li><li>МГИ, «Теория и практика гештальт-терапии», 2024</li><li>МГИ, спецкурс «Практические методы работы с травматичным опытом», 2023</li><li>МГИ, специализация «Гештальт-терапия с детьми», 2024</li></ul><h4>Стоимость</h4><ul><li>Взрослые: 60 минут, 6 000 ₽</li><li>Дети от 12 лет: 50 минут, 5 000 ₽</li><li>Пары: 80 минут, 9 000 ₽</li></ul><p>Отмена или перенос в день записи — сессия оплачивается.</p><h3>Новикова Мария Петровна</h3><p>Психолог, гештальт-терапевт. Индивидуальная работа.</p><p>Меня зовут Мария, мне 36 лет. Я воспитываю двух дочерей, 17 и 8 лет, и это многое даёт мне в понимании жизни и человеческих отношений.</p><p>Сейчас я работаю психологом в Ногинском пансионате «Добрый дом», где живут люди с психическими расстройствами, и вместе с ко-терапевтом запускаю терапевтическую группу. Продолжаю учиться гештальт-терапии на второй ступени в Московской академии гештальта.</p><p>Для меня важны доверительные терапевтические отношения, эмпатия, внимательность и ответственность. Я бережно отношусь к этике и беру те запросы, где могу помочь качественно и безопасно.</p><h4>Основные направления</h4><ul><li>Индивидуальное консультирование и психотерапия</li><li>Выход из созависимых отношений, выстраивание здоровых границ</li><li>Проработка травматических переживаний</li><li>Личностный рост и самопознание</li><li>Тревога, принятие решений, управление стрессом</li></ul><h4>Методы</h4><ul><li>Гештальт-терапия</li></ul><h4>Образование</h4><ul><li>2021–2024 — Московский университет «Синергия», психолог</li><li>2023–2025 — Московский гештальт-институт, 1 ступень, гештальт-терапевт</li><li>С 2026 — Московская академия гештальта, 2 ступень, обучение продолжается</li></ul><h4>Стоимость</h4><ul><li>Консультация: 60 минут, 4 000 ₽</li></ul><p>Если отмена или перенос происходят менее чем за сутки до сессии, она оплачивается.</p><h3>Роговер Юлия Викторовна</h3><p>Гештальт-терапевт. Взрослые.</p><p>Мне 45. Мой профессиональный путь уже много лет связан с людьми — их переживаниями, трудностями, отношениями и поиском себя. Я работаю в сфере управления персоналом, и большое место в этой работе занимают индивидуальные беседы с людьми, которые переживают сложные жизненные и профессиональные ситуации.</p><p>Я часто встречаюсь с эмоциональным истощением и выгоранием, внутренними и межличностными конфликтами, неуверенностью в себе, обесцениванием своих достижений и трудностями самоопределения. Этот опыт сформировал мой интерес к более глубокой психологической работе и стал основой для индивидуальной практики в гештальт-подходе.</p><p>Работаю под регулярной супервизией, уделяю особое внимание профессиональной рефлексии, этике и границам консультативной работы.</p><h4>С какими запросами можно обратиться</h4><ul><li>Профессиональная идентичность: неудовлетворённость работой и профессиональной реализацией, кризисы карьерного самоопределения, конфликт между своими желаниями и внешними требованиями, страх профессиональной несостоятельности</li><li>Самооценка и отношения с собой: неуверенность в себе и самокритика, обесценивание своих достижений, зависимость от чужого мнения и оценки, сложности с пониманием своих желаний и потребностей, поиск самоценности и внутренних опор</li><li>Эмоциональное состояние и выгорание: эмоциональное и профессиональное истощение, потеря интереса, энергии и мотивации, ощущение, что приходится постоянно соответствовать ожиданиям, трудности с восстановлением ресурсов</li><li>Жизненные и личностные кризисы: переоценка ценностей и приоритетов, потеря привычных смыслов и ориентиров, неопределённость и страх перемен, сложности с принятием важных решений, поиск себя и своего пути</li></ul><h4>Методы</h4><ul><li>Гештальт-подход</li></ul><h4>Специализация</h4><ul><li>Работа со взрослыми детьми алкоголиков (ВДА), 2025</li></ul><h4>Образование</h4><ul><li>1999–2004 — Московский государственный областной университет</li><li>С 2023 — Московский гештальт-институт, вторая ступень, обучение завершается</li><li>С 2026 — Московский институт психоанализа, магистратура, обучение продолжается</li></ul><h4>Стоимость</h4><ul><li>Консультация: 60 минут, 3 000 ₽</li></ul><p>Если отмена или перенос происходят в день сессии, она оплачивается.</p><h2>Как проходит первая встреча</h2><h3>Выберите время и оставьте контакт</h3><p>Отметьте удобные дату и время в форме ниже. Нужны только имя и телефон.</p><h3>Дождитесь подтверждения</h3><p>Мы свяжемся с вами, чтобы подтвердить запись или предложить другое время.</p><h3>Приходите на консультацию</h3><p>На встрече можно рассказать о том, что сейчас важно для вас, — в своём темпе.</p><p>Можно начать с разговора</p><p>Не нужно заранее формулировать идеальный запрос. Достаточно прийти с тем, что есть, — дальше разберёмся вместе.</p><h2>О центре</h2><p>Небольшой психологический центр в Раменском, где можно спокойно поговорить о важном.</p><p>Мы работаем под одним брендом с психологическим центром «Рыжий кот» в Ногинске.</p><h2>Запись на консультацию</h2><h2>Полезные статьи</h2><ul><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/vnutrennie-opory/">Как взрастить новые внутренние опоры</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/blizost/">Что такое близость и почему она может пугать?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/strah-terapii/">Почему мы боимся терапии?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/otkladyvaem-psihologa/">Почему люди годами откладывают поход к психологу?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/styd/">Как же вам не стыдно? А что скажут люди?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/trevoga/">Про тревогу. Как себе помочь?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/introekty/">Проглотил и не жужжу: что такое интроекты и почему они портят нам жизнь</a></li></ul><p><a href="/DGC.Architects/ryzhiy-kot/preview/stati/">Все статьи</a></p><h2>Частые вопросы</h2><h3>Как выбрать специалиста?</h3><p>Посмотрите, как специалист описывает свой подход и темы работы. Если сомневаетесь, напишите об этом в комментарии к заявке — мы поможем с выбором.</p><h3>Нужно ли готовиться к первой встрече?</h3><p>Специальной подготовки не нужно. Можно заранее подумать, что беспокоит сильнее всего, но и это необязательно.</p><h3>Что делать, если нет чёткого запроса?</h3><p>Приходите с тем, что есть. Сформулировать запрос можно вместе на первой встрече.</p><h3>Как выбрать время?</h3><p>В разделе записи выберите дату и время — оно указано по Москве. Это предпочтительное время: мы подтвердим его после получения заявки.</p><h3>Как подтвердят заявку?</h3><p>Мы свяжемся с вами по телефону, который вы оставили, и подтвердим время или предложим другое.</p><h3>Можно ли перенести встречу?</h3><p>Да. Если сообщить о переносе или отмене не позднее чем за сутки до встречи, сессия не оплачивается. Условия каждого специалиста — в его карточке в разделе «Специалисты и стоимость».</p><h3>Как найти центр?</h3><p>Раменское, Северное шоссе, д. 10, бизнес-центр «Плаза Рамстарс». Фото здания и маршрут — в разделе «Как нас найти».</p><h2>Как нас найти</h2><p>Раменское, Северное шоссе, д. 10 Бизнес-центр «Плаза Рамстарс»</p><p>+7 926 044-33-43</p><ul><li><a href="/DGC.Architects/ryzhiy-kot/preview/specialisty/mariya-korchagina/">Мария Корчагина</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/specialisty/yuliya-khokhryakova/">Юлия Хохрякова</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/specialisty/olga-tuvaykina/">Ольга Тувайкина</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/specialisty/aleksandr-zyatchenkov/">Александр Зятченков</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/specialisty/elena-molchanova/">Елена Молчанова</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/specialisty/mariya-novikova/">Мария Новикова</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/specialisty/yuliya-rogover/">Юлия Роговер</a></li></ul></div>
 <script type="text/x-dc-template" id="rk-tpl"><x-dc>
 <sc-if value="{{ splash }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="Рыжий кот · Раменское" tabindex="-1" ref="{{ skipRef }}" onClick="{{ closeSplash }}" style="position:fixed; inset:0; z-index:100; background:#FBF1E1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:16px; opacity:{{ splashOpacity }}; pointer-events:{{ splashPointer }}; transition:opacity 250ms ease">
-<div style="position:relative; width:min(560px, calc(100vw - 32px)); aspect-ratio:360 / 140">
+<div role="dialog" aria-modal="true" aria-label="Рыжий кот · Раменское" tabindex="-1" ref="{{ skipRef }}" onClick="{{ closeSplash }}" style="position:fixed; inset:0; z-index:100; background:#FBF1E1; box-shadow:0 -180px 0 0 #FBF1E1, 0 180px 0 0 #FBF1E1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:16px; opacity:{{ splashOpacity }}; pointer-events:{{ splashPointer }}; transition:opacity 250ms ease">
+<div style="position:relative; width:min(560px, calc(calc(100*var(--rkw,1vw)) - 32px)); aspect-ratio:360 / 140">
 <div ref="{{ catRef }}" style="position:absolute; inset:0"></div>
 <sc-if value="{{ reduce }}" hint-placeholder-val="{{ false }}">
 <img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cat_clean.svg" alt="Рыжий кот" width="132" height="88" style="position:absolute; left:50%; top:50%; width:37%; height:auto; transform:translate(-50%,-50%)">
@@ -49,10 +65,11 @@ html,body{height:auto!important}
 </div>
 </sc-if>
 
-<div id="rc-site" style="min-height:100vh; display:flex; flex-direction:column">
+<div id="rc-site" style="min-height:calc(100*var(--rkh,1vh)); display:flex; flex-direction:column">
 
-<header style="position:sticky; top:0; z-index:40; background:#FBF1E1; border-bottom:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
+<header class="rk-head">
+<div class="rk-bar">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px">
 <a href="#top" aria-label="Рыжий кот, Раменское — в начало страницы" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#1F3A2A; min-height:44px">
 <img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cat_clean.svg" alt="" width="48" height="32" style="width:48px; height:32px; display:block">
 <span style="display:flex; flex-direction:column; line-height:1.15; white-space:nowrap">
@@ -61,7 +78,7 @@ html,body{height:auto!important}
 </span>
 </a>
 <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-<nav aria-label="Основное меню" style="display:flex; align-items:center; gap:clamp(16px,2vw,28px)">
+<nav aria-label="Основное меню" style="display:flex; align-items:center; gap:clamp(16px,calc(2*var(--rkw,1vw)),28px)">
 <a href="#zaprosy" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">С чем помогаем</a>
 <a href="#specialisty" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Специалисты и цены</a>
 <a href="#stati" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px" style-hover="text-decoration:underline">Статьи</a>
@@ -74,34 +91,37 @@ html,body{height:auto!important}
 <sc-if value="{{ notTiny }}" hint-placeholder-val="{{ true }}">
 <a href="#zapis" style="display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; border-radius:14px; background:#FF8A3D; color:#1F3A2A; font-size:16px; font-weight:500; text-decoration:none; white-space:nowrap" style-hover="background:#F2742A">Записаться</a>
 </sc-if>
-<button ref="{{ burgerRef }}" type="button" aria-expanded="{{ menuExpanded }}" aria-controls="rc-menu" aria-label="{{ menuLabel }}" onClick="{{ toggleMenu }}" style="width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:14px; border:1px solid #E8D9BF; background:transparent; cursor:pointer">
-<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 200ms ease; transform:{{ bar1 }}"></span>
-<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px; transition:transform 200ms ease; transform:{{ bar2 }}"></span>
+<button class="rk-burger" type="button" aria-expanded="false" aria-controls="rc-menu" aria-label="Открыть меню" onClick="{{ toggleMenu }}" style="width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:14px; border:1px solid #E8D9BF; background:transparent; cursor:pointer">
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px"></span>
+<span aria-hidden="true" style="display:block; width:20px; height:2px; background:#1F3A2A; border-radius:2px"></span>
 </button>
 </div>
 </sc-if>
 </div>
-<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-<nav id="rc-menu" aria-label="Основное меню" style="border-top:1px solid #E8D9BF; background:#FBF1E1; padding:8px clamp(16px,4vw,40px) 20px; display:flex; flex-direction:column">
+</div>
+<div class="rk-veil" aria-hidden="true" onClick="{{ closeMenuLink }}"></div>
+<nav id="rc-menu" class="rk-menu" aria-label="Основное меню">
+<div style="padding:8px clamp(16px,calc(4*var(--rkw,1vw)),40px) 20px; display:flex; flex-direction:column">
 <a href="#zaprosy" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">С чем помогаем</a>
 <a href="#specialisty" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Специалисты и цены</a>
 <a href="#stati" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E8D9BF; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Статьи</a>
 <a href="#kak-dobratsya" onClick="{{ closeMenuLink }}" style="display:flex; align-items:center; min-height:56px; font-size:20px; font-weight:500; text-decoration:none; color:#1F3A2A">Как добраться</a>
+</div>
 </nav>
-</sc-if>
 </header>
+<div class="rk-head-space" aria-hidden="true"></div>
 
 <main id="rc-main" tabindex="-1" style="flex:1; outline:none">
 
-<section id="top" style="padding:clamp(20px,4vw,56px) 0 clamp(56px,9vw,120px)">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:{{ heroCols }}; gap:clamp(28px,4.5vw,72px); align-items:center">
+<section id="top" style="padding:clamp(20px,calc(4*var(--rkw,1vw)),56px) 0 clamp(56px,calc(9*var(--rkw,1vw)),120px)">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:grid; grid-template-columns:{{ heroCols }}; gap:clamp(28px,calc(4.5*var(--rkw,1vw)),72px); align-items:center">
 <div style="min-width:0; display:flex; flex-direction:column; gap:12px">
 <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
-<div data-hero="" role="region" aria-label="Фото центра, листайте в сторону" style="display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 calc(-1 * clamp(16px,4vw,40px)); padding:0 clamp(16px,4vw,40px); scroll-padding:0 clamp(16px,4vw,40px); -webkit-overflow-scrolling:touch">
+<div data-hero="" role="region" aria-label="Фото центра, листайте в сторону" style="display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 calc(-1 * clamp(16px,calc(4*var(--rkw,1vw)),40px)); padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); scroll-padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); -webkit-overflow-scrolling:touch">
 <div style="flex:0 0 88%; aspect-ratio:4 / 3; scroll-snap-align:start; position:relative; border-radius:24px; background:#E3EDC2; overflow:hidden">
 <div data-hero-sun="" aria-hidden="true" style="position:absolute; right:-14%; top:-10%; width:66%; aspect-ratio:1; border-radius:50%; background:#FFE0C2"></div>
 <div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:16%; background:#CBE68C"></div>
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/armchair.webp" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:6%; right:6%; bottom:4%; width:88%; height:90%; object-fit:contain; object-position:50% 100%">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/armchair.webp" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:6%; right:6%; bottom:4%; width:88%; height:90%; object-fit:contain; object-position:50% 100%">
 </div>
 <div style="flex:0 0 88%; aspect-ratio:4 / 3; scroll-snap-align:start; position:relative; border-radius:24px; background:#FFE0C2; overflow:hidden">
 <img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/hero-warm.jpg" alt="Кабинет психологического центра «Рыжий кот» в Раменском: оранжевый диван и белое кресло" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:24px">
@@ -112,11 +132,11 @@ html,body{height:auto!important}
 </div>
 </sc-if>
 <sc-if value="{{ notCompact }}" hint-placeholder-val="{{ true }}">
-<div style="display:grid; grid-template-columns:minmax(0,0.72fr) minmax(0,1fr); grid-template-rows:auto auto; gap:clamp(8px,1.2vw,14px)">
+<div style="display:grid; grid-template-columns:minmax(0,0.72fr) minmax(0,1fr); grid-template-rows:auto auto; gap:clamp(8px,calc(1.2*var(--rkw,1vw)),14px)">
 <div data-hero="" style="grid-row:span 2; position:relative; border-radius:24px; background:#E3EDC2; overflow:hidden">
 <div data-hero-sun="" aria-hidden="true" style="position:absolute; right:-20%; top:-6%; width:78%; aspect-ratio:1; border-radius:50%; background:#FFE0C2"></div>
 <div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:17%; background:#CBE68C"></div>
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/armchair.webp" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:4%; right:4%; bottom:4%; width:92%; height:88%; object-fit:contain; object-position:50% 100%">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/armchair.webp" alt="Рыжий кот в очках читает книгу в зелёном кресле" width="480" height="640" style="position:absolute; left:4%; right:4%; bottom:4%; width:92%; height:88%; object-fit:contain; object-position:50% 100%">
 </div>
 <div data-hero="" style="position:relative; min-height:0; aspect-ratio:1900 / 1234; border-radius:20px; background:#FFE0C2; overflow:hidden">
 <img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/hero-warm.jpg" alt="Кабинет психологического центра «Рыжий кот» в Раменском: оранжевый диван и белое кресло" decoding="async" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:20px">
@@ -136,9 +156,9 @@ html,body{height:auto!important}
 <h1 style="margin:0; font-weight:500">
 <span data-hero="" style="display:inline-block; padding:8px 16px; border-radius:999px; background:#E3EDC2; font-size:15px; line-height:1.3; font-weight:500">Психолог в Раменском</span>
 <span style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap"> — </span>
-<span data-hero="" style="display:block; margin-top:24px; font-size:clamp(36px, 5.4vw, 72px); line-height:1.06; letter-spacing:-0.02em; text-wrap:balance">Место, где можно быть собой</span>
+<span data-hero="" style="display:block; margin-top:24px; font-size:clamp(36px, calc(5.4*var(--rkw,1vw)), 72px); line-height:1.06; letter-spacing:-0.02em; text-wrap:balance">Место, где можно быть собой</span>
 </h1>
-<p data-hero="" style="margin:0; max-width:30em; font-size:clamp(18px,1.5vw,20px); line-height:1.5; color:#635A45; text-wrap:pretty">Здесь можно обсудить то, что волнует, и сделать первый шаг к пониманию себя.</p>
+<p data-hero="" style="margin:0; max-width:30em; font-size:clamp(18px,calc(1.5*var(--rkw,1vw)),20px); line-height:1.5; color:#635A45; text-wrap:pretty">Здесь можно обсудить то, что волнует, и сделать первый шаг к пониманию себя.</p>
 <div data-hero="" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px">
 <a href="#zapis" style="display:inline-flex; align-items:center; gap:14px; min-height:56px; padding:14px 24px; border-radius:16px; background:#FF8A3D; color:#1F3A2A; font-size:17px; font-weight:500; text-decoration:none; transition:background-color 180ms ease" style-hover="background:#F2742A">Выбрать время консультации <span aria-hidden="true">↗</span></a>
 <a href="#vstrecha" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:17px; font-weight:500; color:#1F3A2A; text-underline-offset:5px">Как проходит первая встреча <span aria-hidden="true">↓</span></a>
@@ -147,49 +167,49 @@ html,body{height:auto!important}
 </div>
 </section>
 
-<section id="zaprosy" aria-labelledby="h-zaprosy" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(32px,4vw,56px)">
+<section id="zaprosy" aria-labelledby="h-zaprosy" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-direction:column; gap:clamp(32px,calc(4*var(--rkw,1vw)),56px)">
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 48px">
-<h2 data-reveal="" id="h-zaprosy" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em; max-width:14em; text-wrap:balance">С чем можно обратиться</h2>
-<p style="margin:0; max-width:28em; font-size:clamp(17px,1.4vw,19px); color:#635A45; text-wrap:pretty">Не обязательно знать точную формулировку. Достаточно того, что вас что-то беспокоит.</p>
+<h2 data-reveal="" id="h-zaprosy" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em; max-width:14em; text-wrap:balance">С чем можно обратиться</h2>
+<p style="margin:0; max-width:28em; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); color:#635A45; text-wrap:pretty">Не обязательно знать точную формулировку. Достаточно того, что вас что-то беспокоит.</p>
 </div>
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:clamp(28px,3vw,40px) clamp(24px,3vw,48px)">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:clamp(28px,calc(3*var(--rkw,1vw)),40px) clamp(24px,calc(3*var(--rkw,1vw)),48px)">
 <div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Тревога и напряжение</h3>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Тревога и напряжение</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Когда трудно расслабиться, а мысли раз за разом возвращаются к одному и тому же.</p>
 </div>
 <div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Сложности в отношениях</h3>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Сложности в отношениях</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Ссоры, отдаление, недопонимание с близкими, коллегами или друзьями.</p>
 </div>
 <div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Самооценка</h3>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Самооценка</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Когда сложно опираться на себя, своё мнение и свои желания.</p>
 </div>
 <div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Жизненные перемены</h3>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Жизненные перемены</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Переезд, новая работа, расставание — время, когда привычное меняется.</p>
 </div>
 <div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Эмоциональная усталость</h3>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Эмоциональная усталость</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Сил становится меньше, а радость от привычных дел уходит.</p>
 </div>
 <div data-reveal="" style="border-top:1px solid #1F3A2A; padding-top:20px; display:flex; flex-direction:column; gap:10px">
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Трудно понять, что со мной</h3>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Трудно понять, что со мной</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Можно прийти и без чёткого запроса. Разобраться, что происходит, — уже часть работы.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section id="specialisty" aria-labelledby="h-spec" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:16px">
+<section id="specialisty" aria-labelledby="h-spec" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-direction:column; gap:16px">
 <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px">
-<div style="display:flex; align-items:flex-end; gap:clamp(12px,2vw,24px); min-width:0">
-<img data-reveal="" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/diploma.webp" alt="" width="480" height="640" style="flex:none; display:block; width:clamp(72px,8vw,112px); height:auto; margin-bottom:-6px">
+<div style="display:flex; align-items:flex-end; gap:clamp(12px,calc(2*var(--rkw,1vw)),24px); min-width:0">
+<img decoding="async" data-reveal="" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/diploma.webp" alt="" width="480" height="640" style="flex:none; display:block; width:clamp(72px,calc(8*var(--rkw,1vw)),112px); height:auto; margin-bottom:-6px">
 <div style="display:flex; flex-direction:column; gap:8px; min-width:0">
-<h2 data-reveal="" id="h-spec" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em; text-wrap:balance">Специалисты и стоимость</h2>
-<p style="margin:0; max-width:36em; font-size:clamp(16px,1.3vw,18px); color:#635A45; text-wrap:pretty">У каждого специалиста своя стоимость и длительность сессии. Встречи проходят очно или онлайн.</p>
+<h2 data-reveal="" id="h-spec" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em; text-wrap:balance">Специалисты и стоимость</h2>
+<p style="margin:0; max-width:36em; font-size:clamp(16px,calc(1.3*var(--rkw,1vw)),18px); color:#635A45; text-wrap:pretty">У каждого специалиста своя стоимость и длительность сессии. Встречи проходят очно или онлайн.</p>
 </div>
 </div>
 <sc-if value="{{ notCompact }}" hint-placeholder-val="{{ true }}">
@@ -200,9 +220,9 @@ html,body{height:auto!important}
 </sc-if>
 </div>
 </div>
-<div data-reveal="" ref="{{ railRef }}" role="region" aria-label="Специалисты, листайте вбок" tabindex="0" style="display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-top:clamp(20px,3vw,32px); padding:4px max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)) 12px; scroll-padding:0 max(clamp(16px,4vw,40px), calc((100% - 1280px) / 2 + 40px)); outline:none">
+<div data-reveal="" ref="{{ railRef }}" role="region" aria-label="Специалисты, листайте вбок" tabindex="0" style="display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-top:clamp(20px,calc(3*var(--rkw,1vw)),32px); padding:4px max(clamp(16px,calc(4*var(--rkw,1vw)),40px), calc((100% - 1280px) / 2 + 40px)) 12px; scroll-padding:0 max(clamp(16px,calc(4*var(--rkw,1vw)),40px), calc((100% - 1280px) / 2 + 40px)); outline:none">
 <sc-for list="{{ specialists }}" as="sp" hint-placeholder-count="4">
-<article aria-labelledby="{{ sp.headId }}" style="flex:0 0 auto; width:min(82vw, 320px); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; padding:12px 12px 18px; border-radius:24px; background:#FFFDF8; border:{{ sp.cardBorder }}">
+<article aria-labelledby="{{ sp.headId }}" style="flex:0 0 auto; width:min(calc(82*var(--rkw,1vw)), 320px); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; padding:12px 12px 18px; border-radius:24px; background:#FFFDF8; border:{{ sp.cardBorder }}">
 <div style="position:relative; width:100%; height:0; padding-bottom:80%; border-radius:16px; background:{{ sp.bg }}; overflow:hidden">
 <div style="position:absolute; inset:0">
 <img src="{{ sp.photoSrc }}" alt="" decoding="async" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:16px">
@@ -230,22 +250,22 @@ html,body{height:auto!important}
 </sc-for>
 </div>
 <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="display:flex; justify-content:center; gap:6px; margin-top:6px">
+<div ref="{{ dotsRef }}" aria-hidden="true" style="display:flex; justify-content:center; gap:6px; margin-top:6px; height:6px; contain:strict">
 <sc-for list="{{ railDots }}" as="dot" hint-placeholder-count="7"><span style="display:block; height:6px; width:{{ dot.w }}; border-radius:3px; background:{{ dot.bg }}; transition:width 240ms cubic-bezier(0.22, 0.61, 0.36, 1), background-color 240ms ease"></span></sc-for>
 </div>
 </sc-if>
 <sc-if value="{{ hasDetail }}" hint-placeholder-val="{{ false }}">
-<div style="max-width:1280px; margin:clamp(16px,2vw,24px) auto 0; padding:0 clamp(16px,4vw,40px)">
-<div id="spec-detail" ref="{{ detailRef }}" role="region" aria-labelledby="spec-detail-h" style="background:#E3EDC2; border-radius:24px; padding:clamp(20px,3.5vw,44px); display:flex; flex-direction:column; gap:clamp(20px,3vw,32px)">
+<div style="max-width:1280px; margin:clamp(16px,calc(2*var(--rkw,1vw)),24px) auto 0; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px)">
+<div id="spec-detail" ref="{{ detailRef }}" role="region" aria-labelledby="spec-detail-h" style="background:#E3EDC2; border-radius:24px; padding:clamp(20px,calc(3.5*var(--rkw,1vw)),44px); display:flex; flex-direction:column; gap:clamp(20px,calc(3*var(--rkw,1vw)),32px)">
 <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
 <div style="display:flex; flex-direction:column; gap:4px; min-width:0">
 <p style="margin:0; font-size:15px; color:#635A45">{{ detail.role }}</p>
-<h3 id="spec-detail-h" tabindex="-1" style="margin:0; font-size:clamp(26px,2.8vw,36px); line-height:1.12; font-weight:500; letter-spacing:-0.015em; outline:none; text-wrap:balance">{{ detail.name }}</h3>
-<p style="margin:8px 0 0; max-width:40em; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">{{ detail.lead }}</p>
+<h3 id="spec-detail-h" tabindex="-1" style="margin:0; font-size:clamp(26px,calc(2.8*var(--rkw,1vw)),36px); line-height:1.12; font-weight:500; letter-spacing:-0.015em; outline:none; text-wrap:balance">{{ detail.name }}</h3>
+<p style="margin:8px 0 0; max-width:40em; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); text-wrap:pretty">{{ detail.lead }}</p>
 </div>
 <button type="button" aria-label="Свернуть описание" onClick="{{ closeDetail }}" style="flex:none; width:48px; height:48px; border-radius:14px; border:1.5px solid #1F3A2A; background:transparent; color:#1F3A2A; font-size:22px; cursor:pointer" style-hover="background:#FBF1E1">×</button>
 </div>
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:28px clamp(28px,4vw,56px)">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:28px clamp(28px,calc(4*var(--rkw,1vw)),56px)">
 <div style="display:flex; flex-direction:column; gap:24px; min-width:0">
 <div style="display:flex; flex-direction:column; gap:10px">
 <h4 style="margin:0; font-size:18px; font-weight:500">Образование</h4>
@@ -299,83 +319,83 @@ html,body{height:auto!important}
 </sc-if>
 </section>
 
-<section id="vstrecha" aria-labelledby="h-vstrecha" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(32px,4vw,56px)">
-<h2 data-reveal="" id="h-vstrecha" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как проходит первая встреча</h2>
-<ol style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:clamp(28px,3vw,48px)">
+<section id="vstrecha" aria-labelledby="h-vstrecha" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-direction:column; gap:clamp(32px,calc(4*var(--rkw,1vw)),56px)">
+<h2 data-reveal="" id="h-vstrecha" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как проходит первая встреча</h2>
+<ol style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:clamp(28px,calc(3*var(--rkw,1vw)),48px)">
 <li data-reveal="" style="display:flex; flex-direction:column; gap:14px">
-<span aria-hidden="true" style="font-size:clamp(44px,5vw,64px); line-height:1; font-weight:400; color:#635A45">1</span>
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Выберите время и оставьте контакт</h3>
+<span aria-hidden="true" style="font-size:clamp(44px,calc(5*var(--rkw,1vw)),64px); line-height:1; font-weight:400; color:#635A45">1</span>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Выберите время и оставьте контакт</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Отметьте удобные дату и время в форме ниже. Нужны только имя и телефон.</p>
 </li>
 <li data-reveal="" style="display:flex; flex-direction:column; gap:14px">
-<span aria-hidden="true" style="font-size:clamp(44px,5vw,64px); line-height:1; font-weight:400; color:#635A45">2</span>
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Дождитесь подтверждения</h3>
+<span aria-hidden="true" style="font-size:clamp(44px,calc(5*var(--rkw,1vw)),64px); line-height:1; font-weight:400; color:#635A45">2</span>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Дождитесь подтверждения</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Мы свяжемся с вами, чтобы подтвердить запись или предложить другое время.</p>
 </li>
 <li data-reveal="" style="display:flex; flex-direction:column; gap:14px">
-<span aria-hidden="true" style="font-size:clamp(44px,5vw,64px); line-height:1; font-weight:400; color:#635A45">3</span>
-<h3 style="margin:0; font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500">Приходите на консультацию</h3>
+<span aria-hidden="true" style="font-size:clamp(44px,calc(5*var(--rkw,1vw)),64px); line-height:1; font-weight:400; color:#635A45">3</span>
+<h3 style="margin:0; font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500">Приходите на консультацию</h3>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">На встрече можно рассказать о том, что сейчас важно для вас, — в своём темпе.</p>
 </li>
 </ol>
-<div data-reveal="" style="background:#CBE68C; border-radius:24px; padding:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0; display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px clamp(24px,4vw,56px); overflow:hidden">
-<div style="flex:1 1 320px; min-width:0; display:flex; flex-direction:column; gap:14px; padding-bottom:clamp(24px,4vw,48px)">
-<p style="margin:0; font-size:clamp(24px,2.6vw,34px); line-height:1.15; font-weight:500; letter-spacing:-0.01em; text-wrap:balance">Можно начать с разговора</p>
-<p style="margin:0; max-width:34em; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Не нужно заранее формулировать идеальный запрос. Достаточно прийти с тем, что есть, — дальше разберёмся вместе.</p>
+<div data-reveal="" style="background:#CBE68C; border-radius:24px; padding:clamp(24px,calc(4*var(--rkw,1vw)),48px) clamp(24px,calc(4*var(--rkw,1vw)),48px) 0; display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px clamp(24px,calc(4*var(--rkw,1vw)),56px); overflow:hidden">
+<div style="flex:1 1 320px; min-width:0; display:flex; flex-direction:column; gap:14px; padding-bottom:clamp(24px,calc(4*var(--rkw,1vw)),48px)">
+<p style="margin:0; font-size:clamp(24px,calc(2.6*var(--rkw,1vw)),34px); line-height:1.15; font-weight:500; letter-spacing:-0.01em; text-wrap:balance">Можно начать с разговора</p>
+<p style="margin:0; max-width:34em; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); text-wrap:pretty">Не нужно заранее формулировать идеальный запрос. Достаточно прийти с тем, что есть, — дальше разберёмся вместе.</p>
 </div>
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/wave.webp" alt="" width="480" height="640" style="flex:none; display:block; margin:0 auto; width:clamp(150px,17vw,210px); height:auto">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/wave.webp" alt="" width="480" height="640" style="flex:none; display:block; margin:0 auto; width:clamp(150px,calc(17*var(--rkw,1vw)),210px); height:auto">
 </div>
 </div>
 </section>
 
-<section id="kabinet" aria-labelledby="h-kabinet" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(32px,4vw,56px)">
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:20px clamp(32px,5vw,80px); align-items:start">
-<h2 data-reveal="" id="h-kabinet" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">О центре</h2>
+<section id="kabinet" aria-labelledby="h-kabinet" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-direction:column; gap:clamp(32px,calc(4*var(--rkw,1vw)),56px)">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:20px clamp(32px,calc(5*var(--rkw,1vw)),80px); align-items:start">
+<h2 data-reveal="" id="h-kabinet" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">О центре</h2>
 <div style="display:flex; flex-direction:column; gap:16px">
-<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Небольшой психологический центр в Раменском, где можно спокойно поговорить о важном.</p>
+<p style="margin:0; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); text-wrap:pretty">Небольшой психологический центр в Раменском, где можно спокойно поговорить о важном.</p>
 <p style="margin:0; font-size:17px; color:#635A45; text-wrap:pretty">Мы работаем под одним брендом с психологическим центром «Рыжий кот» в Ногинске.</p>
 </div>
 </div>
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(16px,2vw,24px)">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(16px,calc(2*var(--rkw,1vw)),24px)">
 <figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/center-lamp.jpg" alt="Лампа и вьющееся растение на полке в кабинете" width="1600" height="1481" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:50% 60%; border-radius:20px; background:#FFE0C2">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/center-lamp.jpg" alt="Лампа и вьющееся растение на полке в кабинете" width="1600" height="1481" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:50% 60%; border-radius:20px; background:#FFE0C2">
 <figcaption style="font-size:15px; color:#635A45">Тёплый свет в кабинете</figcaption>
 </figure>
 <figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/about-sand.jpg" alt="Песочница с фигурками на деревянном столике" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#E3EDC2">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/about-sand.jpg" alt="Песочница с фигурками на деревянном столике" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#E3EDC2">
 <figcaption style="font-size:15px; color:#635A45">Песочница в кабинете</figcaption>
 </figure>
 <figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/about-pencils.jpg" alt="Подставка-зайчик с цветными карандашами" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#FFE0C2">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/about-pencils.jpg" alt="Подставка-зайчик с цветными карандашами" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#FFE0C2">
 <figcaption style="font-size:15px; color:#635A45">Карандаши для рисования</figcaption>
 </figure>
 <figure data-reveal="" style="margin:0; display:flex; flex-direction:column; gap:10px; min-width:0">
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/about-door.jpg" alt="Дверь центра с постером «Рыжий кот, психологический центр»" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#E3EDC2">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/about-door.jpg" alt="Дверь центра с постером «Рыжий кот, психологический центр»" width="1200" height="900" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; background:#E3EDC2">
 <figcaption style="font-size:15px; color:#635A45">Вход в центр</figcaption>
 </figure>
 </div>
 </div>
 </section>
 
-<section id="zapis" aria-labelledby="h-zapis" style="padding:clamp(56px,8vw,112px) 0; background:#E3EDC2">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(28px,3.5vw,48px)">
+<section id="zapis" aria-labelledby="h-zapis" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0; background:#E3EDC2">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-direction:column; gap:clamp(28px,calc(3.5*var(--rkw,1vw)),48px)">
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 48px">
 <div style="display:flex; flex-direction:column; gap:12px; max-width:40em">
-<h2 data-reveal="" id="h-zapis" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Запись на консультацию</h2>
-<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">Выберите удобное время. Запись подтвердим после получения заявки.</p>
+<h2 data-reveal="" id="h-zapis" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Запись на консультацию</h2>
+<p style="margin:0; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); text-wrap:pretty">Выберите удобное время. Запись подтвердим после получения заявки.</p>
 </div>
 <sc-if value="{{ isDemoNote }}" hint-placeholder-val="{{ true }}"><p style="margin:0; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демо-расписание</p></sc-if>
 </div>
 
 <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
-<div style="background:#FBF1E1; border-radius:24px; padding:clamp(24px,4vw,56px); display:flex; flex-direction:column; gap:20px; max-width:760px">
+<div style="background:#FBF1E1; border-radius:24px; padding:clamp(24px,calc(4*var(--rkw,1vw)),56px); display:flex; flex-direction:column; gap:20px; max-width:760px">
 <sc-if value="{{ isDemoNote }}" hint-placeholder-val="{{ true }}"><p style="margin:0; align-self:flex-start; padding:6px 12px; border-radius:999px; background:#FFE0C2; border:1px dashed #F2742A; font-size:14px; line-height:1.35">Демонстрация интерфейса: заявка никуда не отправлена — приёмщик Tilda ещё не подключён</p></sc-if>
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/cheer.webp" alt="" width="480" height="640" style="display:block; width:clamp(110px,14vw,150px); height:auto">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/cheer.webp" alt="" width="480" height="640" style="display:block; width:clamp(110px,calc(14*var(--rkw,1vw)),150px); height:auto">
 <div role="status" style="display:flex; flex-direction:column; gap:12px">
-<h3 id="rc-success" tabindex="-1" style="margin:0; font-size:clamp(26px,3vw,36px); line-height:1.15; font-weight:500; outline:none">Заявка получена</h3>
-<p style="margin:0; font-size:clamp(17px,1.4vw,19px); text-wrap:pretty">{{ successText }}</p>
+<h3 id="rc-success" tabindex="-1" style="margin:0; font-size:clamp(26px,calc(3*var(--rkw,1vw)),36px); line-height:1.15; font-weight:500; outline:none">Заявка получена</h3>
+<p style="margin:0; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); text-wrap:pretty">{{ successText }}</p>
 <sc-if value="{{ bookingId }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:15px; color:#635A45">Номер заявки: {{ bookingId }}</p></sc-if>
 </div>
 <sc-if value="{{ showPayload }}" hint-placeholder-val="{{ false }}"><details style="border-top:1px solid #E8D9BF">
@@ -391,13 +411,13 @@ html,body{height:auto!important}
 </sc-if>
 
 <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-<form data-reveal="" noValidate="{{ true }}" onSubmit="{{ onSubmit }}" aria-describedby="rc-form-note" style="position:relative; display:flex; flex-wrap:wrap; gap:clamp(20px,2.5vw,32px); align-items:flex-start">
+<form data-reveal="" noValidate="{{ true }}" onSubmit="{{ onSubmit }}" aria-describedby="rc-form-note" style="position:relative; display:flex; flex-wrap:wrap; gap:clamp(20px,calc(2.5*var(--rkw,1vw)),32px); align-items:flex-start">
 <div aria-hidden="true" style="position:absolute; left:-10000px; top:0; width:1px; height:1px; overflow:hidden"><label>Ваш сайт<input ref="{{ hpRef }}" type="text" name="website" tabIndex="-1" autoComplete="off"></label></div>
-<div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:16px">
+<div ref="{{ flowRef }}" style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:16px">
 
 <fieldset id="rc-f-spec" tabindex="-1" style="margin:0; border:0; padding:0; min-width:0; outline:none">
 <legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Специалист</legend>
-<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
+<div style="padding:clamp(20px,calc(2.5*var(--rkw,1vw)),28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
 <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap:10px">
 <sc-for list="{{ specOptions }}" as="o" hint-placeholder-count="5">
 <button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:64px; padding:12px 16px; border-radius:14px; text-align:left; cursor:pointer; background:{{ o.bg }}; color:{{ o.fg }}; border:{{ o.border }}">
@@ -414,7 +434,7 @@ html,body{height:auto!important}
 <sc-if value="{{ showServices }}" hint-placeholder-val="{{ false }}">
 <fieldset id="rc-f-service" tabindex="-1" style="margin:0; border:0; padding:0; min-width:0; outline:none">
 <legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Услуга</legend>
-<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
+<div style="padding:clamp(20px,calc(2.5*var(--rkw,1vw)),28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:10px">
 <sc-for list="{{ serviceOptions }}" as="o" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:64px; padding:12px 16px; border-radius:14px; text-align:left; cursor:pointer; background:{{ o.bg }}; color:{{ o.fg }}; border:{{ o.border }}">
@@ -431,7 +451,7 @@ html,body{height:auto!important}
 <sc-if value="{{ showFormats }}" hint-placeholder-val="{{ false }}">
 <fieldset id="rc-f-format" tabindex="-1" style="margin:0; border:0; padding:0; min-width:0; outline:none">
 <legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Формат</legend>
-<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
+<div style="padding:clamp(20px,calc(2.5*var(--rkw,1vw)),28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:14px">
 <div style="display:flex; flex-wrap:wrap; gap:10px">
 <sc-for list="{{ formatOptions }}" as="o" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="min-height:48px; min-width:120px; padding:10px 20px; border-radius:12px; font-size:16px; font-weight:500; cursor:pointer; background:{{ o.bg }}; color:{{ o.fg }}; border:{{ o.border }}">{{ o.mark }}{{ o.name }}</button>
@@ -448,7 +468,7 @@ html,body{height:auto!important}
 
 <fieldset id="rc-f-time" tabindex="-1" aria-describedby="rc-time-hint" style="margin:0; border:0; padding:0; min-width:0; outline:none">
 <legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Дата и время</legend>
-<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; border:{{ timeBorder }}; display:flex; flex-direction:column; gap:20px">
+<div style="padding:clamp(20px,calc(2.5*var(--rkw,1vw)),28px); border-radius:20px; background:#FBF1E1; border:{{ timeBorder }}; display:flex; flex-direction:column; gap:20px">
 <p id="rc-time-hint" style="margin:0; font-size:15px; color:#635A45">{{ timeHint }}{{ tzNote }}</p>
 <sc-if value="{{ takenMsg }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; padding:12px 14px; border-radius:14px; background:#FFE0C2; font-size:16px; font-weight:500">Это время только что заняли. Выберите другое — расписание обновлено.</p></sc-if>
 <sc-if value="{{ schedLoading }}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex; flex-direction:column; gap:10px"><p style="margin:0; font-size:16px">Загружаем свободное время…</p><div aria-hidden="true" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px"><sc-for list="{{ skel }}" as="k" hint-placeholder-count="7"><span style="display:block; height:76px; border-radius:14px; background:#F1E4CC; opacity:{{ k.o }}"></span></sc-for></div></div></sc-if>
@@ -508,7 +528,7 @@ html,body{height:auto!important}
 
 <fieldset style="margin:0; border:0; padding:0; min-width:0">
 <legend style="margin:0 0 12px; padding:0; font-size:20px; font-weight:500">Как с вами связаться</legend>
-<div style="padding:clamp(20px,2.5vw,28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:18px">
+<div style="padding:clamp(20px,calc(2.5*var(--rkw,1vw)),28px); border-radius:20px; background:#FBF1E1; display:flex; flex-direction:column; gap:18px">
 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:18px">
 <div style="display:flex; flex-direction:column; gap:6px">
 <label for="rc-name" style="font-size:15px; font-weight:500">Как к вам обращаться</label>
@@ -530,7 +550,7 @@ html,body{height:auto!important}
 </fieldset>
 </div>
 
-<aside aria-label="Ваша заявка" style="flex:1 1 300px; min-width:0; position:sticky; top:96px; margin-top:42px; background:#FBF1E1; border-radius:20px; padding:clamp(20px,2.5vw,28px); display:flex; flex-direction:column; gap:18px">
+<aside aria-label="Ваша заявка" style="flex:1 1 300px; min-width:0; position:sticky; top:96px; margin-top:42px; background:#FBF1E1; border-radius:20px; padding:clamp(20px,calc(2.5*var(--rkw,1vw)),28px); display:flex; flex-direction:column; gap:18px">
 <h3 style="margin:0; font-size:20px; font-weight:500">Ваша заявка</h3>
 <dl data-reveal="" style="margin:0; display:flex; flex-direction:column; border-top:1px solid #E8D9BF">
 <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Специалист</dt><dd style="margin:0; font-size:15px; font-weight:500; text-align:right">{{ sumSpecialist }}</dd></div>
@@ -564,39 +584,39 @@ html,body{height:auto!important}
 </div>
 </section>
 
-<section id="stati" aria-labelledby="h-stati" style="padding:clamp(56px,8vw,112px) 0">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:clamp(28px,3.5vw,48px)">
+<section id="stati" aria-labelledby="h-stati" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-direction:column; gap:clamp(28px,calc(3.5*var(--rkw,1vw)),48px)">
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 40px">
-<div style="display:flex; align-items:flex-end; gap:clamp(12px,2vw,24px)">
-<img data-reveal="" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/book.webp" alt="" width="512" height="640" style="flex:none; display:block; width:clamp(84px,9vw,128px); height:auto; margin-bottom:-8px">
-<h2 data-reveal="" id="h-stati" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Полезные статьи</h2>
+<div style="display:flex; align-items:flex-end; gap:clamp(12px,calc(2*var(--rkw,1vw)),24px)">
+<img decoding="async" data-reveal="" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/book.webp" alt="" width="512" height="640" style="flex:none; display:block; width:clamp(84px,calc(9*var(--rkw,1vw)),128px); height:auto; margin-bottom:-8px">
+<h2 data-reveal="" id="h-stati" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Полезные статьи</h2>
 </div>
 <a href="/DGC.Architects/ryzhiy-kot/preview/stati/" style="display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:17px; font-weight:500; text-underline-offset:5px">Все статьи · 7 <span aria-hidden="true">→</span></a>
 </div>
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:clamp(16px,2vw,24px)">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:clamp(16px,calc(2*var(--rkw,1vw)),24px)">
 <a data-reveal="" href="/DGC.Architects/ryzhiy-kot/preview/stati/strah-terapii/" style="display:flex; flex-direction:column; border-radius:24px; border:1px solid #E8D9BF; overflow:hidden; color:#1F3A2A; text-decoration:none; transition:transform 200ms cubic-bezier(0.22,0.61,0.36,1), border-color 200ms ease" style-hover="transform:translateY(-3px); border-color:#1F3A2A">
-<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#CBE68C; overflow:hidden"><img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats-sm/armchair.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
-<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,2vw,26px)">
+<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#CBE68C; overflow:hidden"><img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats-sm/armchair.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
+<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,calc(2*var(--rkw,1vw)),26px)">
 <span style="font-size:14px; color:#635A45">О терапии · 2 мин чтения</span>
-<span style="font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500; text-wrap:balance">Почему мы боимся терапии?</span>
+<span style="font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500; text-wrap:balance">Почему мы боимся терапии?</span>
 <span style="font-size:17px; color:#635A45; flex:1; text-wrap:pretty">Страх идти к психологу — не слабость. Что на самом деле значит безопасность рядом с терапевтом.</span>
 <span aria-hidden="true" style="display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:16px; font-weight:500">Читать →</span>
 </span>
 </a>
 <a data-reveal="" href="/DGC.Architects/ryzhiy-kot/preview/stati/trevoga/" style="display:flex; flex-direction:column; border-radius:24px; border:1px solid #E8D9BF; overflow:hidden; color:#1F3A2A; text-decoration:none; transition:transform 200ms cubic-bezier(0.22,0.61,0.36,1), border-color 200ms ease" style-hover="transform:translateY(-3px); border-color:#1F3A2A">
-<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#FFE0C2; overflow:hidden"><img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats-sm/armchair.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
-<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,2vw,26px)">
+<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#FFE0C2; overflow:hidden"><img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats-sm/armchair.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
+<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,calc(2*var(--rkw,1vw)),26px)">
 <span style="font-size:14px; color:#635A45">Чувства · 2 мин чтения</span>
-<span style="font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500; text-wrap:balance">Про тревогу. Как себе помочь?</span>
+<span style="font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500; text-wrap:balance">Про тревогу. Как себе помочь?</span>
 <span style="font-size:17px; color:#635A45; flex:1; text-wrap:pretty">Как заметить тревогу, что можно сделать самому и когда пора к специалисту.</span>
 <span aria-hidden="true" style="display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:16px; font-weight:500">Читать →</span>
 </span>
 </a>
 <a data-reveal="" href="/DGC.Architects/ryzhiy-kot/preview/stati/vnutrennie-opory/" style="display:flex; flex-direction:column; border-radius:24px; border:1px solid #E8D9BF; overflow:hidden; color:#1F3A2A; text-decoration:none; transition:transform 200ms cubic-bezier(0.22,0.61,0.36,1), border-color 200ms ease" style-hover="transform:translateY(-3px); border-color:#1F3A2A">
-<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#E3EDC2; overflow:hidden"><img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats-sm/cheer.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
-<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,2vw,26px)">
+<span aria-hidden="true" style="display:flex; justify-content:flex-end; align-items:flex-end; height:120px; padding:0 20px; background:#E3EDC2; overflow:hidden"><img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats-sm/cheer.webp" alt="" width="330" height="440" loading="lazy" style="display:block; width:auto; height:112px; margin-bottom:-4px"></span>
+<span style="flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(20px,calc(2*var(--rkw,1vw)),26px)">
 <span style="font-size:14px; color:#635A45">О себе · 3 мин чтения</span>
-<span style="font-size:clamp(21px,1.8vw,24px); line-height:1.2; font-weight:500; text-wrap:balance">Как взрастить новые внутренние опоры</span>
+<span style="font-size:clamp(21px,calc(1.8*var(--rkw,1vw)),24px); line-height:1.2; font-weight:500; text-wrap:balance">Как взрастить новые внутренние опоры</span>
 <span style="font-size:17px; color:#635A45; flex:1; text-wrap:pretty">Что делать, когда привычные опоры перестают работать, и как постепенно вырастить новые.</span>
 <span aria-hidden="true" style="display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:16px; font-weight:500">Читать →</span>
 </span>
@@ -606,56 +626,56 @@ html,body{height:auto!important}
 </div>
 </section>
 
-<section id="voprosy" aria-labelledby="h-voprosy" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:24px clamp(32px,5vw,80px); align-items:start">
-<div style="display:flex; flex-direction:column; gap:clamp(20px,3vw,40px); min-width:0">
-<div style="display:flex; align-items:flex-end; gap:clamp(12px,2vw,24px); min-width:0">
-<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"><img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/think.webp" alt="" width="640" height="480" style="flex:none; display:block; width:104px; height:auto; margin-bottom:-4px"></sc-if>
-<h2 data-reveal="" id="h-voprosy" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Частые вопросы</h2>
+<section id="voprosy" aria-labelledby="h-voprosy" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:24px clamp(32px,calc(5*var(--rkw,1vw)),80px); align-items:start">
+<div style="display:flex; flex-direction:column; gap:clamp(20px,calc(3*var(--rkw,1vw)),40px); min-width:0">
+<div style="display:flex; align-items:flex-end; gap:clamp(12px,calc(2*var(--rkw,1vw)),24px); min-width:0">
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"><img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/think.webp" alt="" width="640" height="480" style="flex:none; display:block; width:104px; height:auto; margin-bottom:-4px"></sc-if>
+<h2 data-reveal="" id="h-voprosy" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Частые вопросы</h2>
 </div>
 <sc-if value="{{ notCompact }}" hint-placeholder-val="{{ true }}">
 <div data-reveal="" aria-hidden="true" style="position:relative; width:min(100%, 420px); aspect-ratio:4 / 3; border-radius:24px; background:#FFE0C2; overflow:hidden">
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/think.webp" alt="" width="640" height="480" style="position:absolute; left:4%; right:4%; bottom:0; width:92%; height:auto">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/cats/think.webp" alt="" width="640" height="480" style="position:absolute; left:4%; right:4%; bottom:0; width:92%; height:auto">
 </div>
 </sc-if>
 </div>
 <div style="display:flex; flex-direction:column; border-top:1px solid #E8D9BF; grid-column:span 1; min-width:0">
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
-<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как выбрать специалиста? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); font-weight:500">Как выбрать специалиста? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
 <p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Посмотрите, как специалист описывает свой подход и темы работы. Если сомневаетесь, напишите об этом в комментарии к заявке — мы поможем с выбором.</p>
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
-<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Нужно ли готовиться к первой встрече? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); font-weight:500">Нужно ли готовиться к первой встрече? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
 <p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Специальной подготовки не нужно. Можно заранее подумать, что беспокоит сильнее всего, но и это необязательно.</p>
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
-<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Что делать, если нет чёткого запроса? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); font-weight:500">Что делать, если нет чёткого запроса? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
 <p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Приходите с тем, что есть. Сформулировать запрос можно вместе на первой встрече.</p>
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
-<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как выбрать время? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); font-weight:500">Как выбрать время? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
 <p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">В разделе записи выберите дату и время — оно указано по Москве. Это предпочтительное время: мы подтвердим его после получения заявки.</p>
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
-<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как подтвердят заявку? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); font-weight:500">Как подтвердят заявку? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
 <p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Мы свяжемся с вами по телефону, который вы оставили, и подтвердим время или предложим другое.</p>
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
-<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Можно ли перенести встречу? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); font-weight:500">Можно ли перенести встречу? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
 <p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Да. Если сообщить о переносе или отмене не позднее чем за сутки до встречи, сессия не оплачивается. Условия каждого специалиста — в его карточке в разделе «Специалисты и стоимость».</p>
 </details>
 <details data-reveal="" style="border-bottom:1px solid #E8D9BF">
-<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,1.4vw,19px); font-weight:500">Как найти центр? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
+<summary style="display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:12px 0; cursor:pointer; font-size:clamp(17px,calc(1.4*var(--rkw,1vw)),19px); font-weight:500">Как найти центр? <span aria-hidden="true" style="font-size:24px; font-weight:400">+</span></summary>
 <p style="margin:0 0 20px; font-size:17px; color:#635A45; max-width:36em; text-wrap:pretty">Раменское, Северное шоссе, д. 10, бизнес-центр «Плаза Рамстарс». Фото здания и маршрут — в разделе <a href="#kak-dobratsya" style="color:#1F3A2A; text-underline-offset:3px">«Как нас найти»</a>.</p>
 </details>
 </div>
 </div>
 </section>
 
-<section id="kak-dobratsya" aria-labelledby="h-route" style="padding:clamp(56px,8vw,112px) 0; border-top:1px solid #E8D9BF">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:clamp(32px,5vw,72px); align-items:start">
+<section id="kak-dobratsya" aria-labelledby="h-route" style="padding:clamp(56px,calc(8*var(--rkw,1vw)),112px) 0; border-top:1px solid #E8D9BF">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:clamp(32px,calc(5*var(--rkw,1vw)),72px); align-items:start">
 <div style="display:flex; flex-direction:column; gap:28px; min-width:0">
-<h2 data-reveal="" id="h-route" style="margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как нас найти</h2>
+<h2 data-reveal="" id="h-route" style="margin:0; font-size:clamp(28px,calc(3.6*var(--rkw,1vw)),46px); line-height:1.1; font-weight:500; letter-spacing:-0.015em">Как нас найти</h2>
 <dl data-reveal="" style="margin:0; display:flex; flex-direction:column; border-top:1px solid #E8D9BF">
 <div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Адрес</dt><dd style="margin:0; display:flex; flex-direction:column; gap:4px"><span style="font-size:17px; font-weight:500">Раменское, Северное шоссе, д. 10</span><span style="font-size:15px; color:#635A45; text-wrap:pretty">Бизнес-центр «Плаза Рамстарс»</span></dd></div>
 <div style="display:grid; grid-template-columns:minmax(110px, 0.35fr) 1fr; gap:16px; padding:16px 0; border-bottom:1px solid #E8D9BF"><dt style="font-size:15px; color:#635A45">Телефон</dt><dd style="margin:0; display:flex; flex-direction:column; gap:4px"><a href="tel:+79260443343" style="color:#1F3A2A; font-size:17px; font-weight:500; text-underline-offset:4px">+7 926 044-33-43</a></dd></div>
@@ -667,12 +687,12 @@ html,body{height:auto!important}
 </div>
 <div style="display:flex; flex-direction:column; gap:12px; min-width:0">
 <figure data-reveal="" style="margin:0 0 8px; display:flex; flex-direction:column; gap:10px; min-width:0">
-<img src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/route-building.jpg" alt="Здание центра: стеклянный вход с навесом и широкая лестница" width="1400" height="933" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; border-radius:24px; background:#E3EDC2">
+<img decoding="async" src="https://doctortima.github.io/DGC.Architects/ryzhiy-kot/assets/photos/route-building.jpg" alt="Здание центра: стеклянный вход с навесом и широкая лестница" width="1400" height="933" loading="lazy" style="display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; border-radius:24px; background:#E3EDC2">
 <figcaption style="font-size:15px; color:#635A45">Здание, где находится центр</figcaption>
 </figure>
 <sc-if value="{{ devNotes }}" hint-placeholder-val="{{ true }}">
-<div role="img" aria-label="Место для видео маршрута" style="min-width:0; min-height:clamp(220px, 32vw, 380px); border-radius:24px; border:1.5px dashed #635A45; background:#E3EDC2; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; padding:clamp(16px,2.5vw,28px)">
-<p style="margin:0; font-size:clamp(18px,1.6vw,22px); font-weight:500">Путь до центра</p>
+<div role="img" aria-label="Место для видео маршрута" style="min-width:0; min-height:clamp(220px, calc(32*var(--rkw,1vw)), 380px); border-radius:24px; border:1.5px dashed #635A45; background:#E3EDC2; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; padding:clamp(16px,calc(2.5*var(--rkw,1vw)),28px)">
+<p style="margin:0; font-size:clamp(18px,calc(1.6*var(--rkw,1vw)),22px); font-weight:500">Путь до центра</p>
 <p style="margin:0; font-size:15px; color:#635A45; max-width:32em">Ускоренное видео маршрута появится позже. Запуск по нажатию, без звука по умолчанию, вертикальная или горизонтальная съёмка.</p>
 <p style="margin:4px 0 0; font-size:13px; color:#635A45; font-family:ui-monospace, Menlo, monospace; overflow-wrap:anywhere">routeVideoSrc · routeVideoPoster · routeCaptionsSrc</p>
 </div>
@@ -683,8 +703,8 @@ html,body{height:auto!important}
 </section>
 </main>
 
-<footer style="background:#1F3A2A; color:#FBF1E1; padding:clamp(48px,6vw,80px) 0 calc(32px + env(safe-area-inset-bottom))">
-<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,4vw,40px); display:flex; flex-direction:column; gap:48px">
+<footer style="background:#1F3A2A; color:#FBF1E1; padding:clamp(48px,calc(6*var(--rkw,1vw)),80px) 0 calc(32px + env(safe-area-inset-bottom))">
+<div style="max-width:1280px; margin:0 auto; padding:0 clamp(16px,calc(4*var(--rkw,1vw)),40px); display:flex; flex-direction:column; gap:48px">
 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:32px">
 <div style="display:flex; flex-direction:column; gap:14px">
 <div style="display:flex; align-items:center; gap:12px">
@@ -947,63 +967,102 @@ const TO = { opacity: 1, transform: 'translateY(0)' };
 const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 // Плавное появление блоков при прокрутке.
-// Прячем только то, что ниже первого экрана, — без мигания уже видимого.
-// Перепрыгнутое по ссылке-якорю показываем сразу. Если наблюдатель не сработал, через 2,5 с показываем всё.
+// Прячем только то, что ниже первого экрана, — без мигания уже видимого. Начинаем чуть раньше, чем блок войдёт в экран.
+// Всё, что уже выше экрана (быстрая прокрутка, переход по ссылке), показываем сразу. Слушателя прокрутки нет: следит только браузер.
+// Если наблюдатель не сработал, через 2,5 с показываем всё.
 function rkReveal(root) {
   const none = function () {};
   if (!root || rkReduce() || !window.IntersectionObserver || !Element.prototype.animate) return none;
   const vh = window.innerHeight || document.documentElement.clientHeight;
-  const pending = new Set();
-  root.querySelectorAll('[data-reveal]').forEach(function (el) {
-    if (el.getBoundingClientRect().top < vh) return;
-    el.style.opacity = '0'; el.style.transform = 'translate3d(0,16px,0)';
-    pending.add(el);
-  });
-  if (!pending.size) return none;
-  const show = function (el) { pending.delete(el); el.style.opacity = ''; el.style.transform = ''; };
-  let queue = [], qT = 0, sT = 0, alive = false;
+  const pending = new Set(), below = [];
+  root.querySelectorAll('[data-reveal]').forEach(function (el) { if (el.getBoundingClientRect().top >= vh) below.push(el); });
+  if (!below.length) return none;
+  below.forEach(function (el) { el.style.opacity = '0'; pending.add(el); });
+  const show = function (el) { pending.delete(el); el.style.opacity = ''; };
+  let queue = [], qT = 0, alive = false;
   const flush = function () {
     qT = 0;
-    const list = queue.map(function (el) { const r = el.getBoundingClientRect(); return { el: el, t: r.top, l: r.left }; })
-      .sort(function (a, b) { return (a.t - b.t) || (a.l - b.l); });
-    queue = [];
-    list.forEach(function (x, i) {
+    const list = queue; queue = [];
+    list.sort(function (a, b) { return (a.t - b.t) || (a.l - b.l); });
+    let n = 0;
+    list.forEach(function (x) {
       if (!pending.has(x.el)) return;
-      pending.delete(x.el);
+      show(x.el);
+      if (x.b < 0) return;
       try {
-        x.el.animate([{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
-          { duration: 480, delay: Math.min(i * 70, 280), easing: RK_EASE, fill: 'backwards' });
+        x.el.animate([{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: 420, delay: Math.min(n++ * 50, 200), easing: RK_EASE, fill: 'backwards' });
       } catch (e) {}
-      x.el.style.opacity = ''; x.el.style.transform = '';
     });
   };
   const io = new IntersectionObserver(function (entries) {
     alive = true;
-    entries.forEach(function (en) { if (en.isIntersecting && pending.has(en.target)) { io.unobserve(en.target); queue.push(en.target); } });
-    if (queue.length && !qT) qT = requestAnimationFrame(flush);
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
-  pending.forEach(function (el) { io.observe(el); });
-  const onScroll = function () {
-    if (sT) return;
-    sT = requestAnimationFrame(function () {
-      sT = 0;
-      pending.forEach(function (el) { if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); show(el); } });
+    entries.forEach(function (en) {
+      if (!en.isIntersecting || !pending.has(en.target)) return;
+      const r = en.boundingClientRect;
+      io.unobserve(en.target); queue.push({ el: en.target, t: r.top, l: r.left, b: r.bottom });
     });
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
+    if (queue.length && !qT) qT = requestAnimationFrame(flush);
+  }, { rootMargin: '100000px 0px 8% 0px' });
+  pending.forEach(function (el) { io.observe(el); });
   const safety = setTimeout(function () { if (!alive) { io.disconnect(); Array.from(pending).forEach(show); } }, 2500);
   return function () {
     io.disconnect(); clearTimeout(safety);
-    window.removeEventListener('scroll', onScroll);
-    if (qT) cancelAnimationFrame(qT); if (sT) cancelAnimationFrame(sT);
+    if (qT) cancelAnimationFrame(qT);
     Array.from(pending).forEach(show);
   };
+}
+// Меню на телефоне. Шапка стоит на месте, список выезжает из-под неё поверх страницы. Состояние — класс на шапке:
+// страницу не перерисовываем, поэтому отклик мгновенный. Закрывается по фону, по ссылке, по Esc и при прокрутке.
+function rkMenu() {
+  let open = false, y0 = 0;
+  const onScroll = function () { if (Math.abs(window.pageYOffset - y0) > 48) set(false); };
+  const set = function (v, focus) {
+    const head = document.querySelector('.rk-head'), btn = head && head.querySelector('.rk-burger');
+    if (!head || v === open || (v && !btn)) return;
+    open = v; head.classList.toggle('rk-open', v);
+    if (btn) { btn.setAttribute('aria-expanded', v ? 'true' : 'false'); btn.setAttribute('aria-label', v ? 'Закрыть меню' : 'Открыть меню'); }
+    if (v) { y0 = window.pageYOffset; window.addEventListener('scroll', onScroll, { passive: true }); }
+    else { window.removeEventListener('scroll', onScroll); if (focus && btn) btn.focus(); }
+  };
+  return { toggle: function () { set(!open); }, close: function (focus) { set(false, focus === true); }, isOpen: function () { return open; } };
+}
+// Плавная смена высоты блока, который раскрывают или сворачивают. Повторное нажатие продолжает с текущей высоты.
+// done(free): если содержимое убирает React, высоту отпускаем (free) только после этого, иначе мелькнёт кадр полной высоты.
+function rkHeight(el, from, to, done) {
+  let a = null;
+  const free = function () { if (el._rkH === a) { el._rkH = null; el.style.overflow = ''; } if (a) a.cancel(); };
+  const end = function () { if (done && done.length) { done(free); return; } if (done) done(); free(); };
+  if (rkReduce() || !el.animate || Math.abs(from - to) < 2) { end(); return; }
+  el.style.overflow = 'hidden';
+  a = el.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: Math.round(Math.min(340, 200 + Math.abs(from - to) * 0.35)), easing: RK_EASE, fill: 'forwards' });
+  el._rkH = a;
+  a.onfinish = function () { if (el._rkH === a) end(); };
+}
+function rkStop(el) { const h = el.getBoundingClientRect().height, a = el._rkH; el._rkH = null; if (a) a.cancel(); return h; }
+// Форма записи: новые шаги проявляются, а остальные съезжают на своё место, без прыжка. Места запоминаем в момент нажатия.
+function rkFlow(col) {
+  let tops = new Map();
+  const snap = function () { tops = new Map(Array.from(col.children).map(function (el) { return [el, el.offsetTop]; })); };
+  const mo = new MutationObserver(function () {
+    if (!rkReduce() && col.animate) Array.from(col.children).map(function (el) { return [el, tops.get(el), el.offsetTop]; }).forEach(function (x) {
+      const d = x[1] === undefined ? null : x[1] - x[2];
+      if (d === null) x[0].animate([{ opacity: 0, transform: 'translate3d(0,-10px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], { duration: 300, easing: RK_EASE });
+      else if (Math.abs(d) > 1 && Math.abs(d) < 900) x[0].animate([{ transform: 'translate3d(0,' + d + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 300, easing: RK_EASE });
+    });
+    snap();
+  });
+  snap(); mo.observe(col, { childList: true });
+  col.addEventListener('click', snap, true);
+  return function () { mo.disconnect(); col.removeEventListener('click', snap, true); };
 }
 
 class Component extends DCLogic {
   catRef = React.createRef();
   skipRef = React.createRef();
-  burgerRef = React.createRef();
+  menu = rkMenu();
+  dotsRef = React.createRef();
+  flowRef = React.createRef();
   splashLabelRef = React.createRef();
   railRef = React.createRef();
   detailRef = React.createRef();
@@ -1013,8 +1072,8 @@ class Component extends DCLogic {
     wide: typeof window === 'undefined' ? true : window.innerWidth >= 1000,
     compact: typeof window === 'undefined' ? false : window.innerWidth < 700,
     tiny: typeof window === 'undefined' ? false : window.innerWidth < 360,
-    menuOpen: false, serviceId: null, specialistId: null, format: null, openSpec: null,
-    date: null, time: null, weekOffset: 0, railIdx: 0, live: null, liveAt: 0, takenMsg: false, submitErr: '', bookingId: '',
+    serviceId: null, specialistId: null, format: null, openSpec: null,
+    date: null, time: null, weekOffset: 0, live: null, liveAt: 0, takenMsg: false, submitErr: '', bookingId: '',
     name: '', phone: '', comment: '', consent: false, tried: false, submit: 'idle'
   };
 
@@ -1038,7 +1097,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this._onResize = () => {
       const w = window.innerWidth >= 1000, c = window.innerWidth < 700;
-      if (w !== this.state.wide) this.setState({ wide: w, menuOpen: false });
+      if (w !== this.state.wide) { this.menu.close(); this.setState({ wide: w }); }
       if (c !== this.state.compact) this.setState({ compact: c });
       const t = window.innerWidth < 360;
       if (t !== this.state.tiny) this.setState({ tiny: t });
@@ -1046,21 +1105,29 @@ class Component extends DCLogic {
     this._onKey = (e) => {
       if (e.key !== 'Escape') return;
       if (this.state.splash) this.closeSplash();
-      else if (this.state.menuOpen) this.closeMenu(true);
+      else this.menu.close(true);
     };
-    this._onToggle = (e) => {
-      const d = e.target;
-      if (!d || d.tagName !== 'DETAILS') return;
-      const icon = d.querySelector('summary [aria-hidden]');
-      if (icon) { icon.style.transition = 'transform 240ms ' + EASE; icon.style.transform = d.open ? 'rotate(45deg)' : 'none'; }
-      if (d.open && !this.state.reduce && d.animate) {
-        Array.from(d.children).filter(c => c.tagName !== 'SUMMARY').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(-6px)' }, TO], { duration: 260, easing: EASE }));
-      }
+    // Вопросы и ответы: раскрываются и сворачиваются по высоте, плюс поворачивается вместе с ними.
+    const turn = (d, on) => { const icon = d.querySelector('summary [aria-hidden]'); if (icon) { icon.style.transition = 'transform 260ms ' + EASE; icon.style.transform = on ? 'rotate(45deg)' : 'none'; } };
+    this._onToggle = (e) => { const d = e.target; if (d && d.tagName === 'DETAILS' && !d._rkH) turn(d, d.open); };
+    this._onFold = (e) => {
+      const sum = e.target.closest && e.target.closest('summary'), d = sum && sum.parentElement;
+      if (!d || d.tagName !== 'DETAILS' || !d.animate || rkReduce()) return;
+      e.preventDefault();
+      const on = d._rkH ? !d._rkOn : !d.open; d._rkOn = on;
+      const from = rkStop(d);
+      if (on) d.open = true;
+      const to = on ? d.getBoundingClientRect().height : sum.getBoundingClientRect().height + d.offsetHeight - d.clientHeight;
+      turn(d, on);
+      Array.from(d.children).forEach(c => { if (c !== sum) c.animate([{ opacity: on ? 0 : 1 }, { opacity: on ? 1 : 0 }], { duration: on ? 320 : 160, easing: 'ease', fill: on ? 'none' : 'forwards' }); });
+      rkHeight(d, from, to, () => { if (!on) { d.open = false; Array.from(d.children).forEach(c => { if (c !== sum) c.getAnimations && c.getAnimations().forEach(a => a.cancel()); }); } });
     };
     window.addEventListener('resize', this._onResize);
     document.addEventListener('keydown', this._onKey);
     document.addEventListener('toggle', this._onToggle, true);
+    document.addEventListener('click', this._onFold);
     this.setupMotion();
+    this.watchFlow();
     this.openFromLink();
     if (LIVE_API) {
       this.loadLive();
@@ -1126,11 +1193,12 @@ class Component extends DCLogic {
         if (this._railRaf) return;
         this._railRaf = requestAnimationFrame(() => {
           this._railRaf = 0;
-          const card = rail.querySelector('article'); if (!card) return;
-          const step = card.getBoundingClientRect().width + 16;
-          const atEnd = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4;
-          const idx = atEnd ? SPECIALISTS.length - 1 : Math.max(0, Math.min(SPECIALISTS.length - 1, Math.round(rail.scrollLeft / step)));
-          if (idx !== this.state.railIdx) this.setState({ railIdx: idx });
+          const card = rail.querySelector('article'), dots = this.dotsRef.current; if (!card || !dots) return;
+          const step = card.offsetWidth + 16, last = SPECIALISTS.length - 1;
+          const idx = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4 ? last : Math.max(0, Math.min(last, Math.round(rail.scrollLeft / step)));
+          if (idx === this._dot) return;
+          this._dot = idx;
+          Array.from(dots.children).forEach((el, i) => { el.style.width = i === idx ? '18px' : '6px'; el.style.background = i === idx ? '#FF8A3D' : '#DCCBA9'; });
         });
       };
       rail.addEventListener('scroll', this._onRail, { passive: true });
@@ -1142,7 +1210,9 @@ class Component extends DCLogic {
     this.prepHero();
     this.setState({ splash: true, fading: false }, () => this.startSplash());
   };
+  watchFlow() { const col = this.flowRef.current; if (col === this._flowEl) return; if (this._unflow) this._unflow(); this._flowEl = col; this._unflow = col && window.MutationObserver ? rkFlow(col) : null; }
   componentDidUpdate(prev) {
+    this.watchFlow();
     if (prev.splashMode !== this.props.splashMode && this.props.splashMode === 'Всегда' && !this.state.splash) {
       this.setState({ splash: true, fading: false }, () => this.startSplash());
     }
@@ -1151,6 +1221,8 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this._onResize);
     document.removeEventListener('keydown', this._onKey);
     document.removeEventListener('toggle', this._onToggle, true);
+    document.removeEventListener('click', this._onFold);
+    this.menu.close(); if (this._unflow) this._unflow();
     if (this._unreveal) this._unreveal();
     if (this._onVis) document.removeEventListener('visibilitychange', this._onVis);
     if (this._onRail && this.railRef.current) this.railRef.current.removeEventListener('scroll', this._onRail);
@@ -1217,8 +1289,7 @@ class Component extends DCLogic {
     }, 260);
   };
 
-  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
-  closeMenu(returnFocus) { this.setState({ menuOpen: false }, () => { if (returnFocus && this.burgerRef.current) this.burgerRef.current.focus(); }); }
+  toggleMenu = () => this.menu.toggle();
 
   // Время центра — Europe/Moscow, независимо от часового пояса устройства
   mskNow() {
@@ -1245,6 +1316,16 @@ class Component extends DCLogic {
   }
   toggleSpec(id) {
     const open = this.state.openSpec === id ? null : id;
+    if (this._folding) return;
+    const box = !open && this.detailRef.current && this.detailRef.current.parentElement;
+    if (box && box.animate && !this.state.reduce) {
+      this._folding = true;
+      this.setState({ folding: true });
+      const a = box.animate([{ height: box.offsetHeight + 'px', marginTop: getComputedStyle(box).marginTop, opacity: 1 }, { opacity: 0, offset: 0.6 }, { height: '0px', marginTop: '0px', opacity: 0 }], { duration: 320, easing: EASE, fill: 'forwards' });
+      box.style.overflow = 'hidden';
+      a.onfinish = () => { this._folding = false; this.setState({ openSpec: null, folding: false }); };
+      return;
+    }
     this.setState({ openSpec: open }, () => {
       if (!open) return;
       const el = this.detailRef.current; if (!el) return;
@@ -1440,12 +1521,11 @@ class Component extends DCLogic {
       splash: s.splash, reduce: s.reduce, catRef: this.catRef, skipRef: this.skipRef, closeSplash: this.closeSplash,
       splashLabelRef: this.splashLabelRef, replaySplash: this.replaySplash,
       splashOpacity: s.fading ? 0 : 1, splashPointer: s.fading ? 'none' : 'auto',
-      wide: s.wide, narrow: !s.wide, heroCols: s.wide ? 'minmax(0,1.3fr) minmax(0,1fr)' : 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', compact: s.compact, notCompact: !s.compact, notTiny: !s.tiny, menuOpen: s.menuOpen && !s.wide, menuExpanded: s.menuOpen ? 'true' : 'false',
-      menuLabel: s.menuOpen ? 'Закрыть меню' : 'Открыть меню', burgerRef: this.burgerRef, toggleMenu: this.toggleMenu,
-      bar1: s.menuOpen ? 'translateY(4px) rotate(45deg)' : 'none', bar2: s.menuOpen ? 'translateY(-4px) rotate(-45deg)' : 'none',
-      closeMenuLink: () => this.setState({ menuOpen: false }),
+      wide: s.wide, narrow: !s.wide, heroCols: s.wide ? 'minmax(0,1.3fr) minmax(0,1fr)' : 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', compact: s.compact, notCompact: !s.compact, notTiny: !s.tiny, dotsRef: this.dotsRef, flowRef: this.flowRef,
+      toggleMenu: this.toggleMenu,
+      closeMenuLink: () => this.menu.close(),
       devNotes, noDevNotes: !devNotes,
-      railDots: SPECIALISTS.map((x, i) => ({ w: i === s.railIdx ? '18px' : '6px', bg: i === s.railIdx ? '#FF8A3D' : '#DCCBA9' })),
+      railDots: SPECIALISTS.map((x, i) => ({ w: i ? '6px' : '18px', bg: i ? '#DCCBA9' : '#FF8A3D' })),
       specialists: SPECIALISTS.map((x, i) => {
         const min = Math.min.apply(null, x.services.map(v => v.price));
         const durs = Array.from(new Set(x.services.map(v => v.duration)));
@@ -1468,9 +1548,9 @@ class Component extends DCLogic {
           bookLabel: 'Записаться к ' + (x.short.split(' ')[0] === 'Александр' ? 'Александру' : x.short.split(' ')[0].replace(/я$/, 'и').replace(/а$/, 'е')),
           choose: () => this.selectSpecialist(x.id),
           bg: i % 2 ? '#E3EDC2' : '#FFE0C2', id: x.id, headId: 'spec-h-' + x.id,
-          expanded: s.openSpec === x.id ? 'true' : 'false', moreLabel: s.openSpec === x.id ? 'Скрыть' : 'Подробнее',
-          moreBg: s.openSpec === x.id ? '#1F3A2A' : 'transparent', moreFg: s.openSpec === x.id ? '#FBF1E1' : '#1F3A2A',
-          cardBorder: s.openSpec === x.id ? '2px solid #1F3A2A' : '1px solid #E8D9BF',
+          expanded: !s.folding && s.openSpec === x.id ? 'true' : 'false', moreLabel: !s.folding && s.openSpec === x.id ? 'Скрыть' : 'Подробнее',
+          moreBg: !s.folding && s.openSpec === x.id ? '#1F3A2A' : 'transparent', moreFg: !s.folding && s.openSpec === x.id ? '#FBF1E1' : '#1F3A2A',
+          cardBorder: !s.folding && s.openSpec === x.id ? '2px solid #1F3A2A' : '1px solid #E8D9BF',
           toggle: () => this.toggleSpec(x.id)
         };
       }),

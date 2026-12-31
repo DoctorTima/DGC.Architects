@@ -120,7 +120,14 @@ def check(name, s):
         assert bad not in s, (name, bad)
 
 
+def fluid(s):
+    """vw и vh -> переменные --rkw и --rkh, их ставит rk.js. Иначе в Telegram на айфоне страница пересчитывается на каждом кадре прокрутки."""
+    s = re.sub(r'(?<![\w.])(\d*\.?\d+)vw\b', r'calc(\1*var(--rkw,1vw))', s)
+    return re.sub(r'(?<![\w.])(\d*\.?\d+)vh\b', r'calc(\1*var(--rkh,1vh))', s)
+
+
 def write(name, s):
+    s = fluid(s)
     check(name, s)
     open(os.path.join(OUT, name), 'w', encoding='utf-8').write(s)
 
@@ -280,7 +287,7 @@ def dative(s):
     return n + 'у' if n == 'Александр' else re.sub('а$', 'е', re.sub('я$', 'и', n))
 
 
-HEAD = lt[:lt.index('</header>') + 9]
+HEAD = lt[:lt.index('</div>', lt.index('<div class="rk-head-space"')) + 6]
 HEAD = HEAD.replace('<a href="stati.html" aria-current="page" style="font-size:16px; font-weight:500; color:#1F3A2A; padding:10px 0; text-underline-offset:6px; text-decoration:underline"',
                     '<a href="stati.html" style="font-size:16px; font-weight:500; text-decoration:none; color:#1F3A2A; padding:10px 0; text-underline-offset:6px"').replace(' aria-current="page"', '')
 FOOT = lt[lt.index('</main>'):]
