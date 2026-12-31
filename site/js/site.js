@@ -105,5 +105,9 @@
     var p0 = null, x1 = 0; m.addEventListener('pointerdown', function (e) { p0 = e.clientX; x1 = x; cancelAnimationFrame(raf); if (m.setPointerCapture) m.setPointerCapture(e.pointerId); }); m.addEventListener('pointermove', function (e) { if (p0 === null) return; x = cl(x1 + (e.clientX - p0) / m.clientWidth / n * 1.15, 0, 1); draw(); }); var up2 = function () { if (p0 === null) return; p0 = null; var k = x * n, r = Math.round(k); if (Math.abs(k - r) < .22) go(r / n, 420); }; m.addEventListener('pointerup', up2); m.addEventListener('pointercancel', up2);
     draw(); if (IO && !STILL) { var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); if (x === 0) go(1 / n, 2200); } }, { threshold: .55 }); o.observe(m); } });
 
+  // ---------- макет на столе: iPhone открывает usdz сам, Android идёт в просмотрщик Google
+  $$('a[data-ar]').forEach(function (a) { if (/Android/i.test(navigator.userAgent)) { a.removeAttribute('rel'); a.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(a.dataset.ar) + '&mode=ar_preferred&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href.split('#')[0]) + ';end;'; }
+    else if (TG && a.dataset.s) { var n = $('.ar .ph1:not(a)'); if (n) n.textContent = a.dataset.s; } });
+
   flow();
 })();

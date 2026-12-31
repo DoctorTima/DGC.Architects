@@ -269,3 +269,4 @@ body{font-size:17px}
 @media(max-width:860px){.rw>a[data-cut]{height:calc(max(var(--S)*1.001,36vw))}.rw>a[data-cut] img{width:max(calc(var(--S)*1.46),66vw)}.ls span{top:auto;bottom:0}.nm b{margin-left:0;margin-right:0}}
 @media(max-width:860px) and (min-width:560px){.rw img{width:max(calc(var(--iw)*1.935*var(--u)),calc(var(--iw)*.98vw))}}
 .gl .eq b{font-weight:500;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.ar{scroll-margin-top:90px}
