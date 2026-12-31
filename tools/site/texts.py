@@ -19,11 +19,11 @@ TEAM=[('Тимофей Мельниченко','Timofey Melnichenko','В сво�
 ('Даниил Носов','Daniil Nosov','В своих проектах придерживаюсь принципа конструктивистов: изнутри наружу','I follow the constructivist principle: from the inside out'),
 ('Александра Сергеенко','Alexandra Sergeenko','В моих проектах самое важное это комфорт и удобство','What matters most in my projects is comfort and convenience')]
 KIT=[('Диван','Sofa','oSofa',26,38.4,44),('Лампа','Lamp','oLamp',33.5,14.6,39),('Олива','Olive tree','oTree',4.6,17.4,24),('Тумба','Bench','oBench',3,49.6,23.5),('Рейки','Slats','oPanel',25.5,16.5,30),('Ковёр','Rug','oRug',22,54.6,56),('Стол','Table','oTable',69,39,29),('Стул','Chair','oChair',84,34.2,15.6),('Светильник','Pendant','oPend',74.5,0,18)]
-EQ=[('tSofa',('Диван «Слипсон»','Slipson sofa'),('Комната с&nbsp;рабочим местом','Room with a&nbsp;desk'),('79&nbsp;990&nbsp;₽','79,990&nbsp;₽'),('Диван.ру','Divan.ru'),'https://www.divan.ru/product/divan-uglovoj-slipson-velvet-silver'),
-('tLamp',('Торшер «Альфаси»','Alfasi floor lamp'),('Гостиная','Living room'),('24&nbsp;900&nbsp;₽','24,900&nbsp;₽'),('Kink Light','Kink Light'),'https://market.yandex.ru/card/torsher-kink-light-alfasi-706316/102344216892'),
-('tChest',('Комод «Хортен»','Horten chest'),('Гостевая','Guest room'),('9&nbsp;675&nbsp;₽','9,675&nbsp;₽'),('Scandica','Scandica'),'https://market.yandex.ru/card/komod-scandica-khorten-805kh82kh40-tsvet-blanzhdub-naturalnyy-svetlyy/103190600978'),
-('tTile',('Плитка Arles Sea','Arles Sea tile'),('Ванная','Bathroom'),('2&nbsp;990&nbsp;₽ за&nbsp;м²','2,990&nbsp;₽ per&nbsp;m²'),('Fabresa','Fabresa'),'https://megaceramic.ru/index.php?route=product/product&product_id=305213')]
-EQN=('Часть списка проекта SCANDI. Цены на&nbsp;25&nbsp;декабря 2026&nbsp;года','Part of the&nbsp;SCANDI list. Prices as of 25&nbsp;December 2026')
+EQ=[('tSofa',('Диван «Слипсон»','Slipson sofa'),('Комната с&nbsp;рабочим местом','Room with a&nbsp;desk'),('79&nbsp;990&nbsp;₽','$800'),('Диван.ру','Divan.ru'),'https://www.divan.ru/product/divan-uglovoj-slipson-velvet-silver'),
+('tLamp',('Торшер «Альфаси»','Alfasi floor lamp'),('Гостиная','Living room'),('24&nbsp;900&nbsp;₽','$249'),('Kink Light','Kink Light'),'https://market.yandex.ru/card/torsher-kink-light-alfasi-706316/102344216892'),
+('tChest',('Комод «Хортен»','Horten chest'),('Гостевая','Guest room'),('9&nbsp;675&nbsp;₽','$97'),('Scandica','Scandica'),'https://market.yandex.ru/card/komod-scandica-khorten-805kh82kh40-tsvet-blanzhdub-naturalnyy-svetlyy/103190600978'),
+('tTile',('Плитка Arles Sea','Arles Sea tile'),('Ванная','Bathroom'),('2&nbsp;990&nbsp;₽ за&nbsp;м²','$30 per&nbsp;m²'),('Fabresa','Fabresa'),'https://megaceramic.ru/index.php?route=product/product&product_id=305213')]
+EQN=('Часть списка проекта SCANDI. Цены на&nbsp;25&nbsp;декабря 2026&nbsp;года','Part of the&nbsp;SCANDI list. Prices as of 25&nbsp;December 2026, $1&nbsp;=&nbsp;100&nbsp;₽')
 ST=[('Эскиз','Эскизный проект: планировки, фасады и образ дома.','Concept','Concept design: plans, facades and the look of the house.','1&nbsp;000'),
 ('Архитектура','Эскиз и архитектурный раздел.','Architecture','Concept and architectural drawings.','2&nbsp;000'),
 ('Конструктив','Эскиз, архитектура и конструктивный раздел.','Structure','Concept, architecture and structure.','3&nbsp;000'),
