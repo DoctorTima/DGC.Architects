@@ -15,6 +15,9 @@
 <link rel="stylesheet" href="wabi.css">
 <link rel="stylesheet" href="app.css">
 <script>document.documentElement.className += ' js';</script>
+<!-- Правило студии: в Telegram шапка не закреплена, а остаётся в начале страницы (иначе текст вылезает над ней). В рамке на Тильде не действует. -->
+<script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg')</script>
+<style>html.in-tg{scroll-padding-top:16px}html.in-tg .site-head{position:relative;top:auto}</style>
 </head>
 <body>
 <a class="skip" href="#model">К 3D-модели</a>

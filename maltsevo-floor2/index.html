@@ -96,7 +96,10 @@ html{touch-action:pan-x pan-y}body.lock{position:fixed;left:0;right:0;overflow:h
 @media(max-width:700px){.big{font-size:12.9vw;top:44px;letter-spacing:-.035em}.hero{width:100%;margin:calc(11.5vw - 2px) 0 0;height:112vw;object-fit:cover;object-position:38% 60%}.meta span:nth-child(2){display:inline}}
 @media(pointer:coarse){.stage:not(.fs) .nm,.stage:not(.fs) .hs{pointer-events:auto}.stage.fs .mini{display:none}}
 @media(max-height:500px) and (min-width:560px){.card .pic{width:110px}.card .pic img{height:84px}}
-</style></head>
+</style><!-- Правило студии: в Telegram шапка не закреплена, а остаётся в начале страницы (иначе текст вылезает над ней). В рамке на Тильде не действует. -->
+<script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg')</script>
+<style>html.in-tg{scroll-padding-top:12px}html.in-tg .bar{position:relative;top:auto}</style>
+</head>
 <body>
 <header class="bar"><a class="lg" href="#top"><i>DGC.</i>Architects</a><nav aria-label="Разделы"><a href="#plot">Макет</a><a href="#hall">Холл</a><a href="#study">Кабинет</a><a href="#bed">Спальня</a><a href="#ward">Гардеробная</a><a href="#bath">Санузел</a></nav></header>
 <main id="top">

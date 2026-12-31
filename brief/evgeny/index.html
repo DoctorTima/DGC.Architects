@@ -16,6 +16,9 @@
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/fonts.css">
 <link rel="stylesheet" href="../brief.css?v=5">
+<!-- Правило студии: в Telegram шапка не закреплена, а остаётся в начале страницы (иначе текст вылезает над ней). В рамке на Тильде не действует. -->
+<script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg')</script>
+<style>html.in-tg{scroll-padding-top:16px}html.in-tg .head,html.in-tg .rail{position:relative;top:auto}html.in-tg .q{scroll-margin-top:16px}</style>
 </head>
 <body>
 <div id="app">

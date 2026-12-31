@@ -550,7 +550,7 @@ async function viewer() {
   const clamp = x => Math.max(0, Math.min(1, x));
   let raf = 0;
   function update() {
-    raf = 0; const rm = reduced(), vh = innerHeight, top = (document.querySelector('.site-head')?.offsetHeight || 0);
+    raf = 0; const rm = reduced(), vh = innerHeight, top = document.documentElement.classList.contains('in-tg') ? 0 : (document.querySelector('.site-head')?.offsetHeight || 0);
     for (const c of cfg) {
       const r = c.el.getBoundingClientRect(); if (!r.height) continue;
       const p = rm ? 1 : clamp((top - r.top) / Math.max(1, r.height - (vh - top)));

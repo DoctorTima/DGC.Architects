@@ -36,6 +36,9 @@ p{margin:0}
 .num{font-variant-numeric:tabular-nums}
 .ic{flex:none;display:block}
 </style>
+<!-- Правило студии: в Telegram шапка не закреплена, а остаётся в начале страницы (иначе текст вылезает над ней). В рамке на Тильде не действует. -->
+<script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg')</script>
+<style>html.in-tg .tb,html.in-tg .app-bar,html.in-tg .m-top{position:relative;top:auto}</style>
 <style>
 /* ---------- каркас: боковое меню по этапам работы + рабочая область ---------- */
 .app{min-height:100dvh}

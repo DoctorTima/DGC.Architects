@@ -27,6 +27,9 @@ button{font:inherit;color:inherit}
 .sm{font-size:14px;line-height:1.5;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<!-- Правило студии: в Telegram шапка не закреплена, а остаётся в начале страницы (иначе текст вылезает над ней). В рамке на Тильде не действует. -->
+<script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg')</script>
+<style>html.in-tg{scroll-padding-top:12px}html.in-tg .top{position:relative;top:auto}</style>
 </head>
 <body>
 

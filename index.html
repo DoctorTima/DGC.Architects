@@ -43,6 +43,9 @@
   setTimeout(function () { if (!w.__dgcReady) d.classList.remove('js'); }, 8000);
 })();
 </script>
+<!-- Правило студии: в Telegram шапка не закреплена, а остаётся в начале страницы (иначе текст вылезает над ней). В рамке на Тильде не действует. -->
+<script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg')</script>
+<style>html.in-tg{--head-h:0px}html.in-tg .site-head{position:relative;top:auto;--head-h:56px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>

@@ -79,7 +79,10 @@ html{touch-action:pan-x pan-y}body.lock{position:fixed;left:0;right:0;overflow:h
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 @media(max-height:500px) and (min-width:560px){.stage{min-height:300px;height:calc(100vh - 56px);height:calc(100svh - 56px)}.stage.fs{height:auto}.ctl{gap:6px;padding:8px var(--pad)}.sg button{min-height:38px;padding:0 10px;font-size:13px}}
-</style></head><body>
+</style><!-- Правило студии: в Telegram шапка не закреплена, а остаётся в начале страницы (иначе текст вылезает над ней). В рамке на Тильде не действует. -->
+<script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg')</script>
+<style>html.in-tg{scroll-padding-top:12px}html.in-tg .bar{position:relative;top:auto}</style>
+</head><body>
 <header class="bar"><a class="lg" href="#top"><i>DGC.</i>Architects</a><nav aria-label="Разделы"><a href="#plot">Участок</a><a href="#gate">Въезд</a><a href="#house">Дом</a><a href="#garden">Сад</a><a href="#bath">Баня</a><a href="#eve">Вечер</a><a href="#mat">Материалы</a></nav></header>
 <main id="top">
 <section class="cover"><div class="meta"><span>Проект, 2025–2026</span><span>Дом, баня и навес</span><span>Сергиев Посад</span></div>
