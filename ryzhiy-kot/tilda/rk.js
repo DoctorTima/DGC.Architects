@@ -5,6 +5,17 @@
   var d = document, me = d.currentScript, root = d.documentElement;
   var base = me.src.replace(/rk\.js.*$/, ''), page = me.getAttribute('data-p');
   root.classList.add('rk-js');
+
+  // Масштаб страницы закреплён: без увеличения щипком, двойным нажатием и при нажатии на поле (31.12.2026)
+  (function () {
+    var vp = d.querySelector('meta[name=viewport]') || d.head.appendChild(d.createElement('meta'));
+    vp.name = 'viewport'; vp.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
+    var st = d.createElement('style'); st.textContent = 'html,body{touch-action:pan-x pan-y}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}';
+    d.head.appendChild(st);
+    var no = function (e) { e.preventDefault(); }, hard = { passive: false };
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { d.addEventListener(n, no, hard); });   // Safari на айфоне и айпаде
+    d.addEventListener('touchmove', function (e) { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, hard);
+  })();
   var fail = function () { root.classList.remove('rk-js'); };       // не загрузилось — показываем обычный текст
   var timer = setTimeout(fail, 9000);
   fetch(base + page + '.txt', { cache: 'no-cache' }).then(function (r) {
