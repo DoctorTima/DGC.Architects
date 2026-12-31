@@ -26,29 +26,46 @@
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
 
   // шапка возвращается, когда листают вверх
-  var hd = $('.hd'), last = 0, up = 0; if (!TG) jobs.push(function () { var y = scrollY; if (H.classList.contains('mo')) return; up = y < last ? up + last - y : 0; if (y < 300) hd.classList.remove('fx'); else if (y > last + 2) hd.classList.remove('fx'); else if (up > 24 && y > 640) hd.classList.add('fx'); last = y; });
+  var hd = $('.hd'), last = 0, up = 0; if (!TG) jobs.push(function () { var y = scrollY; if (H.classList.contains('mo')) return; up = y < last ? up + last - y : 0; if (y < 300) hd.classList.remove('fx'); else if (y > last + 2) hd.classList.remove('fx'); else if (up > 24 && y > innerHeight * .9) hd.classList.add('fx'); last = y; });
 
-  // ---------- имя поднимается из-за крыши
-  var see = [];
-  $$('[data-rise]').forEach(function (b) { var box = b.closest('.pic,.fp'); see.push({ box: box, el: $$('[data-rise]', box) , v: -1 }); });
-  see = see.filter(function (s, i) { return see.findIndex(function (q) { return q.box === s.box; }) === i; });
-  if (!STILL) jobs.push(function () { var h = innerHeight; see.forEach(function (s) { var r = s.box.getBoundingClientRect(); if (r.bottom < -60 || r.top > h + 60) return; var first = s.box.hasAttribute('data-first'), t = first ? 1 : s.box.classList.contains('fp') ? cl((h - r.top - r.height * .3) / (r.height * .6), 0, 1) : cl((h * .86 - (r.top + r.height * .3)) / (h * .5), 0, 1), v = (1 - ease(t)) * 96; if (Math.abs(v - s.v) < .1) return; s.v = v; s.el.forEach(function (e) { e.style.setProperty('--ny', v.toFixed(2) + '%'); }); }); });
+  // ---------- фон страницы: цвет раздела, который стоит посередине экрана. Его же берёт строка состояния айфона
+  var body = D.body, meta = $('meta[name=theme-color]'), PAPER = body.dataset.tone || '#E6DFD2', page = { bg: '', dk: body.classList.contains('nt') }, heroTop = null, inHero = false, tone = function () { var c = inHero && heroTop ? heroTop : page.bg; meta.content = c; H.style.backgroundColor = c; };
+  var paint = function (bg, dk) { if (page.bg === bg && page.dk === dk) return; page = { bg: bg, dk: dk }; body.style.setProperty('--bg', bg); body.classList.toggle('nt', dk); tone(); };
+  var zones = $$('[data-bg]').filter(function (z) { return !z.parentNode.closest('[data-bg]'); });
+  if (IO) { var live = []; var zo = new IntersectionObserver(function (es) { es.forEach(function (e) { live = live.filter(function (z) { return z !== e.target; }); if (e.isIntersecting) live.push(e.target); }); var z = live[live.length - 1]; if (z) paint(z.dataset.bg, 'dk' in z.dataset); else paint(PAPER, false); }, { rootMargin: '-52% 0px -47% 0px' }); zones.forEach(function (z) { zo.observe(z); });
+    // имя поднимается один раз, когда картинка вошла в экран
+    if (!STILL) { H.classList.add('js'); var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; ro.unobserve(e.target); (e.target.ok || Promise.resolve()).then(function () { e.target.classList.add('in'); }); }); }, { threshold: .34 }), lo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var p = e.target; lo.unobserve(p); p.ok = Promise.race([Promise.all($$('.im>img', p).map(function (m) { m.loading = 'eager'; return m.decode ? m.decode().catch(function () {}) : 0; })), new Promise(function (r) { setTimeout(r, 6000); })]).then(function () { p.classList.add('rd'); }); }); }, { rootMargin: '120% 0px 120% 0px' }); $$('.pic').forEach(function (p) { lo.observe(p); ro.observe(p); }); } }
 
-  // ---------- первый экран
+  // ---------- первый экран: девять полос логотипа. На компьютере раскрытый проект стоит между полосами остальных, на телефоне новый открывается полосами поверх прежнего
   var hero = $('.hero');
-  if (hero) (function () {
-    var W = [4, 12, 7, 3, 6, 2, 8, 11, 7], G = [2, 1, 2, 2, 2, 2, 1, 6], st = $('.st', hero), A = $$('.rw>a', hero), I = $$('.rw>i', hero), N = $$('.hn b', hero), now = $('.now', hero), at = 0, z = -1, tm = 0, vis = 1, hand = 0, root = hero;
-    var lay = function () { var p = phone(), o = z < 0 ? 0 : p ? 58 : 60, m = z < 0 ? 1 : p ? .5 : .55; A.forEach(function (a, i) { a.style.flexGrow = z === i ? o : W[i] * m; a.classList.toggle('on', z === i); }); I.forEach(function (g, i) { g.style.flexGrow = G[i] * (z < 0 ? 1 : .55); }); N.forEach(function (n, i) { n.classList.toggle('on', z === i); });
-      var a = A[z]; st.style.setProperty('--sc', a ? a.dataset.c : ''); root.style.setProperty('--hc', a && a.dataset.d ? '#F3F0EA' : ''); hd.style.setProperty('--hc', a && a.dataset.d ? '#F3F0EA' : ''); if (a) now.innerHTML = '<b>' + a.dataset.n + '</b> <span>' + a.dataset.t + '</span>'; };
-    var pick = function (i, h) { if (h) { hand = 1; clearTimeout(tm); } if (z === i) return; at = Date.now(); z = i; lay(); };
-    lay(); if (STILL) pick(0); else { var step = function () { if (vis && !hand && !D.hidden) pick(z < 0 ? 0 : (z + 1) % 9); if (!hand) tm = setTimeout(step, 4800); }; tm = setTimeout(step, 1100); }
-    if (IO) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: .3 }).observe(st);
-    A.forEach(function (a, i) { a.addEventListener('mouseenter', function () { if (!matchMedia('(hover:none)').matches) pick(i, 1); }); a.addEventListener('focus', function () { pick(i, 1); });
-      a.addEventListener('click', function (e) { if (z !== i || Date.now() - at < 500) { e.preventDefault(); pick(i, 1); } }); });
-    // на телефоне ведут пальцем по домам
-    st.addEventListener('touchmove', function (e) { var p = e.touches[0], el = D.elementFromPoint(p.clientX, p.clientY), a = el && el.closest && el.closest('.rw>a'); if (a) pick(A.indexOf(a), 1); }, { passive: true });
-    addEventListener('resize', lay);
-  })();
+  if (hero) (function () { var A = $$('.sl', hero), N = $$('.hn span', hero), z = -1, tm = 0, vis = true, busy = 0, DUR = 6400, port = null, G = [2, 1, 2, 2, 2, 2, 1, 6], hov = 0;
+    var WB = B.map(function (b) { return b[1] - b[0]; }), sum = function (a) { return a.reduce(function (q, v) { return q + v; }, 0); };
+    var poly = function (open) { var c = B.map(function (b) { return (b[0] + b[1]) / 1.56; }), e = [0]; for (var i = 0; i < 8; i++) e.push((B[i][1] + B[i + 1][0]) / 1.56); e.push(100); return 'polygon(' + B.map(function (b, i) { var l = open ? e[i] - .1 : c[i], r = open ? e[i + 1] + .1 : c[i]; return l + '% 0,' + l + '% 100%,' + r + '% 100%,' + r + '% 0'; }).join(',') + ')'; };
+    hero.style.setProperty('--pc', poly(false)); hero.style.setProperty('--po', poly(true));
+    var need = function (i, all) { var a = A[i]; if (!a.dataset.got) { a.dataset.got = 1; $$('.bx>picture', a).forEach(src); } if (all && !a.dataset.gf) { a.dataset.gf = 1; $$('.fr picture', a).forEach(src); } if (!all) return; if (a.rd) return a.rd; a.rd = Promise.all($$('img', a).map(function (m) { return m.decode && m.src ? m.decode().catch(function () {}) : 0; })); return a.rd; };
+    function src(p) { var so = $('source', p), im = $('img', p); if (!so.dataset.srcset) return; so.srcset = so.dataset.srcset; im.srcset = im.dataset.srcset; im.src = im.dataset.src; so.removeAttribute('data-srcset'); }
+    var lay = function () { var W = hero.clientWidth, h = hero.clientHeight, p = matchMedia('(max-width:860px) and (orientation:portrait)').matches; if (p !== port) { port = p; hero.classList.toggle('ph0', p); hero.classList.toggle('dk0', !p); A.forEach(function (a) { a.rd = null; a.style.clipPath = a.style.webkitClipPath = ''; }); }
+      var u = p ? 0 : z < 0 ? W / 78 : Math.max(2.2, W * .0026), zone = p ? W : W - (78 - WB[Math.max(z, 0)]) * u, x = 0;
+      A.forEach(function (a, i) { var d = a.dataset, ar = p ? 1080 / 1964 : +d.ar, zw = p ? W : W * .82, bw = Math.max(zw, h * ar), bh = bw / ar, y = p ? +d.yp : +d.y, top = p ? 0 : -cl(y * bh - h * .37, 0, bh - h), w = p ? W : i === z ? zone : WB[i] * u, box = $('.bx', a), hm = $('.hm', a), bl;
+        if (i === z || p) bl = x + (w - bw) / 2; else bl = x + w / 2 - cl(+d.f * bw, 0, bw); box.style.width = bw + 'px'; box.style.height = bh + 'px'; box.style.transform = 'translate3d(' + bl.toFixed(1) + 'px,' + top.toFixed(1) + 'px,0)';
+        hm.style.bottom = ((1 - y) * 100) + '%'; var hn = ((p ? d.hp : d.hd) || (p ? '.86,.5' : '.64,.5')).split(','), nb = $('b', hm); nb.style.setProperty('--fs', Math.min(+hn[0] * zw / +d.w, p ? W * .15 : h * .15) + 'px'); nb.style.left = ((+hn[1] - .5) * zw).toFixed(1) + 'px'; nb.style.right = (-(+hn[1] - .5) * zw).toFixed(1) + 'px';
+        if (!p) { a.style.clipPath = a.style.webkitClipPath = 'inset(0 ' + Math.max(0, W - x - w).toFixed(1) + 'px 0 ' + x.toFixed(1) + 'px)'; x += w + (G[i] || 0) * u; } });
+      hero.classList.add('rdy'); };
+    var tint = function () { var a = A[Math.max(z, 0)], lt = !port || 'kp' in a.dataset; heroTop = a.dataset.p; hero.style.backgroundColor = a.dataset.c; hero.classList.toggle('pale', lt); hd.style.setProperty('--hc', lt ? '#fff' : '#1B1B19'); tone(); };
+    var plan = function () { clearTimeout(tm); if (STILL || !vis || D.hidden || hov) return; tm = setTimeout(function () { go(z + 1); }, DUR); };
+    var go = function (i) { i = (i + A.length) % A.length; if (i === z) return; var k = ++busy; clearTimeout(tm); need(i, 1).then(function () { if (k !== busy) return; var o = z; z = i; A.forEach(function (a, n) { a.classList.toggle('was', n === o); a.classList.toggle('on', n === z); a.tabIndex = n === z ? 0 : -1; }); N.forEach(function (n, q) { n.classList.toggle('on', q === z); }); lay(); tint(); plan(); setTimeout(function () { need((z + 1) % A.length, 1); }, 1400); }); };
+    var x0 = null, y0 = 0, sw = false; hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sw = false; }, { passive: true }); hero.addEventListener('touchend', function (e) { if (x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { sw = true; go(z + (dx < 0 ? 1 : -1)); setTimeout(function () { sw = false; }, 400); } }, { passive: true });
+    A.forEach(function (a, i) { a.addEventListener('click', function (e) { if (sw || i !== z) { e.preventDefault(); if (!sw) go(i); } }); a.addEventListener('mouseenter', function () { if (port || matchMedia('(hover:none)').matches || i === z) return; clearTimeout(hov); hov = setTimeout(function () { hov = 0; go(i); }, 140); }); a.addEventListener('mouseleave', function () { clearTimeout(hov); hov = 0; }); });
+    var rs = 0; addEventListener('resize', function () { cancelAnimationFrame(rs); rs = requestAnimationFrame(function () { lay(); tint(); if (!port) A.forEach(function (a, i) { need(i); }); need(Math.max(z, 0), 1); }); }); D.addEventListener('visibilitychange', plan);
+    if (IO) { new IntersectionObserver(function (e) { var v = e[0].intersectionRatio > .45; if (v !== vis) { vis = v; plan(); } }, { threshold: [0, .45, .5] }).observe(hero); new IntersectionObserver(function (e) { inHero = e[0].isIntersecting; tone(); }, { rootMargin: '0px 0px -96% 0px' }).observe(hero); }
+    // начало: полосы стоят как в логотипе, затем раскрывается первый проект
+    A[0].classList.remove('on'); lay(); tint(); if (!port) A.forEach(function (a, i) { need(i); }); void hero.offsetWidth; setTimeout(function () { go(0); }, STILL ? 0 : port ? 250 : 1100); })();
+
+  // ---------- все проекты: показать дома, интерьеры или общественные
+  $$('.fi').forEach(function (f) { var b = $$('button', f), g = f.nextElementSibling, c = $$('.cd', g); b.forEach(function (x) { x.addEventListener('click', function () { if (x.getAttribute('aria-pressed') === 'true') return; b.forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); g.classList.add('sw0'); setTimeout(function () { c.forEach(function (y) { y.hidden = x.dataset.f !== 'all' && y.dataset.k !== x.dataset.f; }); g.classList.remove('sw0'); }, STILL ? 0 : 340); }); }); });
+
+  // ---------- планировки: этажи и дома
+  $$('.pls').forEach(function (p) { var b = $$('.sg button', p), x = $$('.px', p); b.forEach(function (y, i) { y.addEventListener('click', function () { b.forEach(function (q, k) { q.setAttribute('aria-pressed', k === i); x[k].classList.toggle('on', k === i); }); }); }); });
 
   // ---------- что вы получаете: строка разворачивается в картинку
   $$('.gt').forEach(function (g) { var b = $$('.gl>li>button', g), v = $$('.gv>div', g), m = $$('.gm', g), k = 0, an = null;
@@ -65,8 +82,8 @@
   // ---------- цена
   var calc = $('#calc');
   if (calc) (function () { var T = JSON.parse($('#calc-t').textContent), t = calc.dataset.t, v = 1, m = +$('.ru input', calc).value, r = $('.ru input', calc), out = $('.sum span', calc), cur = 0, raf = 0, NB = '\u00a0', fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, T.sep); }, bs = $$('.stp button', calc), ty = $$('.sw button', calc), stp = $('.stp', calc);
-    var show = function (n) { cur = n; out.textContent = T.pre + fmt(n) + T.post; };
-    var upd = function (soft) { var rate = t === 'int' ? 3000 : (v + 1) * 1000, sum = m * rate, x = (m - 20) / 4.8; $('.ru .cut', calc).style.clipPath = 'inset(0 ' + (100 - x).toFixed(2) + '% 0 0)'; $('.ru u', calc).style.left = x.toFixed(2) + '%'; $('.cf>p', calc).textContent = T.line.replace('{m}', m).replace('{r}', fmt(rate)) + ' ' + (t === 'int' ? T.int : T.dom[v]);
+    var show = function (n) { cur = n; out.textContent = fmt(n) + T.post; };
+    var upd = function (soft) { var int = t === 'int', rate = int ? 3000 : (v + 1) * 1000, sum = int ? (m < 100 ? 100000 + m * 2000 : m * 3000) : Math.max(m, 80) * rate, x = (m - 20) / 4.8; $('.ru .cut', calc).style.clipPath = 'inset(0 ' + (100 - x).toFixed(2) + '% 0 0)'; $('.ru u', calc).style.left = x.toFixed(2) + '%'; $('.cf>p', calc).textContent = (int ? (m < 100 ? T.small : T.line.replace('{m}', m).replace('{r}', fmt(rate))) + ' ' + T.int : (m < 80 ? T.mini : T.line.replace('{m}', m).replace('{r}', fmt(rate))) + ' ' + T.dom[v] + ' ' + T.fix); $('.sum small', calc).textContent = int ? T.fr : ''; $('.sum', calc).classList.toggle('nf', !int);
       ty.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t); }); if (stp) stp.classList.toggle('on', t === 'dom'); bs.forEach(function (b, i) { b.classList.toggle('in', i <= v); b.setAttribute('aria-pressed', i === v); });
       var txt = T.msg.replace('{w}', t === 'int' ? T.wi : T.wd.replace('{s}', T.st[v])).replace('{m}', m).replace('{s}', fmt(sum) + NB + '₽'); $$('[data-tg]', calc).forEach(function (a) { a.href = 'https://t.me/DGCArchitects?text=' + encodeURIComponent(txt); }); $$('[data-ml]', calc).forEach(function (a) { a.href = 'mailto:dgc.architects.official@gmail.com?subject=' + encodeURIComponent(T.sub) + '&body=' + encodeURIComponent(txt); });
       cancelAnimationFrame(raf); if (!soft || STILL) return show(sum); var a = cur, s = performance.now(), f = function (q) { var k = Math.min(1, (q - s) / 520); show(a + (sum - a) * ease(k)); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
@@ -77,20 +94,27 @@
 
   // ---------- галерея: лента, которую тянут; крупный просмотр
   var drag = function (el) { var x0 = 0, s0 = 0, on = 0; el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; on = 1; x0 = e.clientX; s0 = el.scrollLeft; }); addEventListener('pointermove', function (e) { if (!on) return; var d = e.clientX - x0; if (Math.abs(d) > 6) el.classList.add('dg'); if (el.classList.contains('dg')) el.scrollLeft = s0 - d; }); addEventListener('pointerup', function () { if (!on) return; on = 0; setTimeout(function () { el.classList.remove('dg'); }, 30); }); };
-  $$('.gs,.dk').forEach(drag);
-  $$('.gy').forEach(function (g) { var s = $('.gs', g), i = $('.gb i', g), b = $$('.gb button', g), f = function () { var m = s.scrollWidth - s.clientWidth; i.style.setProperty('--x', m > 0 ? (s.scrollLeft / m).toFixed(4) : 0); }; s.addEventListener('scroll', f, { passive: true }); b.forEach(function (x, k) { x.addEventListener('click', function () { s.scrollBy({ left: (k ? 1 : -1) * s.clientWidth * .7, behavior: STILL ? 'auto' : 'smooth' }); }); }); });
+  $$('.dk').forEach(drag);
+
+  // ---------- крупно: родная прокрутка с остановками, поэтому листается плавно
   var lb = $('.lb'), sh = $$('[data-big]');
-  if (lb && sh.length) (function () { var im = $('img', lb), cap = $('p', lb), k = 0, back = null, z = 1, tx = 0, ty = 0, pz = null, tap = 0, x0 = null, P = new Map();
-    var put = function () { var mx = innerWidth * (z - 1) / 2, my = innerHeight * (z - 1) / 2; tx = cl(tx, -mx, mx); ty = cl(ty, -my, my); im.style.transform = z > 1 ? 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')' : ''; }, reset = function () { z = 1; tx = ty = 0; P.clear(); pz = null; put(); };
-    var show = function (i) { reset(); k = (i + sh.length) % sh.length; im.src = sh[k].dataset.big; im.alt = $('img', sh[k]).alt; cap.textContent = sh[k].dataset.cap || ''; };
-    var close = function () { reset(); lb.hidden = true; H.style.overflow = ''; if (back) back.focus({ preventScroll: true }); };
-    sh.forEach(function (b, i) { b.addEventListener('click', function () { if (b.closest('.dg')) return; back = b; show(i); lb.hidden = false; H.style.overflow = 'hidden'; $('.x', lb).focus(); }); });
-    $('.x', lb).onclick = close; $('.pv0', lb).onclick = function () { show(k - 1); }; $('.nx', lb).onclick = function () { show(k + 1); };
-    D.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); });
-    im.addEventListener('pointerdown', function (e) { P.set(e.pointerId, [e.clientX, e.clientY]); x0 = [e.clientX, e.clientY]; pz = null; e.preventDefault(); });
-    im.addEventListener('pointermove', function (e) { var q = P.get(e.pointerId); if (!q) return; var dx = e.clientX - q[0], dy = e.clientY - q[1]; q[0] = e.clientX; q[1] = e.clientY; if (P.size === 2) { var a = Array.from(P.values()), d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pz) z = cl(z * d / pz, 1, 5); pz = d; x0 = null; put(); } else if (z > 1) { tx += dx; ty += dy; put(); } });
-    var end = function (e) { if (!P.delete(e.pointerId)) return; pz = null; if (e.type !== 'pointerup' || !x0) return; var dx = e.clientX - x0[0], dy = e.clientY - x0[1]; x0 = null; if (z === 1 && Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) return show(k + (dx < 0 ? 1 : -1)); if (Math.abs(dx) + Math.abs(dy) < 8) { var t = Date.now(); if (t - tap < 320) { tap = 0; if (z > 1) { z = 1; tx = ty = 0; } else { z = 2.6; tx = (innerWidth / 2 - e.clientX) * 1.6; ty = (innerHeight / 2 - e.clientY) * 1.6; } put(); } else tap = t; } };
-    im.addEventListener('pointerup', end); im.addEventListener('pointercancel', end); })();
+  if (lb && sh.length) (function () { var lt = $('.lt', lb), cap = $('p span', lb), cnt = $('p small', lb), k = 0, back = null, z = 1, tx = 0, ty = 0, tap = 0, sl = [], set = [];
+    var im = function () { return sl[k] && sl[k].firstChild; }, put = function () { var e = im(); if (!e) return; var mx = Math.max(0, (e.offsetWidth * z - innerWidth) / 2), my = Math.max(0, (e.offsetHeight * z - innerHeight) / 2); tx = cl(tx, -mx, mx); ty = cl(ty, -my, my); e.style.transform = z > 1 ? 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + z + ')' : ''; lb.classList.toggle('zm', z > 1); }, reset = function () { z = 1; tx = ty = 0; put(); };
+    var load = function (i) { var d = sl[i]; if (!d) return; var e = d.firstChild; if (!e.src) e.src = set[i].dataset.big; };
+    var mark = function (i) { if (i !== k && z > 1) reset(); k = i; load(i); load(i + 1); load(i - 1); cap.textContent = set[i].dataset.cap || ''; cnt.textContent = set.length > 1 ? (i + 1) + ' ' + lb.dataset.of + ' ' + set.length : ''; };
+    var open = function (b) { back = b; var g = b.closest('.gy,.dk,.pls,.exs,section'); set = $$('[data-big]', g).filter(function (x) { return x.offsetParent !== null && !x.closest('details:not([open])'); }); lt.innerHTML = ''; sl = set.map(function (x) { var d = D.createElement('div'), e = D.createElement('img'); e.alt = ($('img', x) || {}).alt || ''; e.decoding = 'async'; d.appendChild(e); lt.appendChild(d); return d; }); lb.hidden = false; H.style.overflow = 'hidden'; z = 1; tx = ty = 0; lb.classList.remove('zm'); var i = Math.max(0, set.indexOf(b)); lt.style.scrollBehavior = 'auto'; lt.scrollLeft = i * lt.clientWidth; k = i; mark(i); $('.x', lb).focus({ preventScroll: true }); };
+    var close = function () { reset(); lb.hidden = true; lt.innerHTML = ''; H.style.overflow = ''; if (back) back.focus({ preventScroll: true }); }, step = function (d) { if (z > 1) reset(); lt.scrollTo({ left: cl(k + d, 0, sl.length - 1) * lt.clientWidth, behavior: STILL ? 'auto' : 'smooth' }); };
+    sh.forEach(function (b) { b.addEventListener('click', function () { if (b.closest('.dg')) return; open(b); }); });
+    lt.addEventListener('scroll', function () { var i = Math.round(lt.scrollLeft / lt.clientWidth); if (i !== k && sl[i]) mark(i); }, { passive: true });
+    addEventListener('resize', function () { if (!lb.hidden) { lt.scrollLeft = k * lt.clientWidth; put(); } });
+    $('.x', lb).onclick = close; $('.pv0', lb).onclick = function () { step(-1); }; $('.nx', lb).onclick = function () { step(1); };
+    D.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); if (e.key === 'Tab') { e.preventDefault(); $('.x', lb).focus(); } });
+    var zoom = function (x, y) { if (z > 1) { z = 1; tx = ty = 0; } else { z = 2.6; tx = (innerWidth / 2 - x) * 1.6; ty = (innerHeight / 2 - y) * 1.6; } put(); };
+    lt.addEventListener('dblclick', function (e) { if (Date.now() - tap > 600) zoom(e.clientX, e.clientY); });
+    // щипок, двойное касание и перенос увеличенного кадра
+    var d0 = 0, z0 = 1, p0 = null, mv = 0; lt.addEventListener('touchstart', function (e) { var t = e.touches; mv = 0; if (t.length === 2) { d0 = Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); z0 = z; p0 = null; } else p0 = [t[0].clientX, t[0].clientY]; }, { passive: true });
+    lt.addEventListener('touchmove', function (e) { var t = e.touches, i = im(); if (!i) return; if (t.length === 2 && d0) { i.classList.add('mv'); z = cl(z0 * Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) / d0, 1, 5); put(); e.preventDefault(); return; } if (p0) { var dx = t[0].clientX - p0[0], dy = t[0].clientY - p0[1]; mv += Math.abs(dx) + Math.abs(dy); if (z > 1) { i.classList.add('mv'); tx += dx; ty += dy; put(); e.preventDefault(); } p0 = [t[0].clientX, t[0].clientY]; } }, { passive: false });
+    lt.addEventListener('touchend', function (e) { var i = im(); if (i) i.classList.remove('mv'); d0 = 0; if (z < 1.06 && z > 1) reset(); if (!e.touches.length && mv < 8 && p0) { var n = Date.now(); if (n - tap < 320) { zoom(p0[0], p0[1]); e.preventDefault(); } tap = n; } p0 = e.touches.length ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: false }); })();
 
   // ---------- план: нажали комнату, увидели комнату
   $$('.pl').forEach(function (p) { var R = $$('rect', p), I = $$('.pv img', p), c = $('.pv p', p), F = $$('.fl', p), B2 = $$('.sg button', p), go = function (r) { R.forEach(function (x) { x.classList.toggle('on', x === r); }); I.forEach(function (x) { if (x.dataset.k === r.dataset.k) { if (!x.src) x.src = x.dataset.src; x.classList.add('on'); } else x.classList.remove('on'); }); c.textContent = r.dataset.t; };

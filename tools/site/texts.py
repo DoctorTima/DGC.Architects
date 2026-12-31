@@ -41,3 +41,13 @@ FACTS={
 }
 import os,sys,re
 _g=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'gallery.json')).read(); import json; GCAP={k:[tuple(x) for x in v] for k,v in json.loads(_g).items()}
+
+CARD={
+'slavic':('Подмосковье, концепция','Moscow region, concept'),'posad':('146,7&nbsp;м², Московская область, строится','146.7&nbsp;m², Moscow region, under construction'),'scandi':('Дмитровский район, 2025&nbsp;год','Dmitrov district, 2025'),
+'kolos':('Кирсанов, второе место среди 145&nbsp;проектов','Kirsanov, second among 145&nbsp;entries'),'wabi':('Дерево, известковая штукатурка, лён','Wood, lime plaster, linen'),'pestovo':('Новые фасад, кровля, навесы и&nbsp;терраса','New facade, roof, canopies and terrace'),
+'pine':('Бетон, дерево и&nbsp;терраса на&nbsp;крыше','Concrete, wood and a&nbsp;roof terrace'),'cube':('833,5&nbsp;м², четыре этажа, 2023&nbsp;год','833.5&nbsp;m², four floors, 2023'),'brick':('166&nbsp;м², кирпич','166&nbsp;m², brick'),
+'block':('Концепция 2023&nbsp;года','2023 concept'),'luk':('Автор Никита Дьяконов, 2026&nbsp;год','By Nikita Dyakonov, 2026')}
+TAG=dict(slavic='dom',posad='dom',scandi='int',kolos='pub',wabi='int',pestovo='dom',pine='dom',cube='pub',brick='dom',block='dom',luk='pub')
+FACTS['cube']=[('Площадь','Area','833,5&nbsp;м²','833.5&nbsp;m²'),('Этажей','Floors','4','4')]+FACTS['cube']
+FACTS['scandi']=[('Площадь','Area','167,8&nbsp;м²','167.8&nbsp;m²'),('Этажей','Floors','2','2'),('Чертежей','Drawings','14&nbsp;листов','14&nbsp;sheets')]
+FACTS['wabi']=[('Этажей','Floors','2','2'),('Спален','Bedrooms','4','4'),('Материалы','Materials','Дерево, известковая штукатурка, лён','Wood, lime plaster, linen')]
