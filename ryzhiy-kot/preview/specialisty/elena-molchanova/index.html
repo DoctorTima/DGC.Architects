@@ -10,7 +10,7 @@
 </head>
 <body>
 <!-- Рыжий кот · сборка DGC Interactive. Не править руками: код собирается скриптом build_tilda.py -->
-<script>document.documentElement.classList.add('rk-js');</script>
+<script>document.documentElement.classList.add('rk-js');if(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent))document.documentElement.classList.add('rk-tg');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
@@ -42,6 +42,10 @@ button{font-family:inherit}
 .rk-open .rk-burger span:first-child{transform:translateY(4px) rotate(45deg)}
 .rk-open .rk-burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 @media (min-width:1000px){.rk-menu,.rk-veil{display:none}}
+/* В Telegram шапка не висит, а остаётся в начале страницы (просьба Тимофея 31.12). Метку rk-tg ставят rk.js и код страницы. */
+.rk-tg .rk-head{position:relative}
+.rk-tg .rk-head-space,.rk-tg .rk-progress{display:none}
+html.rk-tg{scroll-padding-top:16px}
 .rk-js x-dc,.rk-js #rk-static{display:none!important}
 html,body{height:auto!important}
 #dc-root,#dc-root>.sc-host{height:auto!important}
@@ -187,6 +191,8 @@ const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; if (
 
 const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+// Сколько места сверху занимает закреплённая шапка. В Telegram она не закреплена.
+function rkTop() { return document.documentElement.classList.contains('rk-tg') ? 16 : 88; }
 // Плавное появление блоков при прокрутке.
 // Прячем только то, что ниже первого экрана, — без мигания уже видимого. Начинаем чуть раньше, чем блок войдёт в экран.
 // Всё, что уже выше экрана (быстрая прокрутка, переход по ссылке), показываем сразу. Слушателя прокрутки нет: следит только браузер.

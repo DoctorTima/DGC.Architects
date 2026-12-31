@@ -10,7 +10,7 @@
 </head>
 <body>
 <!-- Рыжий кот · сборка DGC Interactive. Не править руками: код собирается скриптом build_tilda.py -->
-<script>document.documentElement.classList.add('rk-js');</script>
+<script>document.documentElement.classList.add('rk-js');if(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent))document.documentElement.classList.add('rk-tg');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
@@ -43,6 +43,10 @@ button{font-family:inherit}
 .rk-open .rk-burger span:first-child{transform:translateY(4px) rotate(45deg)}
 .rk-open .rk-burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 @media (min-width:1000px){.rk-menu,.rk-veil{display:none}}
+/* В Telegram шапка не висит, а остаётся в начале страницы (просьба Тимофея 31.12). Метку rk-tg ставят rk.js и код страницы. */
+.rk-tg .rk-head{position:relative}
+.rk-tg .rk-head-space,.rk-tg .rk-progress{display:none}
+html.rk-tg{scroll-padding-top:16px}
 .rk-js x-dc,.rk-js #rk-static{display:none!important}
 html,body{height:auto!important}
 #dc-root,#dc-root>.sc-host{height:auto!important}
@@ -50,7 +54,7 @@ html,body{height:auto!important}
 </style>
 <div id="rk-static"><article><h1>Почему мы боимся терапии?</h1><p>Или что такое безопасность в отношениях «клиент — терапевт»</p><p>Страх идти в терапию — не слабость. Это здоровая реакция психики. Мы идём туда, где нас будут видеть. А быть увиденным — всегда риск. Особенно если раньше, когда нас видели, делали больно.</p><h2>Что такое безопасность с терапевтом?</h2><p>Это не мягкое кресло и не успокаивающий голос. Это когда можно прийти неидеальным. Злиться. Молчать. Плакать. Говорить «не знаю, чего хочу». Признаваться в стыдном — и не бояться, что отвергнут или используют против тебя.</p><p>Безопасность — это контакт, а не оценка. Когда терапевт не «чинит» тебя, как сломанный механизм, а идёт рядом, пока ты сам разбираешься, что с тобой происходит.</p><p>И парадокс: настоящая работа начинается именно здесь. В моменте, когда ты впервые рискуешь быть собой — и с тобой остаются.</p><blockquote>Терапия — не про то, чтобы перестать бояться. А про то, чтобы бояться и всё равно приходить. И постепенно обнаруживать: здесь можно. Здесь выдержат.</blockquote><p>А если страшно — это нормально. Возможно, именно с этого всё и начнётся.</p></article><h2>Ещё по теме</h2><ul><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/vnutrennie-opory/">Как взрастить новые внутренние опоры</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/blizost/">Что такое близость и почему она может пугать?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/otkladyvaem-psihologa/">Почему люди годами откладывают поход к психологу?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/styd/">Как же вам не стыдно? А что скажут люди?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/trevoga/">Про тревогу. Как себе помочь?</a></li><li><a href="/DGC.Architects/ryzhiy-kot/preview/stati/introekty/">Проглотил и не жужжу: что такое интроекты и почему они портят нам жизнь</a></li></ul><p><a href="/DGC.Architects/ryzhiy-kot/preview/#zapis">Записаться к психологу в Раменском</a></p></div>
 <script type="text/x-dc-template" id="rk-tpl"><x-dc>
-<div aria-hidden="true" style="position:fixed; top:69px; left:0; right:0; height:4px; z-index:41; pointer-events:none">
+<div class="rk-progress" aria-hidden="true" style="position:fixed; top:69px; left:0; right:0; height:4px; z-index:41; pointer-events:none">
 <div ref="{{ barRef }}" style="will-change:transform; height:100%; background:#FF8A3D; transform-origin:0 50%; transform:scaleX(0)"></div>
 </div>
 
@@ -462,6 +466,8 @@ const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; if (
 
 const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+// Сколько места сверху занимает закреплённая шапка. В Telegram она не закреплена.
+function rkTop() { return document.documentElement.classList.contains('rk-tg') ? 16 : 88; }
 // Плавное появление блоков при прокрутке.
 // Прячем только то, что ниже первого экрана, — без мигания уже видимого. Начинаем чуть раньше, чем блок войдёт в экран.
 // Всё, что уже выше экрана (быстрая прокрутка, переход по ссылке), показываем сразу. Слушателя прокрутки нет: следит только браузер.

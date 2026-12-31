@@ -81,7 +81,7 @@ html,body{height:auto!important}
 def block(helmet, tpl, script, static='', ld='', pre=''):
     assert '<script' not in tpl and '</script' not in tpl
     return f'''<!-- Рыжий кот · сборка DGC Interactive. Не править руками: код собирается скриптом build_tilda.py -->
-<script>document.documentElement.classList.add('rk-js');{pre}</script>
+<script>document.documentElement.classList.add('rk-js');if(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent))document.documentElement.classList.add('rk-tg');{pre}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">

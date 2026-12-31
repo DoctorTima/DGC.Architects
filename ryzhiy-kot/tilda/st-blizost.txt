@@ -1,5 +1,5 @@
 <!-- Рыжий кот · сборка DGC Interactive. Не править руками: код собирается скриптом build_tilda.py -->
-<script>document.documentElement.classList.add('rk-js');</script>
+<script>document.documentElement.classList.add('rk-js');if(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent))document.documentElement.classList.add('rk-tg');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
@@ -32,6 +32,10 @@ button{font-family:inherit}
 .rk-open .rk-burger span:first-child{transform:translateY(4px) rotate(45deg)}
 .rk-open .rk-burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 @media (min-width:1000px){.rk-menu,.rk-veil{display:none}}
+/* В Telegram шапка не висит, а остаётся в начале страницы (просьба Тимофея 31.12). Метку rk-tg ставят rk.js и код страницы. */
+.rk-tg .rk-head{position:relative}
+.rk-tg .rk-head-space,.rk-tg .rk-progress{display:none}
+html.rk-tg{scroll-padding-top:16px}
 .rk-js x-dc,.rk-js #rk-static{display:none!important}
 html,body{height:auto!important}
 #dc-root,#dc-root>.sc-host{height:auto!important}
@@ -41,7 +45,7 @@ html,body{height:auto!important}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://ram.redcat.pro/"}, {"@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://ram.redcat.pro/stati"}, {"@type": "ListItem", "position": 3, "name": "Что такое близость и почему она может пугать?", "item": "https://ram.redcat.pro/stati/blizost"}]}</script>
 <div id="rk-static"><article><h1>Что такое близость и почему она может пугать?</h1><p>Но почему же так часто люди боятся сближаться с другими? Страх быть настоящим, не играть роли, не надевать маски пугает и заставляет отдаляться ото всех, кто хочет приблизиться.</p><p>Звучит нелогично, но в жизни это происходит постоянно. Как только отношения становятся теплее, глубже и безопаснее, внутри вдруг поднимается тревога. Внезапно находятся срочные дела, хочется закрыться, отшутиться или сделать шаг назад.</p><h2>Почему же срабатывает этот внутренний стоп-кран?</h2><p>Потому что быть близким — значит быть уязвимым. А психика воспринимает уязвимость как прямую угрозу.</p><h2>Какие чувства мы переживаем, когда чувствуем себя уязвимыми?</h2><blockquote>Избегать близости — это не проявление чёрствости или эгоизма. Это просто устаревшая система безопасности, которая когда-то помогла вам выжить, а теперь мешает согреться.</blockquote><p>Но боязнь близости — не приговор. Учиться доверять миру и другим людям вполне реально. Доверие не появляется по щелчку, когда весь страх вдруг исчезает. Оно растёт из маленьких шагов, когда рискнул чуть-чуть приоткрыться — и мир не рухнул и не оттолкнул.</p></article><h2>Ещё по теме</h2><ul><li><a href="/stati/vnutrennie-opory">Как взрастить новые внутренние опоры</a></li><li><a href="/stati/strah-terapii">Почему мы боимся терапии?</a></li><li><a href="/stati/otkladyvaem-psihologa">Почему люди годами откладывают поход к психологу?</a></li><li><a href="/stati/styd">Как же вам не стыдно? А что скажут люди?</a></li><li><a href="/stati/trevoga">Про тревогу. Как себе помочь?</a></li><li><a href="/stati/introekty">Проглотил и не жужжу: что такое интроекты и почему они портят нам жизнь</a></li></ul><p><a href="/#zapis">Записаться к психологу в Раменском</a></p></div>
 <script type="text/x-dc-template" id="rk-tpl"><x-dc>
-<div aria-hidden="true" style="position:fixed; top:69px; left:0; right:0; height:4px; z-index:41; pointer-events:none">
+<div class="rk-progress" aria-hidden="true" style="position:fixed; top:69px; left:0; right:0; height:4px; z-index:41; pointer-events:none">
 <div ref="{{ barRef }}" style="will-change:transform; height:100%; background:#FF8A3D; transform-origin:0 50%; transform:scaleX(0)"></div>
 </div>
 
@@ -453,6 +457,8 @@ const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; if (
 
 const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+// Сколько места сверху занимает закреплённая шапка. В Telegram она не закреплена.
+function rkTop() { return document.documentElement.classList.contains('rk-tg') ? 16 : 88; }
 // Плавное появление блоков при прокрутке.
 // Прячем только то, что ниже первого экрана, — без мигания уже видимого. Начинаем чуть раньше, чем блок войдёт в экран.
 // Всё, что уже выше экрана (быстрая прокрутка, переход по ссылке), показываем сразу. Слушателя прокрутки нет: следит только браузер.

@@ -13,3 +13,7 @@
 .rk-open .rk-burger span:first-child{transform:translateY(4px) rotate(45deg)}
 .rk-open .rk-burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 @media (min-width:1000px){.rk-menu,.rk-veil{display:none}}
+/* В Telegram шапка не висит, а остаётся в начале страницы (просьба Тимофея 31.12). Метку rk-tg ставят rk.js и код страницы. */
+.rk-tg .rk-head{position:relative}
+.rk-tg .rk-head-space,.rk-tg .rk-progress{display:none}
+html.rk-tg{scroll-padding-top:16px}

@@ -1,5 +1,7 @@
 const RK_EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 function rkReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+// Сколько места сверху занимает закреплённая шапка. В Telegram она не закреплена.
+function rkTop() { return document.documentElement.classList.contains('rk-tg') ? 16 : 88; }
 // Плавное появление блоков при прокрутке.
 // Прячем только то, что ниже первого экрана, — без мигания уже видимого. Начинаем чуть раньше, чем блок войдёт в экран.
 // Всё, что уже выше экрана (быстрая прокрутка, переход по ссылке), показываем сразу. Слушателя прокрутки нет: следит только браузер.

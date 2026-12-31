@@ -5,6 +5,8 @@
   var d = document, me = d.currentScript, root = d.documentElement;
   var base = me.src.replace(/rk\.js.*$/, ''), page = me.getAttribute('data-p');
   root.classList.add('rk-js');
+  // Telegram сам ставит на страницу TelegramWebviewProxy (айфон с версии 10.15, Android). Там шапка не закреплена, см. snip_head.css
+  if (window.TelegramWebviewProxy || /Telegram/i.test(navigator.userAgent)) root.classList.add('rk-tg');
 
   // Масштаб страницы закреплён: без увеличения щипком, двойным нажатием и при нажатии на поле (31.12.2026)
   (function () {
@@ -38,7 +40,7 @@
       var a = e.target.closest && e.target.closest('a[href^="#"]'), id = a && a.getAttribute('href').slice(1), el = id && d.getElementById(id);
       if (!el || e.defaultPrevented) return;
       e.preventDefault(); try { history.pushState(null, '', '#' + id); } catch (x) {}
-      var my = ++glide, y0 = window.pageYOffset, t0 = 0, y1 = id === 'top' ? 0 : Math.max(0, Math.min(root.scrollHeight - window.innerHeight, y0 + el.getBoundingClientRect().top - 88)), dur = Math.min(800, 320 + Math.abs(y1 - y0) * 0.1);
+      var my = ++glide, y0 = window.pageYOffset, t0 = 0, y1 = id === 'top' ? 0 : Math.max(0, Math.min(root.scrollHeight - window.innerHeight, y0 + el.getBoundingClientRect().top - (root.classList.contains('rk-tg') ? 16 : 88))), dur = Math.min(800, 320 + Math.abs(y1 - y0) * 0.1);
       requestAnimationFrame(function step(t) {
         if (my !== glide) return; if (!t0) t0 = t;
         var k = Math.min(1, (t - t0) / dur), q = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
