@@ -3,7 +3,7 @@
 Пишет в site/ (русские страницы) и site/en/ (английские). Без --index страницы закрыты от поиска."""
 import json,os,re,sys,hashlib,html,shutil
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','..','site'); sys.path.insert(0,HERE)
-from data import S,HERO,HN,TONE,TL,REC,FS,ZN; import texts as X, plans as PL
+from data import S,HERO,HN,TONE,TL,REC,SN,DN,SF,ZN,PF; import texts as X, plans as PL
 BASE='https://doctortima.github.io/DGC.Architects/site/'; INDEX='--index' in sys.argv; JOURNAL='https://doctortima.github.io/DGC.Architects/'
 DELA=json.load(open(HERE+'/dela.json')); GAL=json.load(open(HERE+'/gal.json')); TOP=json.load(open(HERE+'/hero.json')); WORD=open(HERE+'/word.svg').read().replace(' class="lk1"','').replace(' class="lk2"','')
 wid=lambda s:sum(DELA[c] for c in s); r1=lambda v,n=3:('%.*f'%(n,v)).rstrip('0').rstrip('.')
@@ -21,8 +21,6 @@ MARK=''.join(f'<i style="left:{r1(a/.78,2)}%;width:{r1((b-a)/.78,2)}%"></i>' for
 from PIL import Image as _I
 FOOT=_I.open(OUT+'/img/foot-2400.webp').size
 
-def TOPP(v):
-    k=v['ph'][2:-2]; q=k.split('-'); return TOP[q[0]][{'n':'pn','e':'pe'}.get(q[1]) if len(q)>1 else 'p']
 class Site:
     GAL=GAL
     def __init__(s,lang): s.l=lang; s.d=0; s.path=''
@@ -32,36 +30,46 @@ class Site:
     def rel(s): return '../'*s.d or './'
     def a(s,p): return s.rel()+p
     # ---------- картинки
-    def scimg(s,k,suf,alt,sizes,lazy,cls=''):
-        big={'rec':2000}.get(k,2400); n=f'img/{k}{suf}'; W=big; ar=S[k]['ar'] if k in S else REC['ar']
-        return f'<img{" class="+chr(34)+cls+chr(34) if cls else ""} src="{s.a(n)}-1400.webp" srcset="{s.a(n)}-900.webp 900w, {s.a(n)}-1400.webp 1400w, {s.a(n)}-{big}.webp {big}w" sizes="{sizes}" width="{W}" height="{round(W/ar)}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+'>'
+    def scimg(s,k,suf,alt,sizes,lazy,cls='',ar=None,later=0):
+        big={'rec':2000}.get(k,2400); n=f'img/{k}{suf}'; W=big; ar=ar or (S[k]['ar'] if k in S else REC['ar']); D='data-' if later else ''; tile='-900' if os.path.exists(OUT+f'/{n}-900.webp') and not later else ''
+        return f'<img{" class="+chr(34)+cls+chr(34) if cls else ""} {D}src="{s.a(n)}-1400.webp" {D}srcset="'+(f'{s.a(n)}-900.webp 900w, ' if tile else '')+f'{s.a(n)}-1400.webp 1400w, {s.a(n)}-{big}.webp {big}w" sizes="{sizes}" width="{W}" height="{round(W/ar)}" alt="{alt}"'+(' decoding="async"' if later else ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+'>'
     def gimg(s,n,alt,lazy=True,sizes='(max-width:860px) 100vw, 60vw',extra=''):
         w,h,w2,h2=GAL[n]; return f'<img src="{s.a("gal/"+n+"_s.webp")}" srcset="{s.a("gal/"+n+"_s.webp")} {w2}w, {s.a("gal/"+n+".webp")} {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"'+(' loading="lazy" decoding="async"' if lazy else '')+f'{extra}>'
     # ---------- сцена
     PH='(max-width:860px) and (orientation:portrait)'
     def dn(s,k,v0='d'):  # переключатель времени суток
         T=s.t; return f'<div class="dn{" nn" if v0=="n" else ""}" role="group" aria-label="{T("Время суток","Time of day")}"><button type="button" data-v="d" aria-pressed="{"true" if v0=="d" else "false"}">{T("День","Day")}</button><i aria-hidden="true"></i><button type="button" data-v="n" aria-pressed="{"true" if v0=="n" else "false"}">{T("Ночь","Night")}</button></div>'
-    def full(s,k,tag='a',txt='',first=False,nx=False,facts='',pair=True,zone=True):
-        """кадр во весь экран: имя поднимается из-за крыши, текст лежит на картинке"""
-        q=S[k]; P=X.P[k]; V=FS[k] if pair else FS[k][:1]; H=next(h for h in HERO if h[0]==k); fc,ln,poly=H[1],H[3],H[4]; ar=q['ar']; W=wid(q['n']); lazy=not first; i=s.l!='ru'; hn=HN.get(k,((.86,.5),(.82,.5)))
-        def pic(v,suf,alt,n):
-            D='data-' if n else ''; e=s.a(f'img/{v["desk"]}{suf}'); p=s.a(f'img/{v["ph"]}'); ld='' if n else (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')
-            src='' if n else f' src="{e}-1400.webp"'
-            return f'<picture><source media="{s.PH}" {D}srcset="{p}5.webp 540w, {p}.webp 1080w" sizes="105vw"><img{src} {D}srcset="{e}-1400.webp 1400w, {e}-2400.webp 2400w" sizes="100vw" width="2400" height="{round(2400/ar)}" alt="{alt}"{ld}></picture>'
-        fr=lambda v,n:f'<span class="fr {"n0" if n else "d0"}">{pic(v,"-f","",n)}</span>'
-        nm=f'<span class="hm" aria-hidden="true"><b>{q["n"]}</b></span>'; bx=f'<span class="b0">{pic(V[0],"",P["alt"][i],0)}</span>'+(f'<span class="b0 n0">{pic(V[1],"","",1)}</span>' if len(V)>1 else '')+nm+fr(V[0],0)+(fr(V[1],1) if len(V)>1 else '')
-        if k=='posad': bx+=f'<span class="rf" aria-hidden="true"><span>{nm}</span></span>'
-        st=f'--ar:{r1(ar,4)};--y:{r1(q["d"][4],4)};--yp:{r1(ln/100,4)};--fp:{"polygon("+poly+")" if poly else "inset(0 0 100% 0)"};--wd:{r1(hn[1][0]/W,4)};--wp:{r1(hn[0][0]/W,4)};--xd:{r1((hn[1][1]-.5)*100,2)}vw;--xp:{r1((hn[0][1]-.5)*100,2)}vw;--k:{V[0]["c"]};--kp:{V[0]["cp"]}'+(f';--k2:{V[1]["c"]};--kp2:{V[1]["cp"]}' if len(V)>1 else '')+f';--c0:{q["c"]}'
-        href=s.h(f'projects/{k}/'); z0=ZN.get(k,(q['a'],q['a'])); dk=q['dk']; hdr=lambda v:f'{v["hd"]}{v["hp"]}'
-        el=f'<a class="fv" href="{href}" tabindex="-1" aria-hidden="true">' if tag=='a' else '<div class="fv">'
-        zz=f' data-bg="{z0[1] if dk and k in ZN else q["a"]}"{" data-dk" if dk else ""}' if zone else ''
-        return f'<section class="fs{" first" if first else ""}{" nx" if nx else ""}{" tl0" if V[0]["hd"] else ""}{" tp1" if V[0]["hp"] else ""}" id="{"next" if nx else k}"{zz} data-h="{hdr(V[0])}" data-p="{TOPP(V[0])}"'+(f' data-h2="{hdr(V[1])}" data-p2="{TOPP(V[1])}"' if len(V)>1 else '')+f' style="{st}">{el}<span class="fx im">{bx}</span>{"</a>" if tag=="a" else "</div>"}<div class="tx w"><div>{txt}</div>{s.dn(k,V[0]["k"]) if len(V)>1 else ""}</div>{facts}</section>\n'
-    def scene(s,k):  # проект на главной
-        P=X.P[k]; i=s.l!='ru'; h=s.h(f'projects/{k}/'); return s.full(k,'a',f'<h2 class="h2"><span class="vh">{P["name"]}. </span><a href="{h}">{P["t"][i]}</a></h2><p>{P["s"][i]}</p><a class="go" href="{h}">{s.t("Смотреть проект","View project")}</a>')
+    def scene(s,k,tag='a',cap=None,first=False,badge=None,hd='h2',nxt=None,pair=True,zone=True):
+        q=SN[k]; P=X.P[k]; v={}; V=DN.get(k) if pair else None; F=SF.get(k,k)
+        for p,(iw,cx,ct,cb,y,pc,*nx) in (('d',q['d']),('m',q['m'])):
+            if nx: v[p+"x"]=f'{nx[0]}vw'
+            vis=cb-ct; l=.5-cx*iw; assert l<=.001 and l+iw>=.999,(k,p,l,l+iw); two=q['two']; lines=two if two and isinstance(two[0],str) else (two[1] if two and p=='m' else None); fs=pc*100/max(wid(z) for z in (lines or [q['n']]))
+            v.update({p+'a':r1(q['ar']/(iw*vis),4),p+'w':r1(iw*100)+'%',p+'l':r1(l*100)+'%',p+'t':r1(-ct/vis*100)+'%',p+'nl':r1(-l/iw*100)+'%',p+'nw':r1(100/iw)+'%',p+'y':r1((1-y)*100)+'%',('df' if p=='d' else 'mf0'):r1(fs,2)+'vw'})
+            capt=fs*(.726+(.85 if lines else 0)); v['_'+p]=(y-ct)*iw/q['ar']*100-capt; v['e'+p]=r1(max(2.5,min(20,v['_'+p]/(vis*iw/q['ar'])*.92)),1)+'%'
+        two=q['two']; sp=lambda L:''.join(f'<span>{z}</span>' for z in L)
+        if two and isinstance(two[0],str): name=f'<b class="nn dela" data-rise>{sp(two)}</b>'
+        elif two: name=f'<b class="dela dk2" data-rise>{q["n"]}</b><b class="nn dela mo2" data-rise>{sp(two[1])}</b>'
+        else: name=f'<b class="dela" data-rise>{q["n"]}</b>'
+        nm=f'<span class="nm" aria-hidden="true">{name}</span>'; sizes=f'(max-width:860px) {round(q["m"][0]*100)}vw, {round(q["d"][0]*100)}vw'; alt=P['alt'][s.l!='ru']; lazy=not first
+        im=lambda f,al,c='',D=0:s.scimg(f,'',al,sizes,lazy,c,q['ar'],D); ims=im(F,alt,'b0')+(im(V[1],'','b0 n0',1) if V else '')+nm+im(F+'-f','','fr d0')+(im(V[1]+'-f','','fr n0',1) if V else '')
+        rf=''
+        if k=='posad':
+            R=.44565; rf=f'<span class="rf" aria-hidden="true" style="-webkit-mask-image:url({s.a("img/sc-posad-r.webp")});mask-image:url({s.a("img/sc-posad-r.webp")});--rh:{R*100:.2f}%;--rb:{(1-q["d"][4]/R)*100:.2f}%;--mrb:{(1-q["m"][4]/R)*100:.2f}%"><div>{nm}</div></span>'
+        extra=''
+        if first:
+            pd,pm=max(0,8.6-v['_d']),max(0,21-v['_m']); extra='<div class="tp0"></div>'; v['pd'],v['pm']=f'{pd:.1f}vw',f'{pm:.1f}vw'
+        st=';'.join(f'--{a}:{b}' for a,b in v.items() if a[0]!='_')+f';--ar:{r1(q["ar"],4)};--k:{q["k"]}'+(f';--k2:{V[2]}' if V else ''); sw=s.dn(k,V[0]) if V and not nxt else ''
+        href=s.h(f'projects/{k}/'); ttl=P['t'][s.l!='ru']; sub=P['s'][s.l!='ru']; mt=P['m'][s.l!='ru']
+        if cap is None:
+            nn=f'<span class="vh">{P["name"]}. </span>'
+            cap=f'<div class="cp">'+(f'<small>{nxt}</small>' if nxt else '')+f'<h2>{nn}'+(f'<a href="{href}">{ttl}</a>' if tag=='a' else ttl)+f'</h2><div><p>{sub}<span>{mt}</span></p>'+(f'<a class="go" href="{href}">{s.t("Смотреть проект","View project")}</a>' if tag=='a' else (f'<p style="margin-top:14px"><span class="sn" style="display:inline-block;opacity:1">{badge}</span></p>' if badge else ''))+(f'<a class="go" href="{s.h("projects/")}">{s.t("Все проекты","All projects")}</a>' if nxt else '')+'</div></div>'
+        pic=f'<a class="pic" href="{href}" tabindex="-1" aria-hidden="true">' if tag=='a' and not first else '<div class="pic">'
+        z=ZN.get(k); bz=(z[1] if q["dk"] else z[0]) if z else q["a"]; zz=(f' data-bg="{bz}"'+(" data-dk" if q["dk"] else "")+(f' data-d="{z[0]}" data-n="{z[1]}"' if z and V and not nxt else '')) if zone else ''
+        return f'<section class="sc{" first" if first else ""}{" nx" if nxt else ""}" id="{"next" if nxt else k}"{zz} style="{st}">{extra}<div class="pw">{pic}<div class="im">{ims}{rf}</div>{"</a>" if tag=="a" and not first else "</div>"}{sw}</div>{cap}</section>\n'
     def pair(s,n,k,alt,cap):  # кадр с переключателем без имени: другой ракурс того же дома
         g=lambda v,D='':f'<img {"data-" if D else ""}src="{s.a(f"gal/{n}_{v}_s.webp")}" {"data-" if D else ""}srcset="{s.a(f"gal/{n}_{v}_s.webp")} 1000w, {s.a(f"gal/{n}_{v}.webp")} 1900w" sizes="(max-width:860px) 190vw, 100vw" width="{GAL[n+"_d"][0]}" height="{GAL[n+"_d"][1]}" alt="{"" if D else alt}"{"" if D else " loading=lazy"} decoding="async">'
-        return f'<section class="fs pq" aria-label="{alt}"><div class="fv"><span class="fx2 im"><span class="b0">{g("d")}</span><span class="b0 n0">{g("n","1")}</span></span></div><div class="tx w"><div><p class="h3">{cap}</p></div>{s.dn(k)}</div></section>\n'
-    def flow(s,ks): return '<div class="fk">'+''.join(s.scene(k) for k in ks)+'</div>'
+        return f'<section class="pq" aria-label="{alt}"><div class="pw"><div class="pic"><span class="im"><span class="b0">{g("d")}</span><span class="b0 n0">{g("n","1")}</span></span></div>{s.dn(k)}</div><div class="cp"><h2>{cap}</h2></div></section>\n'
+    def flow(s,ks): return ''.join(s.scene(k) for k in ks)
     # ---------- шапка, меню, подвал
     def nav(s): return [(s.t('Проекты','Projects'),s.h('projects/'),'p'),(s.t('Услуги','Services'),s.h('interior/'),'s'),(s.t('Цены','Prices'),s.h('')+'#calc','c'),(s.t('Журнал','Journal'),JOURNAL,'j'),(s.t('Бюро','Studio'),s.h('')+'#team','t')]
     def tel(s): return s.t(('+79997174967','+7 999 717-49-67'),('+37282678454','+372 8267 8454'))
@@ -85,11 +93,11 @@ class Site:
         o='';nm=''
         for i,(k,(foc,focp),pale,ln,poly) in enumerate(HERO):
             P=X.P[k]; z=S[k]; t=P['t'][s.l!='ru']; H=TOP[k]; D='' if i==0 else 'data-'; big=2400; mob='(max-width:860px) and (orientation:portrait)'; e=s.a('img/'+k); hp=s.a(f'img/h-{k}-p')
-            pic=lambda f,alt,pr='':f'<picture><source media="{s.PH}" {D}srcset="{hp}5.webp" data-hi="{hp}.webp"><img {D}src="{e}{f}-1400.webp" data-hi="{e}{f}-2400.webp" width="{big}" height="{round(big/z["ar"])}" alt="{alt}"{pr}></picture>'
-            fr=f'<span class="fr" style="--fp:{"polygon("+poly+")" if poly else "inset(0 0 100% 0)"}">{pic("-f","")}</span>'
-            o+=f'<a class="sl{" on" if i==0 else ""}" href="{s.h("projects/"+k+"/")}" data-ar="{r1(z["ar"],4)}" data-y="{z["d"][4]}" data-yp="{r1(ln/100,4)}" data-w="{r1(wid(z["n"]),3)}" data-f="{foc}" data-fp="{focp}"{f' data-hp="{HN[k][0][0]},{HN[k][0][1]}" data-hd="{HN[k][1][0]},{HN[k][1][1]}"' if k in HN else ""} data-c="{z["c"]}" data-p="{H["p"]}"{" data-kp" if pale else ""} aria-label="{P["name"]}. {re.sub("&nbsp;"," ",t)}"><span class="si"><span class="bx">{pic("",P["alt"][s.l!="ru"] if i==0 else ""," fetchpriority=high" if i==0 else "")}<span class="hm" aria-hidden="true"><b style="color:{z["k"]};--kq:{FS[k][0]["cp"] if k=="pine" else z["k"]}">{z["n"]}</b></span>{fr}</span></span></a>'
+            pic=lambda f,alt,pr='':f'<picture><source media="{s.PH}" {D}srcset="{hp+("f" if f and k in PF else "")}5.webp" data-hi="{hp+("f" if f and k in PF else "")}.webp"><img {D}src="{e}{f}-1400.webp" data-hi="{e}{f}-2400.webp" width="{big}" height="{round(big/z["ar"])}" alt="{alt}"{pr}></picture>'
+            fr=f'<span class="fr" style="--fp:{"polygon("+poly+")" if poly else "none" if k in PF else "inset(0 0 100% 0)"}">{pic("-f","")}</span>'
+            o+=f'<a class="sl{" on" if i==0 else ""}" href="{s.h("projects/"+k+"/")}" data-ar="{r1(z["ar"],4)}" data-y="{z["d"][4]}" data-yp="{r1(ln/100,4)}" data-w="{r1(wid(z["n"]),3)}" data-f="{foc}" data-fp="{focp}"{f' data-hp="{HN[k][0][0]},{HN[k][0][1]}" data-hd="{HN[k][1][0]},{HN[k][1][1]}"' if k in HN else ""} data-c="{z["c"]}" data-p="{H["p"]}"{" data-kp" if pale else ""} aria-label="{P["name"]}. {re.sub("&nbsp;"," ",t)}"><span class="si"><span class="bx">{pic("",P["alt"][s.l!="ru"] if i==0 else ""," fetchpriority=high" if i==0 else "")}<span class="hm" aria-hidden="true"><b style="color:{z["k"]};--kq:{"#A4532E" if k=="pine" else z["k"]}">{z["n"]}</b></span>{fr}</span></span></a>'
             nm+=f'<span>{t}</span>'
-        return f'''<section class="hero" aria-label="{s.t('Первый экран','Intro')}"><div class="hs">{o}</div><div class="hv"></div><div class="hb w"><div class="ht"><h1 class="h1">{s.t('Проектируем дома и&nbsp;интерьеры','We design houses and&nbsp;interiors')}</h1><p class="pr"><a href="#calc">{s.t('Дома от&nbsp;1&nbsp;000, интерьеры от&nbsp;3&nbsp;000&nbsp;₽ за&nbsp;м²','Houses from $10, interiors from $30 per&nbsp;m²')}</a></p></div><div class="hr"><p class="hn" aria-hidden="true"><span class="on"><i class="hv1">{s.t('Проведите курсором','Move the&nbsp;cursor')}</i></span>{nm}</p><a class="bt" href="#calc">{s.t('Посчитать стоимость','Count the&nbsp;cost')}</a></div></div></section>
+        return f'''<section class="hero" aria-label="{s.t('Первый экран','Intro')}"><div class="hs">{o}<div class="ps" aria-hidden="true">{"<i></i>"*9}</div></div><div class="hv"></div><div class="hb w"><div class="ht"><h1 class="h1">{s.t('Проектируем дома и&nbsp;интерьеры','We design houses and&nbsp;interiors')}</h1><p class="pr"><a href="#calc">{s.t('Дома от&nbsp;1&nbsp;000, интерьеры от&nbsp;3&nbsp;000&nbsp;₽ за&nbsp;м²','Houses from $10, interiors from $30 per&nbsp;m²')}</a></p></div><div class="hr"><p class="hn" aria-hidden="true"><span class="on"><i class="hv1">{s.t('Проведите курсором','Move the&nbsp;cursor')}</i></span>{nm}</p><a class="bt" href="#calc">{s.t('Посчитать стоимость','Count the&nbsp;cost')}</a></div></div></section>
 '''
     def cards(s,ks,kind=None,lazy=True,wide=False):
         o=''
@@ -123,7 +131,7 @@ class Site:
         ('Авторский надзор','Site supervision','Приезжаем на&nbsp;стройку и&nbsp;сверяем её с&nbsp;проектом.','We visit the&nbsp;site and check it against the&nbsp;design.','',s.gimg('build',T('Стройка дома POSAD: стены из керамических блоков и стропила','POSAD under construction: ceramic block walls and rafters'))),
         ('Реализация','Finished room','Готовая квартира в&nbsp;Белграде, 54,2&nbsp;м². Это фото.','A&nbsp;finished flat in Belgrade, 54.2&nbsp;m². This is a&nbsp;photo.','pr2',s.gimg('real1',T('Гостиная в Белграде: зелёный диван и полосатый ковёр','Living room in Belgrade: green sofa and striped rug'))+s.gimg('real2',T('Та же квартира: тёмно-красный коридор и медный светильник','The same flat: dark red hallway and a copper lamp')))]
         li=''.join(f'<li><button type="button" aria-pressed="{"true" if i==0 else "false"}"><b>{T(a,b)}</b><span><i>{T(c,d)}</i></span></button><div class="gm{" on" if i==0 else ""}"><div><div class="in {cl}">{hh}</div></div></div></li>' for i,(a,b,c,d,cl,hh) in enumerate(V)); vw=''.join(f'<div class="{cl}{" on" if i==0 else ""}">{hh}</div>' for i,(a,b,c,d,cl,hh) in enumerate(V))
-        return f'<section class="sec" data-bg="#DCCBA9" aria-labelledby="t-g"><div class="w"><h2 class="h2" id="t-g">{T("Что вы&nbsp;получаете","What you get")}</h2></div><div class="gt"><ul class="gl">{li}</ul><div class="gv" aria-hidden="true">{vw}</div></div></section>\n'
+        return f'<section class="sec" data-bg="#E7DBC4" aria-labelledby="t-g"><div class="w"><h2 class="h2" id="t-g">{T("Что вы&nbsp;получаете","What you get")}</h2></div><div class="gt"><ul class="gl">{li}</ul><div class="gv" aria-hidden="true">{vw}</div></div></section>\n'
     def calc(s,t='int',m=150,both=True,h=None,pic='pine'):
         T=s.t; B=[(0,4),(6,18),(19,26),(28,31),(33,39),(41,43),(45,53),(54,65),(71,78)]; rc=''.join(f'<rect x="{k*80+a}" y="0" width="{b-a}" height="10"/>' for k in range(6) for a,b in B); sv=lambda c:f'<svg viewBox="0 0 478 10" preserveAspectRatio="none" aria-hidden="true" class="{c}">{rc}</svg>'
         J=dict(sep=T('\u00a0',','),m2=T('\u00a0м²','\u00a0m²'),ti=T('Дизайн интерьера','Interior design'),td=T('Проект дома','House design'),post=T('\u00a0₽',''),pre=T('','$'),k=T(1,.01),line=T('{m}\u00a0м² по\u00a0{r}.','{m}\u00a0m² at\u00a0{r} per\u00a0m².'),small=T('До\u00a0100\u00a0м² считаем так: 100\u00a0000\u00a0₽ за\u00a0проект и\u00a02\u00a0000\u00a0₽ за\u00a0каждый метр.','Up to 100\u00a0m² we count $1,000 for the\u00a0project plus $20 per\u00a0m².'),mini=T('Дома до\u00a080\u00a0м² считаем как 80\u00a0м².','Houses under 80\u00a0m² are priced as 80\u00a0m².'),fix=T('Цена фиксированная.','The price is fixed.'),int=T('Планировка, коллажи, визуализации и рабочая документация. Авторский надзор считаем отдельно.','Layout, mood boards, renderings and working drawings. Site supervision is priced separately.'),dom=[T(b,d) for a,b,c,d,p in X.ST],st=[T(a,c) for a,b,c,d,p in X.ST],wi=T('дизайн интерьера','interior design'),wd=T('проект дома, состав «{s}»','house design, scope “{s}”'),msg=T('Здравствуйте! Хочу обсудить {w}: {m} м². На сайте вышло {s}.','Hello! I would like to discuss {w}: {m} m². The site says {s}.'),sub=T('Проект с сайта','Project from the website'))
@@ -143,7 +151,7 @@ class Site:
     def journal(s):
         T=s.t; row=lambda txt,mf,ms,top,c='':f'<span class="mq {c}" aria-hidden="true" style="--mf:{mf};--ms:{ms}s;top:{top}"><span>{txt}</span><span>{txt}</span></span>'
         r1_=T('ВТОРАЯ ЖИЗНЬ ПЯТИЭТАЖКИ ','SECOND LIFE OF A FIVE-STOREY BLOCK ')*2; d1=T('ЧТО ПОМЕЩАЕТСЯ НА 26,6 М² ','WHAT FITS INTO 26.6 M² ')*2
-        return f'''<section class="jo" id="journal" data-bg="#DACBB3" aria-labelledby="t-j"><div class="jh w"><h2 class="h2" id="t-j">{T('Журнал','Journal')}</h2><a class="go" href="{JOURNAL}">{T('Все статьи','All articles')}</a></div>
+        return f'''<section class="jo" id="journal" data-bg="#E5D7CB" aria-labelledby="t-j"><div class="jh w"><h2 class="h2" id="t-j">{T('Журнал','Journal')}</h2><a class="go" href="{JOURNAL}">{T('Все статьи','All articles')}</a></div>
 <a class="ja jr" href="{JOURNAL}#rec-vtoraya-zhizn-pyatietazhki" tabindex="-1" aria-hidden="true">{row(r1_,'var(--m1)',70,'0','o rv')}{row('REC. REC. REC. REC. REC. REC. ','var(--m2)',52,'calc(var(--m1)*.98)')}<img class="hs" src="{s.a('img/rec-sf.webp')}" width="1296" height="1000" alt="" loading="lazy" decoding="async"></a>
 <div class="jt"><h3 class="h3"><a href="{JOURNAL}#rec-vtoraya-zhizn-pyatietazhki">{T('REC. Вторая жизнь пятиэтажки','REC. A&nbsp;second life for a&nbsp;five-storey block')}</a></h3><a class="go" style="justify-self:start" href="{JOURNAL}#rec-vtoraya-zhizn-pyatietazhki">{T('Читать','Read')}</a></div>
 <a class="ja jd jg" href="{JOURNAL}#dolina" tabindex="-1" aria-hidden="true">{row(d1,'var(--m1)',64,'0','o')}{row('DOLINA DOLINA DOLINA DOLINA ','var(--m2)',60,'calc(var(--m1)*.98)','rv')}<img class="hs" src="{s.a('kit/dolina.webp')}" width="1400" height="1108" alt="" loading="lazy" decoding="async"></a>
@@ -179,8 +187,7 @@ class Site:
         L=PL.POST.get(k); T=s.t
         return f'<section class="sec w" aria-labelledby="t-po"><h2 class="h2" id="t-po">{T("Ещё о&nbsp;проекте","More about the&nbsp;project")}</h2><ul class="po">'+''.join(f'<li><a href="{u}" target="_blank" rel="noopener"><span>{T(*c)}</span><small>{w}</small></a></li>' for w,c,u in L)+'</ul></section>\n' if L else ''
     def ask(s): return f'<section class="sec w bk"><p class="h3">{s.t("Расскажите, что хотите построить или переделать.","Tell us what you want to build or renew.")}</p><a class="bt" href="https://t.me/DGCArchitects">{s.t("Обсудить в&nbsp;Telegram","Discuss in Telegram")}</a></section>\n'
-    def nextp(s,k,lab=None):
-        P=X.P[k]; i=s.l!='ru'; h=s.h(f'projects/{k}/'); return s.full(k,'a',f'<small>{lab or s.t("Следующий проект","Next project")}</small><h2 class="h2"><span class="vh">{P["name"]}. </span><a href="{h}">{P["t"][i]}</a></h2><p class="two0"><a class="go" href="{h}">{s.t("Смотреть проект","View project")}</a><a class="go" href="{s.h("projects/")}">{s.t("Все проекты","All projects")}</a></p>',nx=True,pair=False)
+    def nextp(s,k,lab=None): return s.scene(k,nxt=lab or s.t('Следующий проект','Next project'),pair=False)
     def facts(s,k):
         F=X.FACTS.get(k); 
         return '<dl class="fct w">'+''.join(f'<div><dt>{s.t(a,b)}</dt><dd>{s.t(c,d)}</dd></div>' for a,b,c,d in F)+'</dl>' if F else ''
@@ -189,7 +196,7 @@ class Site:
         return f'<section class="sec" aria-labelledby="t-d"><div class="w"><h2 class="h2" id="t-d">{s.t("Чертежи для&nbsp;строителей","Drawings for the&nbsp;builders")}</h2><p style="max-width:48ch;margin-top:18px">{sub}</p></div><div class="dk" tabindex="0" role="region" aria-label="{s.t("Листы","Sheets")}">{o}</div></section>\n'
     # ---------- страница
     def page(s,path,title,desc,body,on='',k=None,ld=None,js='',css=''):
-        z=S[k] if k else None; bg=z['a'] if z else '#DDD1BC'; tn=TONE[k] if k else '#DDD1BC'; s.path=path; url=BASE+('' if s.l=='ru' else 'en/')+path; ru,en=BASE+path,BASE+'en/'+path
+        z=S[k] if k else None; bg=z['a'] if z else '#E6DFD2'; tn=TONE[k] if k else '#E6DFD2'; s.path=path; url=BASE+('' if s.l=='ru' else 'en/')+path; ru,en=BASE+path,BASE+'en/'+path
         L=[{"@context":"https://schema.org","@type":"ProfessionalService","name":"DGC.Architects","url":BASE if s.l=='ru' else BASE+'en/',"telephone":s.tel()[0],"email":"dgc.architects.official@gmail.com","sameAs":["https://www.instagram.com/dgc.architects/","https://t.me/DGCArchitects","https://dgcarh.com"]}] if not path else []
         if path:
             c=[(s.t('Главная','Home'),BASE+('' if s.l=='ru' else 'en/'))]+([(s.t('Проекты','Projects'),BASE+('' if s.l=='ru' else 'en/')+'projects/')] if path.startswith('projects/') and path!='projects/' else [])+[(re.sub('&nbsp;',' ',title.split(' | ')[0]),url)]
@@ -205,12 +212,12 @@ class Site:
 <link rel="stylesheet" href="{s.a('css/fonts.css')}?v={V['f']}"><link rel="stylesheet" href="{s.a('css/site.css')}?v={V['c']}">{css}
 <script>if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg');document.documentElement.classList.add('hj')</script>
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in L)}</head><body data-tone="{tn}"{' class="nt"' if z and z["dk"] else ''} ><div class="bgf" aria-hidden="true"><i class="on" style="background-color:{bg}"></i><i></i></div>
-{s.header(on)}{body}<script src="{s.a('js/site.js')}?v={V['j']}" defer></script>{js}
+{s.header(on)}{body}<script src="{s.a('js/motion.js')}?v={V['m']}" defer></script><script src="{s.a('js/site.js')}?v={V['j']}" defer></script>{js}
 </body></html>
 '''
         f=os.path.join(OUT,'' if s.l=='ru' else 'en',path); os.makedirs(f,exist_ok=True); open(os.path.join(f,'index.html'),'w').write(h); PAGES.append(url)
-for f,d in (('site.css','css'),('site.js','js'),('plot.js','js'),('interior.js','js')): shutil.copy(os.path.join(HERE,f),os.path.join(OUT,d,f))
-PAGES=[]; V=dict(c=ver(OUT+'/css/site.css'),j=ver(OUT+'/js/site.js'),f=ver(OUT+'/css/fonts.css'),p=ver(OUT+'/js/plot.js'),i=ver(OUT+'/js/interior.js'))
+for f,d in (('site.css','css'),('site.js','js'),('motion.js','js'),('plot.js','js'),('interior.js','js')): shutil.copy(os.path.join(HERE,f),os.path.join(OUT,d,f))
+PAGES=[]; V=dict(c=ver(OUT+'/css/site.css'),j=ver(OUT+'/js/site.js'),f=ver(OUT+'/css/fonts.css'),p=ver(OUT+'/js/plot.js'),m=ver(OUT+'/js/motion.js'),i=ver(OUT+'/js/interior.js'))
 import pages
 for l in ('ru','en'): pages.build(Site(l),S,X,V,os.path.join(OUT,''))
 if INDEX: open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in PAGES)+'</urlset>\n')
