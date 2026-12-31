@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF1E1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Кабинет · Рыжий кот</title>
@@ -13,7 +14,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{--bg:#FBF1E1;--ink:#1F3A2A;--muted:#635A45;--line:#E8D9BF;--card:#FFFDF8;--acc:#FF8A3D;--acc2:#F2742A;--g1:#E3EDC2;--g2:#CBE68C;--peach:#FFE0C2;--err:#A8321C;--ease:cubic-bezier(0.22,0.61,0.36,1)}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -21,6 +22,8 @@ a{color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:880px;margin:0 auto;padding:0 16px}
 header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+/* Telegram на айфоне рисует страницу и над верхним краем окна: подложка закрывает там текст */
+header.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:180px;background:var(--bg)}
 .top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .brand img{width:40px;height:27px;flex:none}
@@ -343,7 +346,23 @@ dialog p{margin:0 0 16px;color:var(--muted);font-size:15px}
       var n = +el.getAttribute('data-v');
       flushThen(function () { S.week = addDays(S.week, n * 7); S.open = {}; loadWeek(); });
     },
-    toggleDay: function (el) { var d = el.getAttribute('data-d'); S.open[d] = !S.open[d]; render(); },
+    // День раскрывается и сворачивается по высоте; при закрытии часы убираем, когда карточка уже свернулась
+    toggleDay: function (el) {
+      var d = el.getAttribute('data-d'), card = el.closest('.day'), on = !S.open[d], h0 = card.offsetHeight, T = { duration: 260, easing: 'cubic-bezier(0.22,0.61,0.36,1)', fill: 'forwards' };
+      var still = !card.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      S.open[d] = on;
+      if (still) { render(); return; }
+      if (!on) {
+        card.classList.remove('open'); el.setAttribute('aria-expanded', 'false');
+        card.animate([{ height: h0 + 'px' }, { height: el.offsetHeight + 2 + 'px' }], T).onfinish = render;
+        return;
+      }
+      render();
+      var btn = document.querySelector('.dayhead[data-d="' + d + '"]'); if (!btn) return;
+      card = btn.closest('.day'); T.fill = 'none';
+      card.animate([{ height: h0 + 'px' }, { height: card.offsetHeight + 'px' }], T);
+      var ch = btn.querySelector('.chev'); if (ch) ch.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }], T);
+    },
     slot: function (el) {
       var d = el.getAttribute('data-d'), t = el.getAttribute('data-t'), day = S.weekData.days[d];
       var i = day.times.indexOf(t);
