@@ -66,7 +66,7 @@ class Site:
         z=ZN[k]; night=bool(q['dk']); css=';'.join(f'--{a}:{b}' for a,b in v.items())+f';--k:{q["k"]}'+(f';--k2:{V[2]}' if V else '')+(f';--pv:{st};--gd:{z[0]};--gn:{z[1]}' if st else ''); sw=s.dn(k,V[0]) if V and not nxt else ''
         href=s.h(f'projects/{k}/'); ttl=P['t'][s.l!='ru']; sub=P['s'][s.l!='ru']; mt=P['m'][s.l!='ru']
         if cap is None:
-            nn=f'<span class="vh">{P["name"]}. </span>'
+            nn=f'<span class="vh">{P["name"].rstrip(".")}. </span>'
             cap=f'<div class="cp">'+(f'<small>{nxt}</small>' if nxt else '')+f'<h2>{nn}'+(f'<a href="{href}">{ttl}</a>' if tag=='a' else ttl)+f'</h2><div><p>{sub}<span>{mt}</span></p>'+(f'<a class="go" href="{href}">{s.t("Смотреть проект","View project")}</a>' if tag=='a' else (f'<p style="margin-top:14px"><span class="sn" style="display:inline-block;opacity:1">{badge}</span></p>' if badge else ''))+(f'<a class="go" href="{s.h("projects/")}">{s.t("Все проекты","All projects")}</a>' if nxt else '')+'</div></div>'
         pic=f'<a class="pic" href="{href}" tabindex="-1" aria-hidden="true">' if tag=='a' and not first else '<div class="pic">'
         bz=z[1] if night else z[0]; zz=(f' data-bg="{bz}"'+(" data-dk" if night else "")+(f' data-d="{z[0]}" data-n="{z[1]}"' if V and not nxt else '')) if zone else ''
