@@ -166,20 +166,20 @@ class Site:
 <a class="ja jd jg" href="{JOURNAL}#dolina" tabindex="-1" aria-hidden="true">{row(d1,'var(--m1)',64,'0','o')}{row('DOLINA DOLINA DOLINA DOLINA ','var(--m2)',60,'calc(var(--m1)*.98)','rv')}<img class="hs" src="{s.a('kit/dolina.webp')}" width="1400" height="1108" alt="" loading="lazy" decoding="async"></a>
 <div class="jt"><h3 class="h3"><a href="{JOURNAL}#dolina">{T('DOLINA. Что помещается на&nbsp;26,6&nbsp;м²?','DOLINA. What fits into 26.6&nbsp;m²?')}</a></h3><a class="go" style="justify-self:start" href="{JOURNAL}#dolina">{T('Читать','Read')}</a></div></section>
 '''
-    def gallery(s,k,a=0,b=99,lab=None):  # a, b: какие кадры из списка проекта
+    def gallery(s,k,a=0,b=99,lab=None,seq=None,cls='gy w',one=True):  # a, b: какие кадры из списка проекта; seq: номера кадров в нужном порядке
         rows=[[]]; acc=0
-        for i,c in enumerate(X.GCAP[k]):
+        for i,c in ([(j-1,X.GCAP[k][j-1]) for j in seq] if seq else enumerate(X.GCAP[k])):
             if not a<=i<b: continue
-            if (k,i+1) in (('kolos',8),('cube',1),('posad',4)): continue  # этот ракурс уже стоит на первом экране
+            if not seq and (k,i+1) in (('kolos',8),('cube',1),('posad',4)): continue  # этот ракурс уже стоит на первом экране
             n=f'{k}{i+1}'; r=GAL[n][0]/GAL[n][1]
             if rows[-1] and acc+r>3.65: rows.append([]); acc=0
-            rows[-1].append((n,r,s.t(*c),i)); acc+=r+(9 if not a and len(rows)==1 and len(rows[0])==1 and r>1.5 else 0)
+            rows[-1].append((n,r,s.t(*c),i)); acc+=r+(9 if one and not a and len(rows)==1 and len(rows[0])==1 and r>1.5 else 0)
         o=''
         for R in rows:
             tot=sum(r for _,r,_,_ in R); o+=f'<div class="gr{" one" if len(R)==1 else ""}">'
             for n,r,c,i in R: o+=f'<figure class="{"v" if r<1.05 else "h"}" style="--r:{r1(r)}"><button type="button" data-big="{s.a("gal/"+n+".webp")}" data-cap="{c}" aria-label="{s.t("Открыть крупно","Open large")}: {c}">{s.gimg(n,X.P[k]["name"]+": "+c,i>1,f"(max-width:860px) {84 if r>=1.05 else 60}vw, {round(94*r/tot)}vw")}</button><figcaption>{c}</figcaption></figure>'
             o+='</div>'
-        return f'<div class="gy w" role="region" aria-label="{lab or s.t("Визуализации","Renderings")}">{o}</div>'
+        return f'<div class="{cls}" role="region" aria-label="{lab or s.t("Визуализации","Renderings")}">{o}</div>'
     # ---------- планировки
     def plans(s,k):
         T=s.t; num=lambda v:v if s.l=='ru' else v.replace(',','.'); big=lambda n,c,sz:f'<button type="button" class="pb1" data-big="{s.a("gal/"+n+".webp")}" data-cap="{c}" aria-label="{T("Открыть план","Open plan")}: {c}">{s.gimg(n,X.P[k]["name"]+": "+c,True,sz)}</button>'
@@ -187,8 +187,8 @@ class Site:
         for i,(tt,im,rm,st,nt,sec) in enumerate(L):
             c=T(*tt); tb+=f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{re.sub("^(Дом|House) (?=[A-G],)",lambda q:f'<span class="dw">{q[0]}</span>',c)}</button>'; im=[x.replace('@',s.l) for x in im]
             li=''.join(f'<li>{f"<i>{st+j}</i>" if st else ""}<span>{T(a,e)}</span>{f"<b>{num(v)}&nbsp;{T(chr(1084)+chr(178),chr(109)+chr(178))}</b>" if v else ""}</li>' for j,(a,e,v) in enumerate(rm))
-            hs=''.join(big(x,c,f'(max-width:860px) 92vw, {60//len(im)}vw') for x in im)
-            pn+=f'<div class="px{" on" if i==0 else ""}"><div class="pg n{len(im)}">{hs}</div><div class="pt2">'+(f'<p>{T(*nt)}</p>' if nt else '')+f'<ol class="rm">{li}</ol></div>'+(f'<details class="mr"><summary>{T("Разрез","Section")}</summary><figure class="se">{big(sec,c+", "+T("разрез","section"),"94vw")}<figcaption>{T(*PL.MM)}</figcaption></figure></details>' if sec else '')+'</div>'
+            duo=k in PL.DUO; hs=''.join(big(x,c+(T(', изометрия',', isometric view') if duo and j else ''),f'(max-width:860px) 92vw, {60//len(im) if not duo else 38+j*16}vw').replace('class="pb1"',f'class="pb1" style="--r:{r1(GAL[x][0]/GAL[x][1])}"' if duo else f'class="pb1" style="--r:{PL.RW[x[:-3]]}"' if x[:-3] in PL.RW else 'class="pb1"') for j,x in enumerate(im)); hg=PL.HG.get(k)
+            pn+=f'<div class="px{" duo" if duo else ""}{" on" if i==0 else ""}"><div class="pg n{len(im)}">{hs}</div><div class="pt2">'+(f'<p>{T(*nt)}</p>' if nt else '')+f'<ol class="rm">{li}</ol></div>'+(s.gallery(k,seq=hg[i],lab=c+T(': визуализации',': renderings'),cls='gy hg',one=False) if hg else '')+(f'<details class="mr"><summary>{T("Разрез","Section")}</summary><figure class="se">{big(sec,c+", "+T("разрез","section"),"94vw")}<figcaption>{T(*PL.MM)}</figcaption></figure></details>' if sec else '')+'</div>'
         ex=''
         for im,cp,lg,nt in PL.EX.get(k,[]):
             ex+=f'<figure class="ex{" l" if lg else (" o" if len(PL.EX[k])==1 else "")}">{big(im,re.sub("&nbsp;"," ",T(*cp)),"94vw" if not lg else "(max-width:860px) 92vw, 60vw")}<figcaption><h3 class="h3">{T(*cp)}</h3>'+(f'<ol class="rm">'+''.join(f'<li><i>{j}</i><span>{T(a,e)}</span></li>' for j,(a,e) in enumerate(lg,1))+'</ol>' if lg else '')+(f'<p class="nt">{T(*nt)}</p>' if nt else '')+'</figcaption></figure>'

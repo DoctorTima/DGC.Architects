@@ -5,32 +5,108 @@
 "A street in the settlement"
 ],
 [
-"Дом с террасой на крыше",
-"House with a roof terrace"
+"С улицы",
+"From the street"
 ],
 [
 "Посёлок сверху",
 "The settlement from above"
 ],
 [
-"Одноэтажный дом",
-"Single-storey house"
+"С улицы",
+"From the street"
 ],
 [
 "Павильон",
 "The pavilion"
 ],
 [
-"Дом с открытой лестницей",
-"House with an outdoor staircase"
+"Со двора",
+"From the yard"
 ],
 [
-"Дом, сад и амфитеатр",
-"House, garden and amphitheatre"
+"Сверху",
+"From above"
 ],
 [
 "Въезд",
 "The entrance"
+],
+[
+"Посёлок от въезда",
+"The settlement from the entrance"
+],
+[
+"Въезд вечером",
+"The entrance in the evening"
+],
+[
+"Павильон и площадь",
+"Pavilion and square"
+],
+[
+"Маяк",
+"The lighthouse"
+],
+[
+"Улица вечером",
+"The street in the evening"
+],
+[
+"Терраса",
+"Terrace"
+],
+[
+"Из сада",
+"From the garden"
+],
+[
+"Из сада",
+"From the garden"
+],
+[
+"Вечером с улицы",
+"From the street in the evening"
+],
+[
+"Из сада",
+"From the garden"
+],
+[
+"Терраса на крыше",
+"Roof terrace"
+],
+[
+"У костра",
+"By the fire pit"
+],
+[
+"Из сада",
+"From the garden"
+],
+[
+"Вечером",
+"In the evening"
+],
+[
+"Сад и терраса",
+"Garden and terrace"
+],
+[
+"Из сада",
+"From the garden"
+],
+[
+"С улицы",
+"From the street"
+],
+[
+"Дом и бассейн",
+"House and pool"
+],
+[
+"Бассейн вечером",
+"The pool in the evening"
 ]
 ],
 "brick": [
@@ -245,6 +321,38 @@
 [
 "Ночь",
 "Night"
+],
+[
+"Боковой фасад",
+"Side facade"
+],
+[
+"Переход в соседний корпус",
+"Bridge to the next building"
+],
+[
+"Угол ночью",
+"The corner at night"
+],
+[
+"Кафе",
+"Cafe"
+],
+[
+"Мастерская",
+"Workshop"
+],
+[
+"Мастерская у окна",
+"Workshop by the window"
+],
+[
+"Кафе вечером",
+"Cafe in the evening"
+],
+[
+"Буквы ночью",
+"The letters at night"
 ]
 ],
 "scandi": [
