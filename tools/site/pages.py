@@ -22,7 +22,9 @@ def build(s,S,X,V,OUT):
         cap=f'<div class="cp"><h1>{H1[k]}</h1><div><p>{sub}<span>{AUTH.get(k,p["m"])[i]}</span></p></div></div>'
         zn=ZN[k]; B=f' data-d="{zn[0]}" data-n="{zn[1]}"'; z=SN[k]; dk=z['dk']; bg=zn[1] if dk else zn[0]
         pr=s.pair('dn_slavic','slavic',T('Дом посёлка днём и вечером','A house of the settlement by day and in the evening'),T('Дом с&nbsp;улицы','The&nbsp;house from the&nbsp;street')) if k=='slavic' else s.pair('dn_scandi','scandi',T('Гостиная днём и ночью','The living room by day and at night'),T('Гостиная','Living room')) if k=='scandi' else ''
-        top=f'<div class="z0" data-bg="{bg}"{" data-dk" if dk else ""}{B}>{s.scene(k,tag="div",cap=cap,first=True,zone=False)}{s.facts(k)}{pr}{s.gallery(k)}</div>'+(s.plans(k) if k!='scandi' else '')
+        g=s.gallery(k)
+        if k=='pine': B=''; g=s.gallery(k,0,7,T('Дом снаружи','The&nbsp;house outside'))+s.pair('dn_pine','pine',T('Гостиная днём и вечером','The living room by day and in the evening'),T('Гостиная','Living room'))+s.gallery(k,7,99,T('Комнаты','Rooms'))  # тёмная страница: переключатель меняет только кадр
+        top=f'<div class="z0" data-bg="{bg}"{" data-dk" if dk else ""}{B}>{s.scene(k,tag="div",cap=cap,first=True,zone=False)}{s.facts(k)}{pr}{g}</div>'+(s.plans(k) if k!='scandi' else '')
         mid='';js='';css=''
         if k=='scandi': mid=scandi(s,X)
         if k=='posad': mid,js=posad(s,X,V,OUT)

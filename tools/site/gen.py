@@ -73,7 +73,7 @@ class Site:
         if first: zz+=f' data-t0="{SKYT[k][0]}" data-t1="{SKYT[k][1]}"'
         return f'<section class="sc{" first" if first else ""}{" nx" if nxt else ""}{" st" if st else ""}{" nt2" if st and night else ""}" id="{"next" if nxt else k}"{zz} style="{css}">{"<i class=g0></i><i class=g1></i>" if st else ""}<div class="pw">{pic}<div class="im">{ims}{rf}</div>{"</a>" if tag=="a" and not first else "</div>"}{sw}</div>{"<i class=tsc></i>" if first and k=="pine" else ""}{cap}</section>\n'
     def pair(s,n,k,alt,cap):  # кадр с переключателем без имени: другой ракурс того же дома
-        ar,d,m=dict(slavic=(2400/1350,(1,.5,.12,0),(1.75,.56,.2,0)),scandi=(2400/1800,(1,.5,.12,0),(1.45,.5,.16,0)))[k]; v=s.geo(ar,d,m,None,.06); sz=f'(max-width:860px) {round(m[0]*100)}vw, 100vw'
+        ar,d,m=dict(slavic=(2400/1350,(1,.5,.12,0),(1.75,.56,.2,0)),scandi=(2400/1800,(1,.5,.12,0),(1.45,.5,.16,0)),pine=(2400/1500,(1,.5,.2,0),(1.6,.6,.42,0)))[k]; v=s.geo(ar,d,m,None,.06); sz=f'(max-width:860px) {round(m[0]*100)}vw, 100vw'
         return f'<section class="sc pq" aria-label="{alt}" style="{";".join(f"--{a}:{b}" for a,b in v.items())}"><div class="pw"><div class="pic"><div class="im">{s.ximg(n+"_d",alt,sz,True,"b0",ar)}{s.ximg(n+"_n","",sz,True,"b0 n0",ar,1)}</div></div>{s.dn(k)}</div><div class="cp"><h2>{cap}</h2></div></section>\n'
     def flow(s,ks,pv=HB):
         o=''
@@ -166,19 +166,20 @@ class Site:
 <a class="ja jd jg" href="{JOURNAL}#dolina" tabindex="-1" aria-hidden="true">{row(d1,'var(--m1)',64,'0','o')}{row('DOLINA DOLINA DOLINA DOLINA ','var(--m2)',60,'calc(var(--m1)*.98)','rv')}<img class="hs" src="{s.a('kit/dolina.webp')}" width="1400" height="1108" alt="" loading="lazy" decoding="async"></a>
 <div class="jt"><h3 class="h3"><a href="{JOURNAL}#dolina">{T('DOLINA. Что помещается на&nbsp;26,6&nbsp;м²?','DOLINA. What fits into 26.6&nbsp;m²?')}</a></h3><a class="go" style="justify-self:start" href="{JOURNAL}#dolina">{T('Читать','Read')}</a></div></section>
 '''
-    def gallery(s,k):
+    def gallery(s,k,a=0,b=99,lab=None):  # a, b: какие кадры из списка проекта
         rows=[[]]; acc=0
         for i,c in enumerate(X.GCAP[k]):
+            if not a<=i<b: continue
             if (k,i+1) in (('kolos',8),('cube',1),('posad',4)): continue  # этот ракурс уже стоит на первом экране
             n=f'{k}{i+1}'; r=GAL[n][0]/GAL[n][1]
             if rows[-1] and acc+r>3.65: rows.append([]); acc=0
-            rows[-1].append((n,r,s.t(*c),i)); acc+=r+(9 if len(rows)==1 and len(rows[0])==1 and r>1.5 else 0)
+            rows[-1].append((n,r,s.t(*c),i)); acc+=r+(9 if not a and len(rows)==1 and len(rows[0])==1 and r>1.5 else 0)
         o=''
         for R in rows:
             tot=sum(r for _,r,_,_ in R); o+=f'<div class="gr{" one" if len(R)==1 else ""}">'
             for n,r,c,i in R: o+=f'<figure class="{"v" if r<1.05 else "h"}" style="--r:{r1(r)}"><button type="button" data-big="{s.a("gal/"+n+".webp")}" data-cap="{c}" aria-label="{s.t("Открыть крупно","Open large")}: {c}">{s.gimg(n,X.P[k]["name"]+": "+c,i>1,f"(max-width:860px) {84 if r>=1.05 else 60}vw, {round(94*r/tot)}vw")}</button><figcaption>{c}</figcaption></figure>'
             o+='</div>'
-        return f'<div class="gy w" role="region" aria-label="{s.t("Визуализации","Renderings")}">{o}</div>'
+        return f'<div class="gy w" role="region" aria-label="{lab or s.t("Визуализации","Renderings")}">{o}</div>'
     # ---------- планировки
     def plans(s,k):
         T=s.t; num=lambda v:v if s.l=='ru' else v.replace(',','.'); big=lambda n,c,sz:f'<button type="button" class="pb1" data-big="{s.a("gal/"+n+".webp")}" data-cap="{c}" aria-label="{T("Открыть план","Open plan")}: {c}">{s.gimg(n,X.P[k]["name"]+": "+c,True,sz)}</button>'
